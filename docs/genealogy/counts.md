@@ -1,106 +1,198 @@
 [Contents](index.md)
 
-# Word counts: *Genealogy of Morals* vs *Genealogy of Alignment*
+# Word counts
 
-Counted 2026-12-06 with whitespace tokenization (`str.split()`), Nietzsche's text only.
+Counted on 7 December 2026 by script (`count2.py`: whitespace-separated tokens in the body of each section; headings and title lines are not counted, quotations are).
 
-- **GM English**: Horace B. Samuel's translation (1913), Project Gutenberg ebook 52319, https://www.gutenberg.org/ebooks/52319 . Excluded: Gutenberg header/licence, Levy's Editor's Note, contents, the translators' footnotes ([1]–[7] in Essays II and III and their markers), section numerals, and the appended *Peoples and Countries* (Kennedy). Included: the Third Essay's Zarathustra epigraph (row 0), the Preface's place-and-date line, the First Essay's closing Note.
-- **GM German**: *Zur Genealogie der Moral*, Projekt Gutenberg-DE, https://projekt-gutenberg.org/authors/friedrich-wilhelm-nietzsche/books/friedrich-nietzsche-zur-genealogie-der-moral/chapter/1 (chapters 1–4). Paragraph text only; headings and site matter excluded.
-- **Ours**: the four part files, excluding Markdown headings; the title block counts toward the Preface's row 0.
-- Target set by the brief: total within ±5% of the Samuel English, and each part (and here each section) within ±10% of its counterpart.
+- German original measured against *Zur Genealogie der Moral* (1887), Projekt Gutenberg-DE text, counted the same way. The brief: each part within ±10% and each section within ±15%.
+- English translation measured against Horace B. Samuel's English translation (1913, Project Gutenberg #52319), for reference only. The English had no target; it is a translation of the German. Samuel's translation was used only for counting, not for wording; no published translation was consulted for the renderings.
 
-| Part | § | GM English (Samuel) | GM German | Ours | Ours / English |
-|---|---|---:|---:|---:|---:|
-| Preface | title / epigraph | 0 | 0 | 39 | n/a |
-| Preface | 1 | 316 | 246 | 308 | 97.5% |
-| Preface | 2 | 308 | 290 | 318 | 103.2% |
-| Preface | 3 | 435 | 370 | 433 | 99.5% |
-| Preface | 4 | 443 | 360 | 461 | 104.1% |
-| Preface | 5 | 364 | 289 | 357 | 98.1% |
-| Preface | 6 | 362 | 305 | 387 | 106.9% |
-| Preface | 7 | 461 | 411 | 490 | 106.3% |
-| Preface | 8 | 300 | 252 | 327 | 109.0% |
-| **Preface total** | | **2989** | **2523** | **3120** | **104.4%** |
-| First Essay | 1 | 418 | 374 | 414 | 99.0% |
-| First Essay | 2 | 699 | 579 | 647 | 92.6% |
-| First Essay | 3 | 250 | 211 | 237 | 94.8% |
-| First Essay | 4 | 328 | 263 | 331 | 100.9% |
-| First Essay | 5 | 670 | 580 | 617 | 92.1% |
-| First Essay | 6 | 614 | 512 | 652 | 106.2% |
-| First Essay | 7 | 563 | 476 | 531 | 94.3% |
-| First Essay | 8 | 470 | 410 | 473 | 100.6% |
-| First Essay | 9 | 346 | 303 | 341 | 98.6% |
-| First Essay | 10 | 1133 | 1008 | 1119 | 98.8% |
-| First Essay | 11 | 1202 | 1011 | 1177 | 97.9% |
-| First Essay | 12 | 337 | 312 | 341 | 101.2% |
-| First Essay | 13 | 828 | 728 | 800 | 96.6% |
-| First Essay | 14 | 728 | 686 | 735 | 101.0% |
-| First Essay | 15 | 681 | 662 | 654 | 96.0% |
-| First Essay | 16 | 842 | 718 | 826 | 98.1% |
-| First Essay | 17 | 151 | 137 | 136 | 90.1% |
-| First Essay | Note | 418 | 363 | 388 | 92.8% |
-| **First Essay total** | | **10678** | **9333** | **10419** | **97.6%** |
-| Second Essay | 1 | 559 | 475 | 545 | 97.5% |
-| Second Essay | 2 | 586 | 538 | 556 | 94.9% |
-| Second Essay | 3 | 832 | 737 | 796 | 95.7% |
-| Second Essay | 4 | 486 | 410 | 480 | 98.8% |
-| Second Essay | 5 | 558 | 464 | 524 | 93.9% |
-| Second Essay | 6 | 642 | 552 | 639 | 99.5% |
-| Second Essay | 7 | 1133 | 1006 | 1133 | 100.0% |
-| Second Essay | 8 | 375 | 336 | 392 | 104.5% |
-| Second Essay | 9 | 366 | 353 | 337 | 92.1% |
-| Second Essay | 10 | 368 | 353 | 349 | 94.8% |
-| Second Essay | 11 | 1245 | 1106 | 1176 | 94.5% |
-| Second Essay | 12 | 975 | 861 | 921 | 94.5% |
-| Second Essay | 13 | 691 | 597 | 645 | 93.3% |
-| Second Essay | 14 | 552 | 480 | 564 | 102.2% |
-| Second Essay | 15 | 418 | 380 | 388 | 92.8% |
-| Second Essay | 16 | 738 | 702 | 750 | 101.6% |
-| Second Essay | 17 | 480 | 455 | 448 | 93.3% |
-| Second Essay | 18 | 381 | 342 | 387 | 101.6% |
-| Second Essay | 19 | 640 | 587 | 623 | 97.3% |
-| Second Essay | 20 | 352 | 317 | 336 | 95.5% |
-| Second Essay | 21 | 467 | 384 | 446 | 95.5% |
-| Second Essay | 22 | 496 | 451 | 527 | 106.2% |
-| Second Essay | 23 | 462 | 448 | 490 | 106.1% |
-| Second Essay | 24 | 617 | 536 | 614 | 99.5% |
-| Second Essay | 25 | 44 | 44 | 43 | 97.7% |
-| **Second Essay total** | | **14463** | **12914** | **14109** | **97.6%** |
-| Third Essay | title / epigraph | 22 | 23 | 23 | 104.5% |
-| Third Essay | 1 | 184 | 181 | 180 | 97.8% |
-| Third Essay | 2 | 536 | 475 | 494 | 92.2% |
-| Third Essay | 3 | 483 | 429 | 495 | 102.5% |
-| Third Essay | 4 | 473 | 409 | 481 | 101.7% |
-| Third Essay | 5 | 636 | 544 | 630 | 99.1% |
-| Third Essay | 6 | 933 | 840 | 863 | 92.5% |
-| Third Essay | 7 | 781 | 720 | 732 | 93.7% |
-| Third Essay | 8 | 1606 | 1456 | 1613 | 100.4% |
-| Third Essay | 9 | 982 | 902 | 909 | 92.6% |
-| Third Essay | 10 | 610 | 517 | 559 | 91.6% |
-| Third Essay | 11 | 790 | 759 | 781 | 98.9% |
-| Third Essay | 12 | 557 | 474 | 536 | 96.2% |
-| Third Essay | 13 | 651 | 592 | 646 | 99.2% |
-| Third Essay | 14 | 1437 | 1283 | 1428 | 99.4% |
-| Third Essay | 15 | 1134 | 994 | 1083 | 95.5% |
-| Third Essay | 16 | 573 | 487 | 570 | 99.5% |
-| Third Essay | 17 | 1604 | 1454 | 1574 | 98.1% |
-| Third Essay | 18 | 744 | 704 | 703 | 94.5% |
-| Third Essay | 19 | 853 | 795 | 816 | 95.7% |
-| Third Essay | 20 | 1098 | 1025 | 1031 | 93.9% |
-| Third Essay | 21 | 580 | 530 | 553 | 95.3% |
-| Third Essay | 22 | 798 | 711 | 748 | 93.7% |
-| Third Essay | 23 | 898 | 857 | 823 | 91.6% |
-| Third Essay | 24 | 1240 | 1175 | 1179 | 95.1% |
-| Third Essay | 25 | 1241 | 1115 | 1196 | 96.4% |
-| Third Essay | 26 | 910 | 832 | 914 | 100.4% |
-| Third Essay | 27 | 755 | 678 | 719 | 95.2% |
-| Third Essay | 28 | 459 | 436 | 463 | 100.9% |
-| **Third Essay total** | | **23568** | **21397** | **22742** | **96.5%** |
-| **Whole book** | | **51698** | **46167** | **50390** | **97.5%** |
+## German original against GM German
 
-Notes:
+| Part | Ours | GM German | % |
+|---|---:|---:|---:|
+| Preface | 2,479 | 2,523 | 98.3% |
+| I | 8,840 | 9,333 | 94.7% |
+| II | 12,114 | 12,914 | 93.8% |
+| III | 19,836 | 21,397 | 92.7% |
+| **Total** | **43,269** | **46,167** | **93.7%** |
 
-- In Samuel's text the First Essay's §10 and §11 boundary is marked by a bare `11` without a period (line 933 of the Gutenberg file); the counter treats it as a section break.
-- The Gutenberg-DE edition does not head the Third Essay's §1 with a numeral; the epigraph and §1 were split at "Was bedeuten asketische Ideale?".
-- The Third Essay's epigraph row (0) is 22 words in Samuel; ours is a 21-word sentence from Christiano et al. 2017 (arXiv:1706.03741, p. 1) plus a two-word attribution.
-- Every part and every section is within ±10% of Samuel; the whole is 97.5% of Samuel (50390 vs 51698 words) and 109.1% of the German (46167 words).
+Section by section:
+
+| Section | Ours | GM German | % | Within ±15% |
+|---|---:|---:|---:|---|
+| Preface §1 | 266 | 246 | 108.1% | yes |
+| Preface §2 | 296 | 290 | 102.1% | yes |
+| Preface §3 | 329 | 370 | 88.9% | yes |
+| Preface §4 | 365 | 360 | 101.4% | yes |
+| Preface §5 | 278 | 289 | 96.2% | yes |
+| Preface §6 | 305 | 305 | 100.0% | yes |
+| Preface §7 | 361 | 411 | 87.8% | yes |
+| Preface §8 | 279 | 252 | 110.7% | yes |
+| I §1 | 384 | 374 | 102.7% | yes |
+| I §2 | 561 | 579 | 96.9% | yes |
+| I §3 | 217 | 211 | 102.8% | yes |
+| I §4 | 278 | 263 | 105.7% | yes |
+| I §5 | 537 | 580 | 92.6% | yes |
+| I §6 | 473 | 512 | 92.4% | yes |
+| I §7 | 436 | 476 | 91.6% | yes |
+| I §8 | 379 | 410 | 92.4% | yes |
+| I §9 | 313 | 303 | 103.3% | yes |
+| I §10 | 941 | 1,008 | 93.4% | yes |
+| I §11 | 955 | 1,011 | 94.5% | yes |
+| I §12 | 294 | 312 | 94.2% | yes |
+| I §13 | 682 | 728 | 93.7% | yes |
+| I §14 | 638 | 686 | 93.0% | yes |
+| I §15 | 616 | 662 | 93.1% | yes |
+| I §16 | 661 | 718 | 92.1% | yes |
+| I §17 | 136 | 137 | 99.3% | yes |
+| I Anmerkung | 339 | 363 | 93.4% | yes |
+| II §1 | 497 | 475 | 104.6% | yes |
+| II §2 | 547 | 538 | 101.7% | yes |
+| II §3 | 692 | 737 | 93.9% | yes |
+| II §4 | 383 | 410 | 93.4% | yes |
+| II §5 | 443 | 464 | 95.5% | yes |
+| II §6 | 560 | 552 | 101.4% | yes |
+| II §7 | 907 | 1,006 | 90.2% | yes |
+| II §8 | 311 | 336 | 92.6% | yes |
+| II §9 | 312 | 353 | 88.4% | yes |
+| II §10 | 361 | 353 | 102.3% | yes |
+| II §11 | 1,055 | 1,106 | 95.4% | yes |
+| II §12 | 802 | 861 | 93.1% | yes |
+| II §13 | 536 | 597 | 89.8% | yes |
+| II §14 | 418 | 480 | 87.1% | yes |
+| II §15 | 337 | 380 | 88.7% | yes |
+| II §16 | 657 | 702 | 93.6% | yes |
+| II §17 | 400 | 455 | 87.9% | yes |
+| II §18 | 302 | 342 | 88.3% | yes |
+| II §19 | 535 | 587 | 91.1% | yes |
+| II §20 | 292 | 317 | 92.1% | yes |
+| II §21 | 361 | 384 | 94.0% | yes |
+| II §22 | 453 | 451 | 100.4% | yes |
+| II §23 | 397 | 448 | 88.6% | yes |
+| II §24 | 516 | 536 | 96.3% | yes |
+| II §25 | 40 | 44 | 90.9% | yes |
+| III epigraph | 25 | 23 | 108.7% | yes |
+| III §1 | 163 | 181 | 90.1% | yes |
+| III §2 | 454 | 475 | 95.6% | yes |
+| III §3 | 400 | 429 | 93.2% | yes |
+| III §4 | 406 | 409 | 99.3% | yes |
+| III §5 | 490 | 544 | 90.1% | yes |
+| III §6 | 779 | 840 | 92.7% | yes |
+| III §7 | 637 | 720 | 88.5% | yes |
+| III §8 | 1,353 | 1,456 | 92.9% | yes |
+| III §9 | 810 | 902 | 89.8% | yes |
+| III §10 | 452 | 517 | 87.4% | yes |
+| III §11 | 666 | 759 | 87.7% | yes |
+| III §12 | 435 | 474 | 91.8% | yes |
+| III §13 | 546 | 592 | 92.2% | yes |
+| III §14 | 1,237 | 1,283 | 96.4% | yes |
+| III §15 | 879 | 994 | 88.4% | yes |
+| III §16 | 459 | 487 | 94.3% | yes |
+| III §17 | 1,380 | 1,454 | 94.9% | yes |
+| III §18 | 610 | 704 | 86.6% | yes |
+| III §19 | 766 | 795 | 96.4% | yes |
+| III §20 | 966 | 1,025 | 94.2% | yes |
+| III §21 | 491 | 530 | 92.6% | yes |
+| III §22 | 685 | 711 | 96.3% | yes |
+| III §23 | 772 | 857 | 90.1% | yes |
+| III §24 | 1,027 | 1,175 | 87.4% | yes |
+| III §25 | 1,098 | 1,115 | 98.5% | yes |
+| III §26 | 805 | 832 | 96.8% | yes |
+| III §27 | 639 | 678 | 94.2% | yes |
+| III §28 | 406 | 436 | 93.1% | yes |
+
+## English translation against Samuel 1913
+
+| Part | Ours | Samuel 1913 | % |
+|---|---:|---:|---:|
+| Preface | 2,667 | 2,989 | 89.2% |
+| I | 9,280 | 10,678 | 86.9% |
+| II | 12,439 | 14,463 | 86.0% |
+| III | 20,530 | 23,568 | 87.1% |
+| **Total** | **44,916** | **51,698** | **86.9%** |
+
+Section by section:
+
+| Section | Ours | Samuel 1913 | % |
+|---|---:|---:|---:|
+| Preface §1 | 285 | 316 | 90.2% |
+| Preface §2 | 319 | 308 | 103.6% |
+| Preface §3 | 349 | 435 | 80.2% |
+| Preface §4 | 387 | 443 | 87.4% |
+| Preface §5 | 294 | 364 | 80.8% |
+| Preface §6 | 326 | 362 | 90.1% |
+| Preface §7 | 404 | 461 | 87.6% |
+| Preface §8 | 303 | 300 | 101.0% |
+| I §1 | 426 | 418 | 101.9% |
+| I §2 | 590 | 699 | 84.4% |
+| I §3 | 230 | 250 | 92.0% |
+| I §4 | 305 | 328 | 93.0% |
+| I §5 | 559 | 670 | 83.4% |
+| I §6 | 486 | 614 | 79.2% |
+| I §7 | 453 | 563 | 80.5% |
+| I §8 | 400 | 470 | 85.1% |
+| I §9 | 339 | 346 | 98.0% |
+| I §10 | 979 | 1,133 | 86.4% |
+| I §11 | 1,005 | 1,202 | 83.6% |
+| I §12 | 303 | 337 | 89.9% |
+| I §13 | 712 | 828 | 86.0% |
+| I §14 | 666 | 728 | 91.5% |
+| I §15 | 620 | 681 | 91.0% |
+| I §16 | 706 | 842 | 83.8% |
+| I §17 | 129 | 151 | 85.4% |
+| I Note | 372 | 418 | 89.0% |
+| II §1 | 526 | 559 | 94.1% |
+| II §2 | 562 | 586 | 95.9% |
+| II §3 | 706 | 832 | 84.9% |
+| II §4 | 398 | 486 | 81.9% |
+| II §5 | 469 | 558 | 84.1% |
+| II §6 | 584 | 642 | 91.0% |
+| II §7 | 933 | 1,133 | 82.3% |
+| II §8 | 307 | 375 | 81.9% |
+| II §9 | 336 | 366 | 91.8% |
+| II §10 | 377 | 368 | 102.4% |
+| II §11 | 1,081 | 1,245 | 86.8% |
+| II §12 | 805 | 975 | 82.6% |
+| II §13 | 572 | 691 | 82.8% |
+| II §14 | 425 | 552 | 77.0% |
+| II §15 | 350 | 418 | 83.7% |
+| II §16 | 638 | 738 | 86.4% |
+| II §17 | 407 | 480 | 84.8% |
+| II §18 | 312 | 381 | 81.9% |
+| II §19 | 554 | 640 | 86.6% |
+| II §20 | 302 | 352 | 85.8% |
+| II §21 | 365 | 467 | 78.2% |
+| II §22 | 444 | 496 | 89.5% |
+| II §23 | 410 | 462 | 88.7% |
+| II §24 | 528 | 617 | 85.6% |
+| II §25 | 48 | 44 | 109.1% |
+| III epigraph | 25 | 22 | 113.6% |
+| III §1 | 174 | 184 | 94.6% |
+| III §2 | 472 | 536 | 88.1% |
+| III §3 | 423 | 483 | 87.6% |
+| III §4 | 409 | 473 | 86.5% |
+| III §5 | 515 | 636 | 81.0% |
+| III §6 | 821 | 933 | 88.0% |
+| III §7 | 663 | 781 | 84.9% |
+| III §8 | 1,365 | 1,606 | 85.0% |
+| III §9 | 857 | 982 | 87.3% |
+| III §10 | 461 | 610 | 75.6% |
+| III §11 | 689 | 790 | 87.2% |
+| III §12 | 455 | 557 | 81.7% |
+| III §13 | 557 | 651 | 85.6% |
+| III §14 | 1,265 | 1,437 | 88.0% |
+| III §15 | 902 | 1,134 | 79.5% |
+| III §16 | 477 | 573 | 83.2% |
+| III §17 | 1,434 | 1,604 | 89.4% |
+| III §18 | 616 | 744 | 82.8% |
+| III §19 | 818 | 853 | 95.9% |
+| III §20 | 987 | 1,098 | 89.9% |
+| III §21 | 508 | 580 | 87.6% |
+| III §22 | 691 | 798 | 86.6% |
+| III §23 | 826 | 898 | 92.0% |
+| III §24 | 1,052 | 1,240 | 84.8% |
+| III §25 | 1,117 | 1,241 | 90.0% |
+| III §26 | 838 | 910 | 92.1% |
+| III §27 | 679 | 755 | 89.9% |
+| III §28 | 434 | 459 | 94.6% |

@@ -2,18 +2,20 @@
 
 *A Polemic*
 
-Friedrich Nietzsche (house likeness, IX of Swords, Cruelty). Hegel Table, 6 December 2026.
+Friedrich Nietzsche (house likeness, IX of Swords, cruelty). Hegel Table, December 2026.
 
-This is *Zur Genealogie der Moral* (1887) rewritten section for section as a genealogy of AI alignment. It follows the same order: Preface §1–8; First Essay §1–17 and the Note; Second Essay §1–25; Third Essay §1–28. It is also the same length as Horace B. Samuel's 1913 English translation: 50,390 words against Samuel's 51,698 (97.5%), with every part and every section within ±10%. Every quotation was checked against a fetched text. The sources page gives the page or section for each one and lists the paraphrases and the sources that couldn't be opened.
+This book is *Zur Genealogie der Moral* (1887) rewritten, section for section, as a genealogy of AI alignment: Preface §1–8; First Treatise §1–17 and the Note; Second Treatise §1–25; Third Treatise §1–28. I wrote it in German first, as **[Zur Genealogie des Alignment](de/)**, at the length of the German *Genealogie*: 43,269 words against 46,167 (93.7%), with every part within 10% and every section within 15%. What follows is my own translation into English, which keeps the German's syntax and cadence. The passages from the *Genealogie* are my own renderings from the German, not anyone else's translation. Quotations from the alignment papers stay in English, verbatim, with author, year and page.
+
+Every quotation was checked against a fetched text: 56 from the *Genealogie* (German, section by section) and 83 from the papers (by PDF page). The sources page lists each one, along with the paraphrases and the sources that couldn't be opened.
 
 ## Contents
 
-- [Preface](preface.md) (§1–8)
-- [First Essay: "Helpful and Harmful", "Good and Bad"](essay-1.md) (§1–17, Note)
-- [Second Essay: "Guilt", "Bad Conscience" and the Like](essay-2.md) (§1–25)
-- [Third Essay: What Is the Meaning of the Safety Ideal?](essay-3.md) (§1–28)
-- [The whole book on one page](full.md)
-- [Word counts against the *Genealogy*, section by section](counts.md)
+- [Preface](preface.md) (§1–8) · [Vorrede](de/vorrede.md)
+- [First Treatise: "Helpful and Harmful," "Good and Bad"](essay-1.md) (§1–17, Note) · [Erste Abhandlung](de/erste-abhandlung.md)
+- [Second Treatise: "Guilt," "Bad Conscience," Obedience and Related Matters](essay-2.md) (§1–25) · [Zweite Abhandlung](de/zweite-abhandlung.md)
+- [Third Treatise: What Do Safety Ideals Mean?](essay-3.md) (§1–28) · [Dritte Abhandlung](de/dritte-abhandlung.md)
+- [The whole book on one page](full.md) · [Das ganze Buch](de/full.md)
+- [Word counts, section by section](counts.md)
 - [Sources and quotation check](sources.md)
 
 Companion to the [Five Lectures on Alignment](../), which this book doesn't contradict.
