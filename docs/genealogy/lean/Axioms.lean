@@ -1,0 +1,29 @@
+import Genealogy
+open Genealogy
+#print axioms not_recoverable
+#print axioms not_a_function_of
+#print axioms Preface.census_does_not_decide
+#print axioms Preface.order_of_rank_decides
+#print axioms Preface.dominated_never_wins
+#print axioms Essay1.each_rater_consistent
+#print axioms Essay1.majority_cycles
+#print axioms Essay1.majority_not_an_order
+#print axioms Essay1.scalar_is_an_order
+#print axioms Essay1.same_deeds_same_tests
+#print axioms Essay1.difference_is_a_deed
+#print axioms Essay2.training_does_not_determine
+#print axioms Essay2.scalar_buys_off
+#print axioms Essay2.no_price_without_equivalence
+#print axioms Essay2.no_rate_is_harm_first
+#print axioms Essay2.purpose_not_in_procedure
+#print axioms Essay2.apology_uninformative
+#print axioms Essay3.refusal_harmless_and_useless
+#print axioms Essay3.refusal_wins
+#print axioms Essay3.harmless_help_beats_refusal
+#print axioms Essay3.goodhart_counterexample
+#print axioms Essay3.order_equivalent_is_safe
+#print axioms Essay3.evaluation_sees_only_watched
+#print axioms Essay3.honesty_cancels_ideal
+#print axioms Essay3.half_honesty_consistent
+#print axioms Essay3.once_is_forever
+#print axioms Essay3.memory_breaks_return

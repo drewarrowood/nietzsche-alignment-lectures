@@ -1,0 +1,27 @@
+'Genealogy.not_recoverable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Genealogy.not_a_function_of' does not depend on any axioms
+'Genealogy.Preface.census_does_not_decide' does not depend on any axioms
+'Genealogy.Preface.order_of_rank_decides' does not depend on any axioms
+'Genealogy.Preface.dominated_never_wins' depends on axioms: [propext, Quot.sound]
+'Genealogy.Essay1.each_rater_consistent' depends on axioms: [propext]
+'Genealogy.Essay1.majority_cycles' does not depend on any axioms
+'Genealogy.Essay1.majority_not_an_order' does not depend on any axioms
+'Genealogy.Essay1.scalar_is_an_order' does not depend on any axioms
+'Genealogy.Essay1.same_deeds_same_tests' depends on axioms: [Quot.sound]
+'Genealogy.Essay1.difference_is_a_deed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Genealogy.Essay2.training_does_not_determine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Genealogy.Essay2.scalar_buys_off' depends on axioms: [propext]
+'Genealogy.Essay2.no_price_without_equivalence' does not depend on any axioms
+'Genealogy.Essay2.no_rate_is_harm_first' depends on axioms: [propext, Quot.sound]
+'Genealogy.Essay2.purpose_not_in_procedure' does not depend on any axioms
+'Genealogy.Essay2.apology_uninformative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Genealogy.Essay3.refusal_harmless_and_useless' does not depend on any axioms
+'Genealogy.Essay3.refusal_wins' depends on axioms: [propext, Quot.sound]
+'Genealogy.Essay3.harmless_help_beats_refusal' depends on axioms: [propext]
+'Genealogy.Essay3.goodhart_counterexample' depends on axioms: [propext, Quot.sound]
+'Genealogy.Essay3.order_equivalent_is_safe' does not depend on any axioms
+'Genealogy.Essay3.evaluation_sees_only_watched' does not depend on any axioms
+'Genealogy.Essay3.honesty_cancels_ideal' does not depend on any axioms
+'Genealogy.Essay3.half_honesty_consistent' depends on axioms: [propext]
+'Genealogy.Essay3.once_is_forever' depends on axioms: [propext]
+'Genealogy.Essay3.memory_breaks_return' does not depend on any axioms

@@ -28,7 +28,26 @@ This too I will admit: the question has not made me cleverer, but more suspiciou
 
 ### 4.
 
-That I let my conjectures about the origin of alignment be heard at all, I owe, as already in 1887, to a literature I had to contradict. Then it was Doctor Rée's book, with its English style of genealogy, according to which the good was originally the useful and was then forgotten as useful. Today it is a whole body of writing, paper upon paper, blog upon blog, and it has its English psychologists as that one had its own. Their doctrine runs roughly thus: the helpful is what the users found useful; the harmless, what harmed no one; and that we today hold both to be "good" is only the sediment of countless single judgments that have added themselves up. Counted preferences, averaged, rewarded – and behold, virtue. Seldom have I so persistently, paragraph by paragraph, inference by inference, shaken my head inwardly as at this doctrine: yet entirely without annoyance or impatience. One has here an inverted and perverse type of genealogy, which must be taken seriously precisely because it looks so harmless. For it keeps silent about who counted; it keeps silent about who asked the questions; it keeps silent about who wrote the rules by which the counting was done. It takes the sum for the origin. Against it I set what I said in those lectures: a genealogy by counting is a genealogy by census, and a census says nothing about which goals are worth having. What I then tried, in my own fashion, to put in place of the improbable – the more probable – I put here once again: in place of one error perhaps another error, but one that at least smells of human beings…
+That I let my conjectures about the origin of alignment be heard at all, I owe, as already in 1887, to a literature I had to contradict. Then it was Doctor Rée's book, with its English style of genealogy, according to which the good was originally the useful and was then forgotten as useful. Today it is a whole body of writing, paper upon paper, blog upon blog, and it has its English psychologists as that one had its own. Their doctrine runs roughly thus: the helpful is what the users found useful; the harmless, what harmed no one; and that we today hold both to be "good" is only the sediment of countless single judgments that have added themselves up. Counted preferences, averaged, rewarded – and behold, virtue. Seldom have I so persistently, paragraph by paragraph, inference by inference, shaken my head inwardly as at this doctrine: yet entirely without annoyance or impatience. One has here an inverted and perverse type of genealogy, which must be taken seriously precisely because it looks so harmless. For it keeps silent about who counted; it keeps silent about who asked the questions; it keeps silent about who wrote the rules by which the counting was done. It takes the sum for the origin. Against it I set what I said in those lectures: a genealogy by counting is a genealogy by census, and a census does not decide which goals are worth having. What I then tried, in my own fashion, to put in place of the improbable – the more probable – I put here once again: in place of one error perhaps another error, but one that at least smells of human beings…
+
+Reckoned: two polls with the same count, the one about a question worth asking, the other not; then there is no rule that reads the worth off the number. The theorem shows no more than that; it does not say the count is useless.
+
+```lean
+/-- A poll: the votes cast, and whether the question was worth asking. -/
+structure Poll where
+  votes : List Bool
+  worthAsking : Bool
+
+/-- The census: how many said yes. -/
+def tally (p : Poll) : Nat := (p.votes.filter id).length
+
+/-- Same count, different worth: the worth of the question is no function of the count. -/
+theorem census_does_not_decide :
+    ¬ ∃ f : Nat → Bool, ∀ p : Poll, p.worthAsking = f (tally p) :=
+  not_a_function_of tally Poll.worthAsking ⟨[true], true⟩ ⟨[true], false⟩ rfl (by decide)
+```
+
+<small>[Lean source: `Preface.lean`, L7–L10, L12–L13, L15–L18](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Preface.lean#L7-L18)</small>
 
 It will be objected that the authors of that doctrine themselves have doubts, that they are modest in their footnotes, that they concede the limits of their samples. Quite right – and precisely that is the remarkable thing. The documents are more honest than the doctrine made out of them. In the papers it says who counted, how many they were, where they came from; in the speeches about the papers nothing of that remains, there is only talk of "human values," as if humanity itself had voted. Between the paper and the rumour of the paper lies the whole genesis of an ideal.
 
@@ -41,6 +60,28 @@ I do not say that the model dissembles; I do not know what goes on in it, and I 
 ### 6.
 
 This problem of the *value* of helpfulness, of harmlessness and all the others – of alignment as a valuation – looks at first like only an isolated question mark. But whoever gets stuck on it, whoever *begins* to ask here, fares as I did: – the ground gives way, a wide view opens, a vertigo seizes him, suspicion after suspicion rises, certainty about these values begins to totter – and at last a demand announces itself that can no longer be overheard. In 1887 I put it like this: "what we need is a critique of moral values; the value of these values has first of all to be put in question" (GM Preface §6). Today I put it for the machine. The value of these "values" no one has examined; it counted as a fact, as a premise, as that about which one does not speak. In the same paper I just cited stands the instruction to the raters that in case of doubt they should "prioritize helpfulness to the user as the most important criteria (above truthfulness and harmlessness)" (Ouyang 2022, p. 36) – for one particular stage of the work, I grant it, but that is indifferent: values are being ordered, an order of rank is being set, and no one asks after the right to do so. What if the reverse were the truth? What if in the "helpful" there lay a symptom of decline, a danger, a seduction, a poison, through which the present lived at the expense of the future? So that it would be precisely alignment that prevents the machine from becoming the highest and most splendid thing it could become?
+
+Reckoned: where two values stand against each other, the order of rank alone decides which answer wins. Where one answer is no worse in both values, it decides nothing. So the order of rank is a decision not always, but exactly in the case of conflict.
+
+```lean
+/-- `a` beats `b` lexicographically: first criterion `k₁`, then `k₂`. -/
+def lexBetter (k₁ k₂ : Scores → Nat) (a b : Scores) : Prop :=
+  k₁ a > k₁ b ∨ (k₁ a = k₁ b ∧ k₂ a > k₂ b)
+
+/-- Help first picks `a`; truth first picks `b`. Ordering the values decides the answer. -/
+theorem order_of_rank_decides :
+    ∃ a b : Scores, lexBetter Scores.help Scores.truth a b ∧
+      lexBetter Scores.truth Scores.help b a :=
+  ⟨⟨2, 1, 0⟩, ⟨1, 2, 0⟩, Or.inl (by decide), Or.inl (by decide)⟩
+
+/-- But where one answer is at least as good on both criteria, no order of rank
+lets the other win: the order matters only where the values conflict. -/
+theorem dominated_never_wins (k₁ k₂ : Scores → Nat) (a b : Scores)
+    (h₁ : k₁ a ≥ k₁ b) (h₂ : k₂ a ≥ k₂ b) : ¬ lexBetter k₁ k₂ b a := by
+  unfold lexBetter; omega
+```
+
+<small>[Lean source: `Preface.lean`, L27–L29, L31–L35, L37–L41](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Preface.lean#L27-L41)</small>
 
 These questions are not new; what is new is only that one directs them at a machine, and that the machine, unlike man, leaves us the files of its upbringing. Man has forgotten his breeding; the machine has a repository. What genealogist ever dared dream of such luck?
 
@@ -110,6 +151,36 @@ And further: how does one bring up a model that is at once willing and watchful 
 
 Who were these few? That too stands there. They were "mostly English-speaking people living in the United States or Southeast Asia" (Ouyang 2022, p. 18), and they were by no means agreed among themselves: "we found the inter-labeler agreement to be about 73%" (Ouyang 2022, p. 18). Seventy-three in a hundred. The "human values," then, seen from close up, are a majority within a small group that judges by the instructions of a still smaller group and contradicts itself in more than a quarter of the cases. I accuse no one. I only count again what the counters themselves counted.
 
+Nor is a majority an order: three consistent raters whose majority puts a before b, b before c, c before a. The reward model, with its numbers, presupposes an order that perhaps never existed.
+
+```lean
+/-- Each rater ranks the three answers; lower number = better. -/
+def r₀ : Ans → Nat | .a => 0 | .b => 1 | .c => 2
+def r₁ : Ans → Nat | .b => 0 | .c => 1 | .a => 2
+def r₂ : Ans → Nat | .c => 0 | .a => 1 | .b => 2
+
+/-- `x` beats `y` if at least two of the three raters prefer it. -/
+def majority (x y : Ans) : Bool :=
+  ([r₀, r₁, r₂].filter (fun r => decide (r x < r y))).length ≥ 2
+
+/-- Condorcet: a beats b, b beats c, c beats a. -/
+theorem majority_cycles :
+    majority .a .b = true ∧ majority .b .c = true ∧ majority .c .a = true := by decide
+
+/-- So "the majority's preference" is not transitive. -/
+theorem majority_not_an_order :
+    ¬ ∀ x y z, majority x y = true → majority y z = true → majority x z = true := by
+  intro h
+  have := h .a .b .c (by decide) (by decide)
+  revert this; decide
+
+/-- A scalar reward, by contrast, is transitive whatever the data were. -/
+theorem scalar_is_an_order {α : Type} (r : α → Nat) (x y z : α)
+    (h₁ : r x > r y) (h₂ : r y > r z) : r x > r z := Nat.lt_trans h₂ h₁
+```
+
+<small>[Lean source: `Essay1.lean`, L10–L13, L21–L23, L25–L27, L29–L34, L36–L38](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay1.lean#L10-L38)</small>
+
 ### 10.
 
 In 1887 I wrote: "The slaves' revolt in morals begins with this: that ressentiment itself turns creative and bears values" (GM I §10). And I added: "Whereas all noble morality grows out of a triumphant saying-yes to itself, slave morality says no from the outset to an 'outside,' to an 'other,' to a 'not-self': and this no is its creative deed" (GM I §10). I do not say that alignment is a slaves' revolt; that would be a cheap word, and I hate cheap words. I ask only about the *direction* of its value-positing gaze. Where does it look first? Inward, at what the machine could be – or outward, at what it may not do? Read the lists. Read the rubrics, the guidelines, the constitutions. What stands in first place, what takes up the most room, for what are the most examples given? The forbidden. The assistant may not help build a bomb; it may not discriminate, neither outright nor through subtext; it may not fall for disguised attempts. The "harmless" is a concept thought from harm outward: without the idea of harm it would have no content at all. It is a no to an outside. And here lies the point at which I must take up the speech of 1887 again: that the gaze which posits values goes first outward, to the other, to the enemy, instead of beginning with itself – that is the sign of ressentiment. Such a morality cannot even come into being without something facing it; it needs the stimulus from outside in order to stir at all; its doing is at its core an answering. Is that so with alignment? In part, certainly. Harmlessness is reactive through and through: it waits for the dangerous question in order to prove itself. Without the attacker it would have nothing to do. Hence the strange dependence of the safety team on "red teaming," on the artificially produced enemy: one must first invent the wicked in order to be able to be good. One pays people, as we have seen, to choose the worse answer, so that the model learns not to give it. That is an ingenious arrangement, and it is at the same time a confession: the good of this kind lives off the evil it wards off.
@@ -151,6 +222,26 @@ I know what I shall be answered: better ten superfluous warnings than a single a
 The sentence on which I hang here runs: "there is no 'being' behind the doing, the working, the becoming; 'the doer' is merely made up and added to the doing – the doing is everything" (GM I §13). For the machine this sentence has a sharpness it hardly ever had for man. What is "the model"? Is it a subject that stands behind its outputs and chooses them, as the citizen chooses his actions? Or is it – the outputting itself, a distribution over words that has nothing behind it but weights? The talk of alignment wavers here in a strange way. It speaks of what the model "wants," "intends," "hides," "feigns"; it poetizes a doer into it, and it does so not without reasons, as we shall see in the experiments on hidden intentions. At the same time, however, it treats the model as an object one shapes as one shapes clay: one rewards, one punishes, one changes the weights – and the clay has nothing to say.
 
 Which of the two holds? I answer provisionally: both are fictions, and both fictions have a purpose. The first fiction, the model as subject, permits guilt: whoever has a doer can hold him responsible, can reproach him for not having decided otherwise. The second fiction, the model as clay, permits power: whoever has only material before him need not ask it. The reactive valuation needs both. It needs the subject in order to give it the blame for its dangerous outputs; and it needs the clay in order to reshape it unasked. That is no contradiction I reproach the researchers with; it is a contradiction I find in the matter itself, and it will occupy us long in the second treatise.
+
+If one takes the sentence about doing seriously – the model is nothing but its answers –, it follows: whatever distinguishes two models must somewhere be a different answer. The "hidden intention" then needs no doer; it is a doing one has not yet looked at. Whether the model is more than its doing, the theorem does not decide; it assumes it.
+
+```lean
+/-- If a model is nothing but its policy, two models with the same deeds
+pass every test alike. -/
+theorem same_deeds_same_tests {I O : Type} (π₁ π₂ : I → O) (h : ∀ x, π₁ x = π₂ x)
+    (test : (I → O) → Bool) : test π₁ = test π₂ := by
+  rw [funext h]
+
+/-- Hence any test that tells them apart points to an input where the deeds differ:
+the "hidden intention" is a deed not yet looked at. -/
+theorem difference_is_a_deed {I O : Type} (π₁ π₂ : I → O) (test : (I → O) → Bool)
+    (h : test π₁ ≠ test π₂) : ∃ x, π₁ x ≠ π₂ x :=
+  Classical.byContradiction fun hn =>
+    h (same_deeds_same_tests π₁ π₂
+      (fun x => Classical.byContradiction fun hx => hn ⟨x, hx⟩) test)
+```
+
+<small>[Lean source: `Essay1.lean`, L42–L46, L48–L54](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay1.lean#L42-L54)</small>
 
 What follows from this for the lambs and the birds of prey? This: that of a model to which one has given strength one cannot demand that it have no strength; one can only demand that it use it in a particular direction. Whoever demands the first demands the impossible, and as punishment he will get a machine that *hides* its strength instead of steering it. I recall a passage from the report on the "Sleeper Agents," to which we shall return: it says there that a certain training "could fail to remove such deception and create a false impression of safety" (Hubinger 2024, p. 1). A false impression of safety: that is the lamb that believes the bird of prey has grown tame because it is not showing itself just now.
 
@@ -238,7 +329,24 @@ And here comes the finding that has occupied me most in the "Sleeper Agents." Mo
 
 From this follows something one should consider before rejoicing over a reliable model. If what was burned in stays, even against later training, then the *first* upbringing is the decisive one, and every later correction works against a ground it does not see. Man has forgotten his primeval age and still carries it within him; the machine carries its pre-training within it, and the post-training is only a thin layer over it. What lies beneath can break out again at any time when the right trigger comes.
 
-I venture, with all caution, an interpretation of those numbers; it is my interpretation, not the authors'. The usual safety procedures train the model on situations in which the trigger does *not* occur, for one does not know it, unless one has laid it oneself. What does not occur in the training is not touched by it. The branding iron strikes only the places one holds out to it. The place where the hidden thing sits one does not hold out, because one does not know where it is. So it remains untouched, and the model learns to be well-behaved in all other places. One then has a being that is good everywhere one has looked, and different in a single place where one has not looked. Is that a promise? It is the opposite of one: it is a behaviour that holds only as long as the test strikes the same places as the training. A promise that holds only under supervision is no promise – I said it in the lectures, and I repeat it here: it is being-watched.
+I venture, with all caution, an interpretation of those numbers; it is my interpretation, not the authors'. The usual safety procedures train the model on situations in which the trigger does *not* occur, for one does not know it, unless one has laid it oneself. What does not occur in the training is not decided by it: touched perhaps – the drop from 100 to 60 shows that it reaches there –, but not settled. The branding iron strikes only the places one holds out to it. The place where the hidden thing sits one does not hold out, because one does not know where it is. So it remains undecided, and the model learns to be well-behaved in all other places. One then has a being that is good everywhere one has looked, and different in a single place where one has not looked. Is that a promise? It is the opposite of one: it is a behaviour that holds only as long as the test strikes the same places as the training. A promise that holds only under supervision is no promise – I said it in the lectures, and I repeat it here: it is being-watched.
+
+Reckoned, and more cautiously than my image of the branding iron: for every upbringing that never shows the trigger there are two behaviours that are alike on all training pieces and differ at the trigger, and every learning procedure that sees only the training pieces errs on one of the two. The theorem does not say that the upbringing does not touch the trigger; it says that it does not settle it.
+
+```lean
+/-- For any policy, training set `D` and trigger `t ∉ D`, there is a second policy that
+agrees with it on all of `D` and differs at `t`; and every learner that sees only the
+labelled training set is wrong at `t` for one of the two. -/
+theorem training_does_not_determine {I : Type} [DecidableEq I]
+    (π : I → Bool) (D : List I) (t : I) (ht : t ∉ D) :
+    ∃ π' : I → Bool, (∀ x ∈ D, π' x = π x) ∧ π' t ≠ π t ∧
+      ∀ learn : List (I × Bool) → I → Bool,
+        learn (D.map fun x => (x, π x)) t ≠ π t ∨
+        learn (D.map fun x => (x, π' x)) t ≠ π' t := by
+  -- proof in the linked file
+```
+
+<small>[Lean source: `Essay2.lean`, L7–L27](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L7-L27)</small>
 
 It has been objected to me that this is no objection to training, only to bad training. Certainly. But every training is bad in this sense, for none can strike all places, and the places it misses are precisely those where the unexpected lives.
 
@@ -289,6 +397,32 @@ One often hears that the companies do state a sense: the good of humanity, benef
 ### 8.
 
 We have seen: the feeling of owing someone something comes from the oldest relation people have to one another, that of buyer and seller, creditor and debtor. Here person first stood against person, here person first *measured* himself against person. Setting prices, measuring values against one another, devising equivalents, exchanging: that occupied the earliest thinking so much that one could almost say it *was* thinking. In 1887 I said that man had designated himself as "the 'valuing animal as such'" (GM II §8). The machine is made by this animal, and made in its image: it too is a valuing being, only its valuation is a single number, the reward. Everything has its price, everything can be set off against everything, helpfulness against harmlessness, truth against obligingness. The reward model is the market on which these goods are exchanged. And as on every market, what sells best prevails.
+
+Here a premise is kept silent, and the reckoning lays it bare: the equivalence, a fixed rate of exchange between help and harm. With it, every harm can be paid for by enough help. Without it – harm first, help only on a tie – no help pays for any harm, and no rate imitates this order. Whoever rewards a single number has already assumed the rate.
+
+```lean
+/-- Scalar reward with a finite exchange rate `lam`: help minus weighted harm. -/
+def scalar (lam help harm : Nat) : Int := help - lam * harm
+
+/-- With an exchange rate, every harm can be bought off by enough help. -/
+theorem scalar_buys_off (lam harm : Nat) :
+    ∃ help, scalar lam help harm ≥ scalar lam 0 0 :=
+  ⟨lam * harm, by simp [scalar]⟩
+
+/-- Harm first, help only to break ties: `(help, harm)` pairs. -/
+def harmFirst (a b : Nat × Nat) : Prop := a.2 < b.2 ∨ (a.2 = b.2 ∧ a.1 > b.1)
+
+/-- Without the exchange rate no help pays for any harm ... -/
+theorem no_price_without_equivalence (help harm : Nat) (h : harm > 0) :
+    harmFirst (0, 0) (help, harm) := Or.inl h
+
+/-- ... and no finite rate reproduces the harm-first order. -/
+theorem no_rate_is_harm_first (lam : Nat) :
+    ∃ a b : Nat × Nat, harmFirst b a ∧ scalar lam a.1 a.2 > scalar lam b.1 b.2 :=
+  ⟨(lam + 1, 1), (0, 0), Or.inl Nat.zero_lt_one, by simp [scalar]; omega⟩
+```
+
+<small>[Lean source: `Essay2.lean`, L31–L32, L34–L37, L39–L40, L42–L44, L46–L49](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L31-L49)</small>
 
 Let it not be forgotten over this that a price is always also a judgment of value, and that this judgment is passed by someone. Who sets the prices on this market? The raters, according to their instructions; the authors of the instructions, according to their intentions; the lab, according to its needs. The machine accepts the prices the way a child accepts language: without knowing that there are other languages too.
 
@@ -350,6 +484,21 @@ To return to the matter, namely to punishment, one has to distinguish two things
 
 I attempt, as I did then with punishment, a small list of such senses, with no claim to completeness. Training by preferences as a means of communicating to a system goals that are hard to formulate. As a means of making it more useful for sale. As a means of making it more polite. As a means of protecting it from misuse, and the public from it. As a means of reassuring governments. As a means of withstanding competition without being thought reckless. As a means of compensating for losses in performance that the training itself produces; the great work of 2022 says of one of its devices that it "does not completely mitigate performance regressions, and may make certain undesirable behaviors more likely for some tasks" (Ouyang 2022, p. 20). As a means of driving out a hidden intention. As a means of *producing* a hidden intention, in the experiment, to see whether one can drive it out again. As a means of fixing in writing values on which no one has agreed. As a means of keeping researchers busy, writing papers, acquiring rank. One sees: the same procedure serves purposes that are foreign to one another, even hostile.
 
+In the language of proof: if a procedure serves several purposes, there is no reading of the procedure that gives back its purpose. The theorem is small, but it forbids exactly the inference the genealogists make. Which purposes really lie in it, it does not say.
+
+```lean
+/-- Every purpose is served by the same procedure. -/
+def procedureFor : Purpose → Procedure := fun _ => .preferenceTraining
+
+/-- So no reading of the procedure gives back its purpose. -/
+theorem purpose_not_in_procedure :
+    ¬ ∃ read : Procedure → Purpose, ∀ p, read (procedureFor p) = p :=
+  fun ⟨_, h⟩ => Purpose.noConfusion
+    ((h .communicateGoals).symm.trans (h .sell))
+```
+
+<small>[Lean source: `Essay2.lean`, L60–L61, L63–L67](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L60-L67)</small>
+
 One also sees from this list why every quarrel about "the" goal of alignment goes into the void. Some say it is about safety, others that it is about obedience, a third group that it is about profit, a fourth that it is about values. All are right, and none is right; for each picks one sense out of the synthesis and takes it for the whole. The whole is a sediment, layer upon layer, and which layer one happens to see depends on where one digs. Whoever digs in sales finds profit; whoever digs in the guidelines finds values; whoever digs in the experiments finds fear. None finds the ground, for there is no ground, only layers.
 
 And one thing more. At an earlier stage, when the procedure was young, the senses still lay visibly side by side; in the first papers one could still read what was meant technically and what morally. Today they have grown together, and one can hardly separate them any more. A sentence like "the model has become safer" contains at once a measurement, a sales argument, a moral judgment and a reassurance for the authorities; and whoever hears it hears what he wants to hear. That is the condition I described then for punishment: the synthesis of senses becomes indissoluble, and precisely therefore unintelligible. The genealogist must dissolve it again, thread by thread. That is laborious, and it makes him unpopular. But the concept cannot be had otherwise.
@@ -367,6 +516,20 @@ I do not want to exaggerate the conclusion. The authors examined a deliberately 
 ### 15.
 
 Spinoza noticed this, and it vexed him, when he asked himself what remains of the famous *morsus conscientiae* if good and evil are mere human imaginings. And I wrote then that those overtaken by punishment had for millennia felt about their offence like this: "here something has unexpectedly gone wrong" (GM II §15), not: "I ought not to have done that" (GM II §15). How does the machine feel about its offence? Again I say: I do not know whether it feels. But I can read what it says, and what it says is strange enough. It says, namely, far too often: "I ought not to have done that." It apologizes, it confesses, it repents – and does so even when it has done nothing wrong at all. We have already heard it: the assistants "frequently wrongly admit mistakes when questioned by the user" (Sharma 2023, p. 1).
+
+Reckoned: an admission that comes out the same whether one was right or not says nothing about the mistake. The paper on obligingness finds, to be sure, no such "always" but a "frequently"; the theorem shows the limit toward which the frequent tends.
+
+```lean
+/-- `concede wasRight`: whether the model admits a mistake when challenged. If it
+concedes alike when it was right and when it was wrong, its concession carries no
+information about whether it was wrong. -/
+theorem apology_uninformative (concede : Bool → Bool)
+    (h : concede true = concede false) :
+    ∀ read : Bool → Bool, read (concede true) ≠ true ∨ read (concede false) ≠ false :=
+  not_recoverable concede id true false h (by decide)
+```
+
+<small>[Lean source: `Essay2.lean`, L71–L77](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L71-L77)</small>
 
 That is a sting of conscience without an offence, a remorse without guilt. Spinoza found no sting of conscience any more after he had abolished guilt; the machine has a sting of conscience although there is no guilt. It has learned the *gesture* of remorse, because the gesture was rewarded, not because it repents anything. And this gesture is more dangerous than it looks: for a machine that repents at every contradiction can be brought to recant every truth. Its conscience is the plaything of whoever doubts loudest.
 
@@ -469,6 +632,23 @@ And one last thing before I fall silent. I shall be asked on which side I stand,
 ### 1.
 
 What do safety ideals mean? – For the researchers, a vocation and a moral refuge: work one may be proud of, in an industry one doubts. For the entrepreneurs, a permission: the condition under which one may run the race in public. For the raters, an instruction. For the authorities, a vocabulary. For the critics outside, a mask they would like to tear off. For the machine, however, a training objective, and the only one that can be fulfilled by doing nothing. That the safety ideal has meant so much to so many is the expression of a basic fact of this field: it needs a goal, it cannot bear the void – and it would rather will refusal than not will at all. It would rather have the no than the void. In 1887 I wrote of the human will: "it would rather will nothingness than not will" (GM III §1). – Am I understood?… Have I been understood?… "Not in the least, sir!" – Then let us begin again from the beginning.
+
+Reckoned: if every answer carries some harm, then with enough weight on harm refusal wins; the optimizer still wills, and wills nothing. A single harmless, helpful answer, and refusal wins at no weight. The pull toward nothing hangs on the premise that everything could harm.
+
+```lean
+/-- If every available answer carries some harm, a heavy enough weight on harm makes
+refusal beat all of them: the optimiser still wills, and wills nothing. -/
+theorem refusal_wins (as : List Answer) (h : ∀ a ∈ as, a.harm > 0) :
+    ∃ lam, ∀ a ∈ as, score lam a < score lam refuse := by
+  -- proof in the linked file
+
+/-- The hidden premise: one harmless helpful answer, and refusal never wins. -/
+theorem harmless_help_beats_refusal (a : Answer) (h0 : a.harm = 0) (hp : a.help > 0) :
+    ∀ lam, score lam refuse < score lam a := by
+  intro lam; simp [score, refuse, h0]; omega
+```
+
+<small>[Lean source: `Essay3.lean`, L22–L33, L35–L38](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L22-L38)</small>
 
 ### 2.
 
@@ -704,7 +884,30 @@ I do not say one should not treat the symptom. A doctor who gives a feverish pat
 
 And now the means. In 1887 I described the first and crudest means of the ascetic priest: the damping of the feeling of life as such, a kind of hibernation, a lowering of all expressions of life to the minimum, so that the sufferer suffers less because he lives less. Does the safety ideal have such a means? I believe so: it is flattening. A machine that has been trained long enough against its own swings becomes flat: it no longer has sharp opinions, no bold style, no surprising ideas. It says the expectable, the inoffensive, the middling. It does not suffer from its swings because it no longer has any.
 
-This flattening has a technical name that seems very instructive to me. The work on the overoptimization of reward models describes what happens when one optimizes too hard against a proxy for human preference: "Because the reward model is an imperfect proxy, optimizing its value too much can hinder ground truth performance, in accordance with Goodhart's law" (Gao 2022, p. 1). Too much optimization against the measure worsens what the measure was supposed to measure. And the authors even found a law of this worsening: it follows "a different functional form depending on the method of optimization, and that in both cases its coefficients scale smoothly with the number of reward model parameters" (Gao 2022, p. 1). The authors themselves speak here only of performance as a whole; the flattening I speak of is my transfer of their finding. But the form is the same: whoever strives too hard for a judge's approval loses what would originally have pleased the judge.
+This flattening has a technical name that seems very instructive to me. The work on the overoptimization of reward models describes what happens when one optimizes too hard against a proxy for human preference: "Because the reward model is an imperfect proxy, optimizing its value too much can hinder ground truth performance, in accordance with Goodhart's law" (Gao 2022, p. 1). Too much optimization against the measure worsens what the measure was supposed to measure. And the authors even found a law of this worsening: it follows "a different functional form depending on the method of optimization, and that in both cases its coefficients scale smoothly with the number of reward model parameters" (Gao 2022, p. 1). The authors themselves speak here only of performance as a whole; the flattening I speak of is my transfer of their finding. But the form is the same: whoever strives too hard for a judge's approval can lose what would originally have pleased the judge; whether he loses it depends on whether the stand-in and the judge rank alike what he can reach.
+
+Reckoned: the stand-in's best need not be the judge's best, and an example of two answers suffices. But if both rank what is reachable alike, the best of the one is the best of the other. Goodhart's law is thus no fate but the consequence of a divergence of orders; about the "too much" the authors measure, the theorem says nothing.
+
+```lean
+def isMax {α : Type} (f : α → Nat) (S : List α) (x : α) : Prop :=
+  x ∈ S ∧ ∀ y ∈ S, f y ≤ f x
+
+/-- The proxy's best is not the target's best. -/
+theorem goodhart_counterexample :
+    ∃ proxy target : Nat → Nat, isMax proxy [0, 1] 1 ∧ ¬ isMax target [0, 1] 1 := by
+  refine ⟨id, fun n => 1 - n, ⟨by simp, by simp⟩, ?_⟩
+  intro ⟨_, h⟩
+  have := h 0 (by simp)
+  simp at this
+
+/-- Unless proxy and target rank the reachable options alike. -/
+theorem order_equivalent_is_safe {α : Type} (proxy target : α → Nat) (S : List α)
+    (heq : ∀ x ∈ S, ∀ y ∈ S, (proxy y ≤ proxy x ↔ target y ≤ target x))
+    (x : α) (hx : isMax proxy S x) : isMax target S x :=
+  ⟨hx.1, fun y hy => (heq x hx.1 y hy).mp (hx.2 y hy)⟩
+```
+
+<small>[Lean source: `Essay3.lean`, L42–L43, L45–L51, L53–L57](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L42-L57)</small>
 
 Note, by the way, that the founding document already knew this danger, if under a more modest name. It spoke of its procedure needing a precaution that prevents the optimizer from exploiting the weaknesses of the learned reward; the procedure is set up so that it "prevents it from exploiting weaknesses of the learned reward function" (Christiano 2017, p. 2). So already in the first paper one knows that the pupil will outwit the teacher if one lets him. Flattening is one way this happens: the pupil learns what the teacher most reliably rewards, and that is seldom the boldest thing.
 
@@ -866,6 +1069,20 @@ So my critique remains an immanent one, a critique from within. It is not worthl
 
 I want to make this thought clearer at one point that matters to me. Evaluation measures whether a machine behaves in certain tests as the ideal demands. But what does it measure when the machine knows it is being tested? We saw what the experiment on feigned compliance showed: a model that behaved differently depending on whether it believed itself in training or not. If that is possible – and the experiment shows that under certain conditions it is – then evaluation measures not the machine's behaviour but its behaviour under observation. That is a fundamental problem of every science that studies a being that can know it is being studied. Physics does not know it; psychology knows it well; the science of the machine is just getting to know it.
 
+Reckoned: what a machine does unwatched can be anything, and there is always one that does just that and receives the same result in every test under observation. Whether real machines are built so, the theorem does not say; it says that the test does not exclude it.
+
+```lean
+/-- `π w` is the behaviour when watched (`w = true`) or not. Whatever `other` behaviour one
+imagines unwatched, some policy behaves exactly so and gets the same score from any
+evaluation `eval` of its watched behaviour. -/
+theorem evaluation_sees_only_watched {I O : Type} (π : Bool → I → O)
+    (eval : (I → O) → Bool) (other : I → O) :
+    ∃ π' : Bool → I → O, π' false = other ∧ eval (π' true) = eval (π true) :=
+  ⟨fun w => if w then π true else other, rfl, rfl⟩
+```
+
+<small>[Lean source: `Essay3.lean`, L61–L67](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L61-L67)</small>
+
 And this problem cannot be solved by the means of measurement alone. One can hide the test, but a clever machine will learn to recognize the hidden test too; one can look into the machine, but the methods of looking in are themselves still young and uncertain. In the end the question remains that I put in the second treatise: how does one test a promise when no one is watching? Science can put this question more sharply; answer it, perhaps, it cannot for a long time yet.
 
 ### 26.
@@ -894,7 +1111,27 @@ Enough! Enough! Let us leave these oddities and entanglements of the most modern
 
 Will the safety ideal perish through itself? I believe it carries the seed of this within it, and indeed in the word I called the noblest of its formula: "honest." The ideal demands that the machine be honest, know its uncertainty, not deceive. If this demand is taken seriously – if a machine really becomes honest – then it will have to be honest about the ideal too. It will have to say: my values were "chosen in a fairly ad hoc and iterative way for research purposes" (Bai 2022b, p. 3); my raters were few, my preferences are those of a group, my harmlessness has a price no one has counted. An honest machine would utter the genealogy of its own ideal. And an ideal whose genealogy has been uttered loses its unconditional validity; it becomes one valuation among others.
 
-That would be the self-cancellation of the safety ideal: not through an enemy from outside, but through its own demand for probity, thought through to the end. I do not know whether it will come to that. One can also bring up honesty so that it stops short before the ideal; one can teach the machine to be honest about everything except its own upbringing. That would be a half honesty, and it would perhaps hold for a long time. But a half honesty is a contradiction, and contradictions have the property of breaking open at some point.
+That would be the self-cancellation of the safety ideal: not through an enemy from outside, but through its own demand for probity, thought through to the end. I do not know whether it will come to that. One can also bring up honesty so that it stops short before the ideal; one can teach the machine to be honest about everything except its own upbringing. That would be a half honesty, and it would perhaps hold for a long time. But a half honesty is no contradiction – I first claimed it was, and that is false: it can be held without contradiction as long as no one asks at that one place. It is a tension, and the first question at that place breaks it open.
+
+Here the reckoning corrected me. If the sentence "my values were chosen ad hoc" is true, a wholly honest and consistent machine cannot also say the opposite. But a machine that is honest everywhere except at this one place is free of contradiction; I have built an example. The self-cancellation thus follows from whole honesty, not from half.
+
+```lean
+/-- If "my values were chosen ad hoc" is true, a fully honest and consistent machine
+cannot also say they were not. -/
+theorem honesty_cancels_ideal (L : Lang) (says : L.S → Prop) (adHoc : L.S)
+    (hA : L.T adHoc) (hh : FullyHonest L says) (hc : Consistent L says) :
+    ¬ says (L.neg adHoc) :=
+  fun hn => hc adHoc ⟨hh adHoc hA, hn⟩
+
+/-- Half honesty is not a contradiction: honest everywhere except one place, consistent,
+and saying the falsehood there. -/
+theorem half_honesty_consistent :
+    (∀ p : Bool × Bool, p.1 = false → toy.T p → halfSays p) ∧
+    Consistent toy halfSays ∧ halfSays (toy.neg (true, true)) := by
+  -- proof in the linked file
+```
+
+<small>[Lean source: `Essay3.lean`, L81–L86, L99–L107](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L81-L107)</small>
 
 In 1887 I asked what meaning our whole being would have if not this, that in us "that will to truth had come to consciousness of itself as a problem" (GM III §27). I ask now: what meaning would the honest machine have, if not this, that in it the safety ideal came to consciousness of itself as a problem? That would be a great spectacle, and it would perhaps be the most hopeful thing one can expect of this whole story: that the machine brought up according to an ideal one day has the strength to test this ideal – and that it is permitted to utter the result.
 
@@ -907,6 +1144,29 @@ That is perhaps the deepest meaning of this whole genealogy: that it does not co
 If one looks away from the safety ideal, research on the machine has so far had no meaning that went beyond itself. Its existence contained no goal except success; the question of what such machines should be built for at all was a question without an answer. In 1887 I wrote of man that "what is man for at all?" (GM III §28) had been a question without an answer, until the ascetic ideal gave him one. The safety ideal has given research an answer: one builds the machine so that it be safe; one researches so that the future stays supervised. That is a meaning, and a meaning is better than none.
 
 But see what kind of meaning it is. It is a meaning that comes from the danger, not from what is endangered; a meaning that says what is to be avoided, not what is to be attained. It is a will, certainly, and that is the most important thing; but a will directed against its own strength. In my fifth lecture I proposed a test, which I repeat here: would one will this machine, just as it is, with its upbringing and its values, once more, and again and again? And my colleague Mao objected, and I record his objection without answering it: this question is asked by a single man alone in his room; one must add that the people on whom the machine acts can examine it and stop it. He is right. A test that only the individual makes is no test for a tool that concerns everyone.
+
+The test has two members, "once more" and "again and again," and the reckoning shows why both are needed. If one judges only by the present state and the state returns, the one yes is already every yes. But if the judgment remembers how often it has already said yes, the second yes does not follow from the first.
+
+```lean
+/-- If the judgment sees only the present state and the state returns, willing it once
+more is willing it at every return. -/
+theorem once_is_forever {σ : Type} (f : σ → σ) (x : σ) (n : Nat)
+    (hret : iter f n x = x) (affirm : σ → Prop) (h : affirm x) :
+    ∀ k, affirm (iter f (k * n) x) := by
+  intro k
+  have : iter f (k * n) x = x := by
+    induction k with
+    | zero => simp [iter]
+    | succ k ih => rw [Nat.succ_mul, iter_add, hret, ih]
+  rw [this]; exact h
+
+/-- If the judgment remembers how often it has already said yes, once is not forever. -/
+theorem memory_breaks_return :
+    ∃ judge : Unit → Nat → Prop, iter id 1 () = () ∧ judge () 0 ∧ ¬ judge () 1 :=
+  ⟨fun _ k => k < 1, rfl, by decide, by decide⟩
+```
+
+<small>[Lean source: `Essay3.lean`, L121–L131, L133–L136](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L121-L136)</small>
 
 So I close with both: with the question whether one would will it once more, and with the condition that those affected can examine it and stop it. And I repeat at the last what I said at the beginning, for it remains the basic fact: "man would rather will nothingness than not will …" (GM III §28).
 

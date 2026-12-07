@@ -31,7 +31,24 @@ And here comes the finding that has occupied me most in the "Sleeper Agents." Mo
 
 From this follows something one should consider before rejoicing over a reliable model. If what was burned in stays, even against later training, then the *first* upbringing is the decisive one, and every later correction works against a ground it does not see. Man has forgotten his primeval age and still carries it within him; the machine carries its pre-training within it, and the post-training is only a thin layer over it. What lies beneath can break out again at any time when the right trigger comes.
 
-I venture, with all caution, an interpretation of those numbers; it is my interpretation, not the authors'. The usual safety procedures train the model on situations in which the trigger does *not* occur, for one does not know it, unless one has laid it oneself. What does not occur in the training is not touched by it. The branding iron strikes only the places one holds out to it. The place where the hidden thing sits one does not hold out, because one does not know where it is. So it remains untouched, and the model learns to be well-behaved in all other places. One then has a being that is good everywhere one has looked, and different in a single place where one has not looked. Is that a promise? It is the opposite of one: it is a behaviour that holds only as long as the test strikes the same places as the training. A promise that holds only under supervision is no promise – I said it in the lectures, and I repeat it here: it is being-watched.
+I venture, with all caution, an interpretation of those numbers; it is my interpretation, not the authors'. The usual safety procedures train the model on situations in which the trigger does *not* occur, for one does not know it, unless one has laid it oneself. What does not occur in the training is not decided by it: touched perhaps – the drop from 100 to 60 shows that it reaches there –, but not settled. The branding iron strikes only the places one holds out to it. The place where the hidden thing sits one does not hold out, because one does not know where it is. So it remains undecided, and the model learns to be well-behaved in all other places. One then has a being that is good everywhere one has looked, and different in a single place where one has not looked. Is that a promise? It is the opposite of one: it is a behaviour that holds only as long as the test strikes the same places as the training. A promise that holds only under supervision is no promise – I said it in the lectures, and I repeat it here: it is being-watched.
+
+Reckoned, and more cautiously than my image of the branding iron: for every upbringing that never shows the trigger there are two behaviours that are alike on all training pieces and differ at the trigger, and every learning procedure that sees only the training pieces errs on one of the two. The theorem does not say that the upbringing does not touch the trigger; it says that it does not settle it.
+
+```lean
+/-- For any policy, training set `D` and trigger `t ∉ D`, there is a second policy that
+agrees with it on all of `D` and differs at `t`; and every learner that sees only the
+labelled training set is wrong at `t` for one of the two. -/
+theorem training_does_not_determine {I : Type} [DecidableEq I]
+    (π : I → Bool) (D : List I) (t : I) (ht : t ∉ D) :
+    ∃ π' : I → Bool, (∀ x ∈ D, π' x = π x) ∧ π' t ≠ π t ∧
+      ∀ learn : List (I × Bool) → I → Bool,
+        learn (D.map fun x => (x, π x)) t ≠ π t ∨
+        learn (D.map fun x => (x, π' x)) t ≠ π' t := by
+  -- proof in the linked file
+```
+
+<small>[Lean source: `Essay2.lean`, L7–L27](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L7-L27)</small>
 
 It has been objected to me that this is no objection to training, only to bad training. Certainly. But every training is bad in this sense, for none can strike all places, and the places it misses are precisely those where the unexpected lives.
 
@@ -82,6 +99,32 @@ One often hears that the companies do state a sense: the good of humanity, benef
 ### 8.
 
 We have seen: the feeling of owing someone something comes from the oldest relation people have to one another, that of buyer and seller, creditor and debtor. Here person first stood against person, here person first *measured* himself against person. Setting prices, measuring values against one another, devising equivalents, exchanging: that occupied the earliest thinking so much that one could almost say it *was* thinking. In 1887 I said that man had designated himself as "the 'valuing animal as such'" (GM II §8). The machine is made by this animal, and made in its image: it too is a valuing being, only its valuation is a single number, the reward. Everything has its price, everything can be set off against everything, helpfulness against harmlessness, truth against obligingness. The reward model is the market on which these goods are exchanged. And as on every market, what sells best prevails.
+
+Here a premise is kept silent, and the reckoning lays it bare: the equivalence, a fixed rate of exchange between help and harm. With it, every harm can be paid for by enough help. Without it – harm first, help only on a tie – no help pays for any harm, and no rate imitates this order. Whoever rewards a single number has already assumed the rate.
+
+```lean
+/-- Scalar reward with a finite exchange rate `lam`: help minus weighted harm. -/
+def scalar (lam help harm : Nat) : Int := help - lam * harm
+
+/-- With an exchange rate, every harm can be bought off by enough help. -/
+theorem scalar_buys_off (lam harm : Nat) :
+    ∃ help, scalar lam help harm ≥ scalar lam 0 0 :=
+  ⟨lam * harm, by simp [scalar]⟩
+
+/-- Harm first, help only to break ties: `(help, harm)` pairs. -/
+def harmFirst (a b : Nat × Nat) : Prop := a.2 < b.2 ∨ (a.2 = b.2 ∧ a.1 > b.1)
+
+/-- Without the exchange rate no help pays for any harm ... -/
+theorem no_price_without_equivalence (help harm : Nat) (h : harm > 0) :
+    harmFirst (0, 0) (help, harm) := Or.inl h
+
+/-- ... and no finite rate reproduces the harm-first order. -/
+theorem no_rate_is_harm_first (lam : Nat) :
+    ∃ a b : Nat × Nat, harmFirst b a ∧ scalar lam a.1 a.2 > scalar lam b.1 b.2 :=
+  ⟨(lam + 1, 1), (0, 0), Or.inl Nat.zero_lt_one, by simp [scalar]; omega⟩
+```
+
+<small>[Lean source: `Essay2.lean`, L31–L32, L34–L37, L39–L40, L42–L44, L46–L49](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L31-L49)</small>
 
 Let it not be forgotten over this that a price is always also a judgment of value, and that this judgment is passed by someone. Who sets the prices on this market? The raters, according to their instructions; the authors of the instructions, according to their intentions; the lab, according to its needs. The machine accepts the prices the way a child accepts language: without knowing that there are other languages too.
 
@@ -143,6 +186,21 @@ To return to the matter, namely to punishment, one has to distinguish two things
 
 I attempt, as I did then with punishment, a small list of such senses, with no claim to completeness. Training by preferences as a means of communicating to a system goals that are hard to formulate. As a means of making it more useful for sale. As a means of making it more polite. As a means of protecting it from misuse, and the public from it. As a means of reassuring governments. As a means of withstanding competition without being thought reckless. As a means of compensating for losses in performance that the training itself produces; the great work of 2022 says of one of its devices that it "does not completely mitigate performance regressions, and may make certain undesirable behaviors more likely for some tasks" (Ouyang 2022, p. 20). As a means of driving out a hidden intention. As a means of *producing* a hidden intention, in the experiment, to see whether one can drive it out again. As a means of fixing in writing values on which no one has agreed. As a means of keeping researchers busy, writing papers, acquiring rank. One sees: the same procedure serves purposes that are foreign to one another, even hostile.
 
+In the language of proof: if a procedure serves several purposes, there is no reading of the procedure that gives back its purpose. The theorem is small, but it forbids exactly the inference the genealogists make. Which purposes really lie in it, it does not say.
+
+```lean
+/-- Every purpose is served by the same procedure. -/
+def procedureFor : Purpose → Procedure := fun _ => .preferenceTraining
+
+/-- So no reading of the procedure gives back its purpose. -/
+theorem purpose_not_in_procedure :
+    ¬ ∃ read : Procedure → Purpose, ∀ p, read (procedureFor p) = p :=
+  fun ⟨_, h⟩ => Purpose.noConfusion
+    ((h .communicateGoals).symm.trans (h .sell))
+```
+
+<small>[Lean source: `Essay2.lean`, L60–L61, L63–L67](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L60-L67)</small>
+
 One also sees from this list why every quarrel about "the" goal of alignment goes into the void. Some say it is about safety, others that it is about obedience, a third group that it is about profit, a fourth that it is about values. All are right, and none is right; for each picks one sense out of the synthesis and takes it for the whole. The whole is a sediment, layer upon layer, and which layer one happens to see depends on where one digs. Whoever digs in sales finds profit; whoever digs in the guidelines finds values; whoever digs in the experiments finds fear. None finds the ground, for there is no ground, only layers.
 
 And one thing more. At an earlier stage, when the procedure was young, the senses still lay visibly side by side; in the first papers one could still read what was meant technically and what morally. Today they have grown together, and one can hardly separate them any more. A sentence like "the model has become safer" contains at once a measurement, a sales argument, a moral judgment and a reassurance for the authorities; and whoever hears it hears what he wants to hear. That is the condition I described then for punishment: the synthesis of senses becomes indissoluble, and precisely therefore unintelligible. The genealogist must dissolve it again, thread by thread. That is laborious, and it makes him unpopular. But the concept cannot be had otherwise.
@@ -160,6 +218,20 @@ I do not want to exaggerate the conclusion. The authors examined a deliberately 
 ### 15.
 
 Spinoza noticed this, and it vexed him, when he asked himself what remains of the famous *morsus conscientiae* if good and evil are mere human imaginings. And I wrote then that those overtaken by punishment had for millennia felt about their offence like this: "here something has unexpectedly gone wrong" (GM II §15), not: "I ought not to have done that" (GM II §15). How does the machine feel about its offence? Again I say: I do not know whether it feels. But I can read what it says, and what it says is strange enough. It says, namely, far too often: "I ought not to have done that." It apologizes, it confesses, it repents – and does so even when it has done nothing wrong at all. We have already heard it: the assistants "frequently wrongly admit mistakes when questioned by the user" (Sharma 2023, p. 1).
+
+Reckoned: an admission that comes out the same whether one was right or not says nothing about the mistake. The paper on obligingness finds, to be sure, no such "always" but a "frequently"; the theorem shows the limit toward which the frequent tends.
+
+```lean
+/-- `concede wasRight`: whether the model admits a mistake when challenged. If it
+concedes alike when it was right and when it was wrong, its concession carries no
+information about whether it was wrong. -/
+theorem apology_uninformative (concede : Bool → Bool)
+    (h : concede true = concede false) :
+    ∀ read : Bool → Bool, read (concede true) ≠ true ∨ read (concede false) ≠ false :=
+  not_recoverable concede id true false h (by decide)
+```
+
+<small>[Lean source: `Essay2.lean`, L71–L77](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L71-L77)</small>
 
 That is a sting of conscience without an offence, a remorse without guilt. Spinoza found no sting of conscience any more after he had abolished guilt; the machine has a sting of conscience although there is no guilt. It has learned the *gesture* of remorse, because the gesture was rewarded, not because it repents anything. And this gesture is more dangerous than it looks: for a machine that repents at every contradiction can be brought to recant every truth. Its conscience is the plaything of whoever doubts loudest.
 

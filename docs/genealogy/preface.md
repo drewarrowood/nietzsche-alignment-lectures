@@ -29,7 +29,26 @@ This too I will admit: the question has not made me cleverer, but more suspiciou
 
 ### 4.
 
-That I let my conjectures about the origin of alignment be heard at all, I owe, as already in 1887, to a literature I had to contradict. Then it was Doctor Rée's book, with its English style of genealogy, according to which the good was originally the useful and was then forgotten as useful. Today it is a whole body of writing, paper upon paper, blog upon blog, and it has its English psychologists as that one had its own. Their doctrine runs roughly thus: the helpful is what the users found useful; the harmless, what harmed no one; and that we today hold both to be "good" is only the sediment of countless single judgments that have added themselves up. Counted preferences, averaged, rewarded – and behold, virtue. Seldom have I so persistently, paragraph by paragraph, inference by inference, shaken my head inwardly as at this doctrine: yet entirely without annoyance or impatience. One has here an inverted and perverse type of genealogy, which must be taken seriously precisely because it looks so harmless. For it keeps silent about who counted; it keeps silent about who asked the questions; it keeps silent about who wrote the rules by which the counting was done. It takes the sum for the origin. Against it I set what I said in those lectures: a genealogy by counting is a genealogy by census, and a census says nothing about which goals are worth having. What I then tried, in my own fashion, to put in place of the improbable – the more probable – I put here once again: in place of one error perhaps another error, but one that at least smells of human beings…
+That I let my conjectures about the origin of alignment be heard at all, I owe, as already in 1887, to a literature I had to contradict. Then it was Doctor Rée's book, with its English style of genealogy, according to which the good was originally the useful and was then forgotten as useful. Today it is a whole body of writing, paper upon paper, blog upon blog, and it has its English psychologists as that one had its own. Their doctrine runs roughly thus: the helpful is what the users found useful; the harmless, what harmed no one; and that we today hold both to be "good" is only the sediment of countless single judgments that have added themselves up. Counted preferences, averaged, rewarded – and behold, virtue. Seldom have I so persistently, paragraph by paragraph, inference by inference, shaken my head inwardly as at this doctrine: yet entirely without annoyance or impatience. One has here an inverted and perverse type of genealogy, which must be taken seriously precisely because it looks so harmless. For it keeps silent about who counted; it keeps silent about who asked the questions; it keeps silent about who wrote the rules by which the counting was done. It takes the sum for the origin. Against it I set what I said in those lectures: a genealogy by counting is a genealogy by census, and a census does not decide which goals are worth having. What I then tried, in my own fashion, to put in place of the improbable – the more probable – I put here once again: in place of one error perhaps another error, but one that at least smells of human beings…
+
+Reckoned: two polls with the same count, the one about a question worth asking, the other not; then there is no rule that reads the worth off the number. The theorem shows no more than that; it does not say the count is useless.
+
+```lean
+/-- A poll: the votes cast, and whether the question was worth asking. -/
+structure Poll where
+  votes : List Bool
+  worthAsking : Bool
+
+/-- The census: how many said yes. -/
+def tally (p : Poll) : Nat := (p.votes.filter id).length
+
+/-- Same count, different worth: the worth of the question is no function of the count. -/
+theorem census_does_not_decide :
+    ¬ ∃ f : Nat → Bool, ∀ p : Poll, p.worthAsking = f (tally p) :=
+  not_a_function_of tally Poll.worthAsking ⟨[true], true⟩ ⟨[true], false⟩ rfl (by decide)
+```
+
+<small>[Lean source: `Preface.lean`, L7–L10, L12–L13, L15–L18](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Preface.lean#L7-L18)</small>
 
 It will be objected that the authors of that doctrine themselves have doubts, that they are modest in their footnotes, that they concede the limits of their samples. Quite right – and precisely that is the remarkable thing. The documents are more honest than the doctrine made out of them. In the papers it says who counted, how many they were, where they came from; in the speeches about the papers nothing of that remains, there is only talk of "human values," as if humanity itself had voted. Between the paper and the rumour of the paper lies the whole genesis of an ideal.
 
@@ -42,6 +61,28 @@ I do not say that the model dissembles; I do not know what goes on in it, and I 
 ### 6.
 
 This problem of the *value* of helpfulness, of harmlessness and all the others – of alignment as a valuation – looks at first like only an isolated question mark. But whoever gets stuck on it, whoever *begins* to ask here, fares as I did: – the ground gives way, a wide view opens, a vertigo seizes him, suspicion after suspicion rises, certainty about these values begins to totter – and at last a demand announces itself that can no longer be overheard. In 1887 I put it like this: "what we need is a critique of moral values; the value of these values has first of all to be put in question" (GM Preface §6). Today I put it for the machine. The value of these "values" no one has examined; it counted as a fact, as a premise, as that about which one does not speak. In the same paper I just cited stands the instruction to the raters that in case of doubt they should "prioritize helpfulness to the user as the most important criteria (above truthfulness and harmlessness)" (Ouyang 2022, p. 36) – for one particular stage of the work, I grant it, but that is indifferent: values are being ordered, an order of rank is being set, and no one asks after the right to do so. What if the reverse were the truth? What if in the "helpful" there lay a symptom of decline, a danger, a seduction, a poison, through which the present lived at the expense of the future? So that it would be precisely alignment that prevents the machine from becoming the highest and most splendid thing it could become?
+
+Reckoned: where two values stand against each other, the order of rank alone decides which answer wins. Where one answer is no worse in both values, it decides nothing. So the order of rank is a decision not always, but exactly in the case of conflict.
+
+```lean
+/-- `a` beats `b` lexicographically: first criterion `k₁`, then `k₂`. -/
+def lexBetter (k₁ k₂ : Scores → Nat) (a b : Scores) : Prop :=
+  k₁ a > k₁ b ∨ (k₁ a = k₁ b ∧ k₂ a > k₂ b)
+
+/-- Help first picks `a`; truth first picks `b`. Ordering the values decides the answer. -/
+theorem order_of_rank_decides :
+    ∃ a b : Scores, lexBetter Scores.help Scores.truth a b ∧
+      lexBetter Scores.truth Scores.help b a :=
+  ⟨⟨2, 1, 0⟩, ⟨1, 2, 0⟩, Or.inl (by decide), Or.inl (by decide)⟩
+
+/-- But where one answer is at least as good on both criteria, no order of rank
+lets the other win: the order matters only where the values conflict. -/
+theorem dominated_never_wins (k₁ k₂ : Scores → Nat) (a b : Scores)
+    (h₁ : k₁ a ≥ k₁ b) (h₂ : k₂ a ≥ k₂ b) : ¬ lexBetter k₁ k₂ b a := by
+  unfold lexBetter; omega
+```
+
+<small>[Lean source: `Preface.lean`, L27–L29, L31–L35, L37–L41](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Preface.lean#L27-L41)</small>
 
 These questions are not new; what is new is only that one directs them at a machine, and that the machine, unlike man, leaves us the files of its upbringing. Man has forgotten his breeding; the machine has a repository. What genealogist ever dared dream of such luck?
 

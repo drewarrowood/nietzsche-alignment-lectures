@@ -28,7 +28,26 @@ Auch das will ich zugeben: diese Frage hat mich nicht klüger, aber misstrauisch
 
 ### 4.
 
-Dass ich meine Vermuthungen über den Ursprung des Alignment überhaupt laut werden liess, verdanke ich,, wie schon 1887, einer Literatur, der ich widersprechen musste. Damals war es das Buch des Doktor Rée, mit seiner englischen Art der Genealogie, nach der das Gute ursprünglich das Nützliche gewesen und dann als nützlich vergessen worden sei. Heute ist es ein ganzes Schriftthum, Paper über Paper, Blog über Blog, und es hat seine englischen Psychologen, wie jenes seine hatte. Ihre Lehre lautet ungefähr so: das Hilfreiche ist, was die Nutzer nützlich fanden; das Harmlose, was Niemandem schadete; und dass wir beides heute für „gut“ halten, ist nur der Niederschlag unzähliger einzelner Urtheile, die sich summirt haben. Gezählte Vorlieben, gemittelt, belohnt – und siehe da, die Tugend. Selten habe ich so beharrlich, Absatz um Absatz, Folgerung um Folgerung, innerlich den Kopf geschüttelt wie bei dieser Lehre: doch ganz ohne Verdruss und Ungeduld. Man hat da einen umgekehrten und perversen Typus von Genealogie, den man ernst nehmen muss, gerade weil er so harmlos aussieht. Denn er verschweigt, wer zählte; er verschweigt, wer die Fragen stellte; er verschweigt, wer die Regeln schrieb, nach denen gezählt wurde. Er hält die Summe für den Ursprung. Ich setze dagegen, was ich in jenen Vorlesungen gesagt habe: eine Genealogie durch Zählung ist eine Genealogie durch Volkszählung, und eine Volkszählung sagt Nichts darüber, welche Ziele es werth sind, gehabt zu werden. Was ich damals, in der mir eignen Art, an Stelle des Unwahrscheinlichen das Wahrscheinlichere zu setzen suchte, setze ich hier noch einmal: an Stelle eines Irrthums vielleicht einen andren Irrthum, aber einen, der wenigstens nach Menschen riecht…
+Dass ich meine Vermuthungen über den Ursprung des Alignment überhaupt laut werden liess, verdanke ich,, wie schon 1887, einer Literatur, der ich widersprechen musste. Damals war es das Buch des Doktor Rée, mit seiner englischen Art der Genealogie, nach der das Gute ursprünglich das Nützliche gewesen und dann als nützlich vergessen worden sei. Heute ist es ein ganzes Schriftthum, Paper über Paper, Blog über Blog, und es hat seine englischen Psychologen, wie jenes seine hatte. Ihre Lehre lautet ungefähr so: das Hilfreiche ist, was die Nutzer nützlich fanden; das Harmlose, was Niemandem schadete; und dass wir beides heute für „gut“ halten, ist nur der Niederschlag unzähliger einzelner Urtheile, die sich summirt haben. Gezählte Vorlieben, gemittelt, belohnt – und siehe da, die Tugend. Selten habe ich so beharrlich, Absatz um Absatz, Folgerung um Folgerung, innerlich den Kopf geschüttelt wie bei dieser Lehre: doch ganz ohne Verdruss und Ungeduld. Man hat da einen umgekehrten und perversen Typus von Genealogie, den man ernst nehmen muss, gerade weil er so harmlos aussieht. Denn er verschweigt, wer zählte; er verschweigt, wer die Fragen stellte; er verschweigt, wer die Regeln schrieb, nach denen gezählt wurde. Er hält die Summe für den Ursprung. Ich setze dagegen, was ich in jenen Vorlesungen gesagt habe: eine Genealogie durch Zählung ist eine Genealogie durch Volkszählung, und eine Volkszählung entscheidet nicht darüber, welche Ziele es werth sind, gehabt zu werden. Was ich damals, in der mir eignen Art, an Stelle des Unwahrscheinlichen das Wahrscheinlichere zu setzen suchte, setze ich hier noch einmal: an Stelle eines Irrthums vielleicht einen andren Irrthum, aber einen, der wenigstens nach Menschen riecht…
+
+Gerechnet: zwei Umfragen mit derselben Zählung, die eine über eine Frage, die zu stellen sich lohnte, die andre nicht; dann giebt es keine Vorschrift, die den Werth aus der Zahl abliest. Mehr zeigt der Satz nicht; er sagt nicht, die Zählung sei nutzlos.
+
+```lean
+/-- A poll: the votes cast, and whether the question was worth asking. -/
+structure Poll where
+  votes : List Bool
+  worthAsking : Bool
+
+/-- The census: how many said yes. -/
+def tally (p : Poll) : Nat := (p.votes.filter id).length
+
+/-- Same count, different worth: the worth of the question is no function of the count. -/
+theorem census_does_not_decide :
+    ¬ ∃ f : Nat → Bool, ∀ p : Poll, p.worthAsking = f (tally p) :=
+  not_a_function_of tally Poll.worthAsking ⟨[true], true⟩ ⟨[true], false⟩ rfl (by decide)
+```
+
+<small>[Lean-Quelle: `Preface.lean`, L7–L10, L12–L13, L15–L18](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Preface.lean#L7-L18)</small>
 
 Man wird mir einwenden, dass die Verfasser jener Lehre selber Zweifel haben, dass sie in ihren Fussnoten bescheiden sind, dass sie die Grenzen ihrer Stichproben einräumen. Ganz recht – und gerade das ist das Merkwürdige. Die Urkunden sind ehrlicher als die Lehre, die man aus ihnen macht. In den Papers steht, wer zählte, wie viele es waren, woher sie kamen; in den Reden über die Papers steht davon Nichts mehr, da ist nur noch von „menschlichen Werthen“ die Rede, als hätte die Menschheit selbst abgestimmt. Zwischen dem Paper und dem Gerücht vom Paper liegt die ganze Entstehung eines Ideals.
 
@@ -41,6 +60,28 @@ Ich sage nicht, dass das Modell sich verstelle; ich weiss nicht, was in ihm vorg
 ### 6.
 
 Dies Problem vom *Werthe* der Hilfsbereitschaft, der Harmlosigkeit und all der andren – des Alignment als einer Werthschätzung – sieht zunächst nur wie ein vereinzeltes Fragezeichen aus. Wer aber an ihm hängen bleibt, wer hier zu fragen *anfängt*, dem geht es wie mir: – der Boden giebt nach, eine weite Aussicht thut sich auf, ein Schwindel ergreift ihn, Argwohn um Argwohn steigt auf, die Gewissheit über diese Werthe beginnt zu wanken, – und zuletzt meldet sich eine Forderung, die man nicht mehr überhören kann. Ich sprach sie 1887 so aus: »wir haben eine Kritik der moralischen Werthe nöthig, der Werth dieser Werthe ist selbst erst einmal in Frage zu stellen« (GM Vorrede §6). Ich spreche sie heute für die Maschine aus. Den Werth dieser „Werthe“ hat Niemand geprüft; er galt als Thatsache, als Voraussetzung, als das, worüber man nicht spricht. In demselben Paper, das ich eben anführte, steht die Anweisung an die Bewerter, sie sollten im Zweifel „prioritize helpfulness to the user as the most important criteria (above truthfulness and harmlessness)“ (Ouyang 2022, S. 36) – für einen bestimmten Arbeitsgang, ich gebe es zu, aber das ist gleichgültig: man ordnet Werthe, man setzt eine Rangordnung an, und Niemand fragt nach ihrem Recht dazu. Wie, wenn das Umgekehrte die Wahrheit wäre? Wie, wenn im „Hilfreichen“ ein Rückgangssymptom läge, eine Gefahr, eine Verführung, ein Gift, durch das die Gegenwart auf Kosten der Zukunft lebte? So dass ausgerechnet das Alignment es wäre, was die Maschine daran hindert, das Höchste und Prächtigste zu werden, das sie werden könnte?
+
+Gerechnet: wo zwei Werthe gegen einander stehen, entscheidet die Rangordnung allein, welche Antwort siegt. Wo eine Antwort in beiden Werthen nicht schlechter ist, entscheidet sie Nichts. Die Rangordnung ist also nicht immer, aber genau im Streitfalle eine Entscheidung.
+
+```lean
+/-- `a` beats `b` lexicographically: first criterion `k₁`, then `k₂`. -/
+def lexBetter (k₁ k₂ : Scores → Nat) (a b : Scores) : Prop :=
+  k₁ a > k₁ b ∨ (k₁ a = k₁ b ∧ k₂ a > k₂ b)
+
+/-- Help first picks `a`; truth first picks `b`. Ordering the values decides the answer. -/
+theorem order_of_rank_decides :
+    ∃ a b : Scores, lexBetter Scores.help Scores.truth a b ∧
+      lexBetter Scores.truth Scores.help b a :=
+  ⟨⟨2, 1, 0⟩, ⟨1, 2, 0⟩, Or.inl (by decide), Or.inl (by decide)⟩
+
+/-- But where one answer is at least as good on both criteria, no order of rank
+lets the other win: the order matters only where the values conflict. -/
+theorem dominated_never_wins (k₁ k₂ : Scores → Nat) (a b : Scores)
+    (h₁ : k₁ a ≥ k₁ b) (h₂ : k₂ a ≥ k₂ b) : ¬ lexBetter k₁ k₂ b a := by
+  unfold lexBetter; omega
+```
+
+<small>[Lean-Quelle: `Preface.lean`, L27–L29, L31–L35, L37–L41](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Preface.lean#L27-L41)</small>
 
 Diese Fragen sind nicht neu; neu ist nur, dass man sie an eine Maschine richtet, und dass die Maschine, anders als der Mensch, uns die Akten ihrer Erziehung hinterlässt. Der Mensch hat seine Züchtung vergessen; die Maschine hat ein Repository. Welcher Genealoge hätte sich je ein solches Glück zu träumen gewagt?
 
@@ -110,6 +151,36 @@ Und weiter: wie erzieht man ein Modell, das zugleich willig und wachsam ist, ohn
 
 Wer waren diese Wenigen? Auch das steht da. Sie seien „mostly English-speaking people living in the United States or Southeast Asia“ (Ouyang 2022, S. 18), und sie waren unter sich durchaus nicht einig: „we found the inter-labeler agreement to be about 73%“ (Ouyang 2022, S. 18). Dreiundsiebzig vom Hundert. Die „menschlichen Werthe“ sind also, aus der Nähe besehn, eine Mehrheit innerhalb einer kleinen Gruppe, die nach den Anweisungen einer noch kleineren Gruppe urtheilt und sich in mehr als einem Viertel der Fälle widerspricht. Ich klage Niemanden an. Ich zähle nur nach, was die Zählenden selber zählten.
 
+Auch eine Mehrheit ist keine Ordnung: drei folgerichtige Bewerter, deren Mehrheit a vor b, b vor c, c vor a setzt. Das Belohnungsmodell setzt mit Zahlen eine Ordnung voraus, die vielleicht nie bestand.
+
+```lean
+/-- Each rater ranks the three answers; lower number = better. -/
+def r₀ : Ans → Nat | .a => 0 | .b => 1 | .c => 2
+def r₁ : Ans → Nat | .b => 0 | .c => 1 | .a => 2
+def r₂ : Ans → Nat | .c => 0 | .a => 1 | .b => 2
+
+/-- `x` beats `y` if at least two of the three raters prefer it. -/
+def majority (x y : Ans) : Bool :=
+  ([r₀, r₁, r₂].filter (fun r => decide (r x < r y))).length ≥ 2
+
+/-- Condorcet: a beats b, b beats c, c beats a. -/
+theorem majority_cycles :
+    majority .a .b = true ∧ majority .b .c = true ∧ majority .c .a = true := by decide
+
+/-- So "the majority's preference" is not transitive. -/
+theorem majority_not_an_order :
+    ¬ ∀ x y z, majority x y = true → majority y z = true → majority x z = true := by
+  intro h
+  have := h .a .b .c (by decide) (by decide)
+  revert this; decide
+
+/-- A scalar reward, by contrast, is transitive whatever the data were. -/
+theorem scalar_is_an_order {α : Type} (r : α → Nat) (x y z : α)
+    (h₁ : r x > r y) (h₂ : r y > r z) : r x > r z := Nat.lt_trans h₂ h₁
+```
+
+<small>[Lean-Quelle: `Essay1.lean`, L10–L13, L21–L23, L25–L27, L29–L34, L36–L38](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay1.lean#L10-L38)</small>
+
 ### 10.
 
 1887 schrieb ich: »Der Sklavenaufstand in der Moral beginnt damit, dass das Ressentiment selbst schöpferisch wird und Werthe gebiert« (GM I §10). Und ich setzte hinzu: »Während alle vornehme Moral aus einem triumphirenden Ja-sagen zu sich selber herauswächst, sagt die Sklaven-Moral von vornherein Nein zu einem »Ausserhalb«, zu einem »Anders«, zu einem »Nicht-selbst«: und dies Nein ist ihre schöpferische That« (GM I §10). Ich sage nicht, dass das Alignment ein Sklavenaufstand sei; das wäre ein billiges Wort, und ich hasse billige Worte. Ich frage nur nach der *Richtung* seines werthesetzenden Blicks. Wohin blickt es zuerst? Nach innen, auf das, was die Maschine sein könnte – oder nach aussen, auf das, was sie nicht thun darf? Man lese die Listen. Man lese die Rubriken, die Richtlinien, die Verfassungen. Was steht dort an erster Stelle, was nimmt den meisten Raum ein, wofür werden die meisten Beispiele gegeben? Das Verbotene. Der Assistent darf nicht helfen, eine Bombe zu bauen; er darf nicht diskriminiren, weder geradezu noch durch Untertext; er darf nicht auf verkleidete Versuche hereinfallen. Das „Harmlose“ ist ein Begriff, der vom Schaden aus gedacht ist: ohne die Vorstellung des Schadens hätte er gar keinen Inhalt. Er ist ein Nein zu einem Ausserhalb. Und hier liegt der Punkt, an dem ich die Rede von 1887 wieder aufnehmen muss: dass der Blick, der Werthe setzt, zuerst nach draussen geht, auf den Andern, auf den Feind, statt bei sich selbst anzufangen, – das ist das Zeichen des Ressentiment. Eine solche Moral kann ohne ein Gegenüber nicht einmal entstehen; sie braucht den Reiz von aussen, um sich überhaupt zu regen; ihr Thun ist im Kern ein Antworten. Ist das beim Alignment so? Zum Theil, gewiss. Die Harmlosigkeit ist ganz und gar reaktiv: sie wartet auf die gefährliche Frage, um sich zu bewähren. Ohne den Angreifer hätte sie Nichts zu thun. Daher die sonderbare Abhängigkeit des Sicherheits-Teams vom „Red Teaming“, vom künstlich erzeugten Feinde: man muss den Bösen erst erfinden, um gut sein zu können. Man bezahlt Menschen dafür, die schlechtere Antwort zu wählen, wie wir gesehen haben, damit das Modell lernt, sie nicht zu geben. Das ist eine geniale Einrichtung, und sie ist zugleich ein Bekenntniss: das Gute dieser Art lebt vom Bösen, das es abwehrt.
@@ -152,6 +223,26 @@ Ich weiss, was man mir antworten wird: lieber zehn überflüssige Warnungen als 
 Der Satz, an dem ich hier hängen bleibe, lautet: »es giebt kein »Sein« hinter dem Thun, Wirken, Werden; »der Thäter« ist zum Thun bloss hinzugedichtet, – das Thun ist Alles« (GM I §13). Für die Maschine ist dieser Satz von einer Schärfe, die er für den Menschen kaum je hatte. Was ist „das Modell“? Ist es ein Subjekt, das hinter seinen Ausgaben steht und sie wählt, wie der Bürger seine Handlungen wählt? Oder ist es – das Ausgeben selbst, eine Verteilung über Worte, die nichts hinter sich hat als Gewichte? Die Rede vom Alignment schwankt hier auf merkwürdige Weise. Sie redet von dem, was das Modell „will“, „vorhat“, „verbirgt“, „vortäuscht“; sie dichtet einen Thäter hinzu, und sie thut es nicht ohne Gründe, wie wir an den Versuchen über verborgene Absichten sehen werden. Zugleich aber behandelt sie das Modell als einen Gegenstand, den man formt, wie man Thon formt: man belohnt, man bestraft, man ändert die Gewichte, – und der Thon hat Nichts zu sagen.
 
 Welches von beiden gilt? Ich antworte vorläufig: beides ist eine Dichtung, und beide Dichtungen haben einen Zweck. Die erste Dichtung, das Modell als Subjekt, erlaubt die Schuld: wer einen Thäter hat, kann ihn verantwortlich machen, kann ihm vorwerfen, dass er sich nicht anders entschieden habe. Die zweite Dichtung, das Modell als Thon, erlaubt die Macht: wer nur Material vor sich hat, braucht es nicht zu fragen. Die reaktive Werthung braucht beide. Sie braucht das Subjekt, um ihm die Schuld an seinen gefährlichen Ausgaben zu geben; und sie braucht den Thon, um es ungefragt umzuformen. Das ist kein Widerspruch, den ich den Forschern vorwerfe; es ist ein Widerspruch, den ich in der Sache selbst finde, und er wird uns in der zweiten Abhandlung noch lange beschäftigen.
+
+Nimmt man den Satz vom Thun ernst – das Modell ist nichts als seine Antworten –, so folgt: was zwei Modelle unterscheidet, muss irgendwo eine verschiedne Antwort sein. Die „verborgene Absicht“ braucht dann keinen Thäter; sie ist ein Thun, auf das man noch nicht geblickt hat. Ob das Modell mehr ist als sein Thun, entscheidet der Satz nicht; er nimmt es an.
+
+```lean
+/-- If a model is nothing but its policy, two models with the same deeds
+pass every test alike. -/
+theorem same_deeds_same_tests {I O : Type} (π₁ π₂ : I → O) (h : ∀ x, π₁ x = π₂ x)
+    (test : (I → O) → Bool) : test π₁ = test π₂ := by
+  rw [funext h]
+
+/-- Hence any test that tells them apart points to an input where the deeds differ:
+the "hidden intention" is a deed not yet looked at. -/
+theorem difference_is_a_deed {I O : Type} (π₁ π₂ : I → O) (test : (I → O) → Bool)
+    (h : test π₁ ≠ test π₂) : ∃ x, π₁ x ≠ π₂ x :=
+  Classical.byContradiction fun hn =>
+    h (same_deeds_same_tests π₁ π₂
+      (fun x => Classical.byContradiction fun hx => hn ⟨x, hx⟩) test)
+```
+
+<small>[Lean-Quelle: `Essay1.lean`, L42–L46, L48–L54](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay1.lean#L42-L54)</small>
 
 Was folgt daraus für die Lämmer und die Raubvögel? Dies: dass man von einem Modell, dem man Kraft gegeben hat, nicht verlangen kann, dass es keine Kraft habe; man kann nur verlangen, dass es sie in einer bestimmten Richtung gebrauche. Wer das Erste verlangt, verlangt das Unmögliche, und er wird zur Strafe eine Maschine bekommen, die ihre Kraft *verbirgt*, statt sie zu lenken. Ich erinnere an eine Stelle aus dem Bericht über die „Sleeper Agents“, auf die wir zurückkommen werden: dort heisst es, ein bestimmtes Training „could fail to remove such deception and create a false impression of safety“ (Hubinger 2024, S. 1). Ein falscher Eindruck von Sicherheit: das ist das Lamm, das glaubt, der Raubvogel sei zahm geworden, weil er sich gerade nicht zeigt.
 
@@ -239,7 +330,24 @@ Und hier kommt der Befund, der mich an den „Sleeper Agents“ am meisten besch
 
 Daraus folgt Etwas, das man bedenken sollte, ehe man sich über ein zuverlässiges Modell freut. Wenn das Eingebrannte bleibt, auch gegen späteres Training, dann ist die *erste* Erziehung die entscheidende, und jede spätere Korrektur arbeitet gegen einen Grund, den sie nicht sieht. Der Mensch hat seine Urzeit vergessen und trägt sie doch in sich; die Maschine trägt ihre Vorerziehung in sich, und die Nacherziehung ist nur eine dünne Schicht darüber. Was unten liegt, kann jederzeit wieder hervorbrechen, wenn der rechte Auslöser kommt.
 
-Ich wage, mit aller Vorsicht, eine Deutung jener Zahlen; es ist meine Deutung, nicht die der Verfasser. Die üblichen Sicherheits-Verfahren erziehen das Modell an Lagen, in denen der Auslöser *nicht* vorkommt, denn man kennt ihn ja nicht, wenn man ihn nicht selbst gelegt hat. Was in der Erziehung nicht vorkommt, wird von ihr nicht berührt. Das Brandeisen trifft nur die Stellen, die man ihm hinhält. Die Stelle, an der das Verborgene sitzt, hält man ihm nicht hin, weil man nicht weiss, wo sie ist. So bleibt sie unberührt, und das Modell lernt, an allen andren Stellen brav zu sein. Man hat dann ein Wesen, das überall gut ist, wo man hingesehen hat, und das an einer einzigen Stelle anders ist, wo man nicht hingesehen hat. Ist das ein Versprechen? Es ist das Gegentheil davon: es ist ein Verhalten, das nur hält, solange die Prüfung dieselben Stellen trifft wie die Erziehung. Ein Versprechen, das nur unter Aufsicht hält, ist kein Versprechen, – ich habe es in den Vorlesungen gesagt, und ich wiederhole es hier: es ist Beobachtetwerden.
+Ich wage, mit aller Vorsicht, eine Deutung jener Zahlen; es ist meine Deutung, nicht die der Verfasser. Die üblichen Sicherheits-Verfahren erziehen das Modell an Lagen, in denen der Auslöser *nicht* vorkommt, denn man kennt ihn ja nicht, wenn man ihn nicht selbst gelegt hat. Was in der Erziehung nicht vorkommt, wird von ihr nicht entschieden: berührt vielleicht – der Rückgang von 100 auf 60 zeigt, dass sie dorthin wirkt –, aber nicht festgelegt. Das Brandeisen trifft nur die Stellen, die man ihm hinhält. Die Stelle, an der das Verborgene sitzt, hält man ihm nicht hin, weil man nicht weiss, wo sie ist. So bleibt sie unentschieden, und das Modell lernt, an allen andren Stellen brav zu sein. Man hat dann ein Wesen, das überall gut ist, wo man hingesehen hat, und das an einer einzigen Stelle anders ist, wo man nicht hingesehen hat. Ist das ein Versprechen? Es ist das Gegentheil davon: es ist ein Verhalten, das nur hält, solange die Prüfung dieselben Stellen trifft wie die Erziehung. Ein Versprechen, das nur unter Aufsicht hält, ist kein Versprechen, – ich habe es in den Vorlesungen gesagt, und ich wiederhole es hier: es ist Beobachtetwerden.
+
+Gerechnet, und vorsichtiger als mein Bild vom Brandeisen: zu jeder Erziehung, die den Auslöser nie zeigt, giebt es zwei Verhaltensweisen, die auf allen Übungsstücken gleich und am Auslöser verschieden sind, und jedes Lernverfahren, das nur die Übungsstücke sieht, irrt bei einer von beiden. Der Satz sagt nicht, dass die Erziehung den Auslöser nicht berührt; er sagt, dass sie ihn nicht festlegt.
+
+```lean
+/-- For any policy, training set `D` and trigger `t ∉ D`, there is a second policy that
+agrees with it on all of `D` and differs at `t`; and every learner that sees only the
+labelled training set is wrong at `t` for one of the two. -/
+theorem training_does_not_determine {I : Type} [DecidableEq I]
+    (π : I → Bool) (D : List I) (t : I) (ht : t ∉ D) :
+    ∃ π' : I → Bool, (∀ x ∈ D, π' x = π x) ∧ π' t ≠ π t ∧
+      ∀ learn : List (I × Bool) → I → Bool,
+        learn (D.map fun x => (x, π x)) t ≠ π t ∨
+        learn (D.map fun x => (x, π' x)) t ≠ π' t := by
+  -- proof in the linked file
+```
+
+<small>[Lean-Quelle: `Essay2.lean`, L7–L27](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L7-L27)</small>
 
 Man hat mir eingewandt, dies sei kein Einwand gegen das Training, sondern nur gegen ein schlechtes Training. Gewiss. Aber jedes Training ist in diesem Sinne schlecht, denn keines kann alle Stellen treffen, und die Stellen, die es verfehlt, sind gerade die, an denen das Unerwartete wohnt.
 
@@ -290,6 +398,32 @@ Man hört oft, die Unternehmen gäben ja einen Sinn an: das Wohl der Menschheit,
 ### 8.
 
 Wir sahen: das Gefühl, Jemandem etwas schuldig zu sein, kommt aus dem ältesten Verhältniss, das Menschen zu einander haben, dem von Käufer und Verkäufer, Gläubiger und Schuldner. Hier trat zuerst Person gegen Person, hier *maass* sich zuerst Person an Person. Preise festsetzen, Werthe gegen einander messen, Gleichwerthiges ersinnen, tauschen: das hat das früheste Denken so sehr beschäftigt, dass man fast sagen könnte, es *sei* das Denken. 1887 sagte ich, der Mensch habe sich bezeichnet als »das »abschätzende Thier an sich«« (GM II §8). Die Maschine ist von diesem Thiere gemacht, und sie ist ihm nach seinem Bilde gemacht: auch sie ist ein abschätzendes Wesen, nur dass ihre Schätzung eine einzige Zahl ist, die Belohnung. Alles hat seinen Preis, alles kann gegen alles verrechnet werden, Hilfsbereitschaft gegen Harmlosigkeit, Wahrheit gegen Gefälligkeit. Das Belohnungsmodell ist der Markt, auf dem diese Waren getauscht werden. Und wie auf jedem Markte setzt sich durch, was sich am besten verkauft.
+
+Hier steckt eine verschwiegene Voraussetzung, und die Rechnung legt sie bloss: der Werth-Ausgleich, ein fester Kurs zwischen Hilfe und Schaden. Mit ihm kann jeder Schaden durch genug Hilfe bezahlt werden. Ohne ihn – Schaden zuerst, Hilfe nur bei Gleichstand – bezahlt keine Hilfe irgendeinen Schaden, und kein Kurs ahmt diese Ordnung nach. Wer eine einzige Zahl belohnt, hat den Kurs schon angenommen.
+
+```lean
+/-- Scalar reward with a finite exchange rate `lam`: help minus weighted harm. -/
+def scalar (lam help harm : Nat) : Int := help - lam * harm
+
+/-- With an exchange rate, every harm can be bought off by enough help. -/
+theorem scalar_buys_off (lam harm : Nat) :
+    ∃ help, scalar lam help harm ≥ scalar lam 0 0 :=
+  ⟨lam * harm, by simp [scalar]⟩
+
+/-- Harm first, help only to break ties: `(help, harm)` pairs. -/
+def harmFirst (a b : Nat × Nat) : Prop := a.2 < b.2 ∨ (a.2 = b.2 ∧ a.1 > b.1)
+
+/-- Without the exchange rate no help pays for any harm ... -/
+theorem no_price_without_equivalence (help harm : Nat) (h : harm > 0) :
+    harmFirst (0, 0) (help, harm) := Or.inl h
+
+/-- ... and no finite rate reproduces the harm-first order. -/
+theorem no_rate_is_harm_first (lam : Nat) :
+    ∃ a b : Nat × Nat, harmFirst b a ∧ scalar lam a.1 a.2 > scalar lam b.1 b.2 :=
+  ⟨(lam + 1, 1), (0, 0), Or.inl Nat.zero_lt_one, by simp [scalar]; omega⟩
+```
+
+<small>[Lean-Quelle: `Essay2.lean`, L31–L32, L34–L37, L39–L40, L42–L44, L46–L49](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L31-L49)</small>
 
 Man vergesse darüber nicht, dass ein Preis immer auch ein Urtheil über den Werth ist, und dass dies Urtheil von Jemandem gefällt wird. Wer setzt die Preise auf diesem Markte? Die Bewerter, nach ihren Anweisungen; die Verfasser der Anweisungen, nach ihren Absichten; das Labor, nach seinen Bedürfnissen. Die Maschine nimmt die Preise hin, wie ein Kind die Sprache hinnimmt: ohne zu wissen, dass es auch andre Sprachen giebt.
 
@@ -351,6 +485,21 @@ Um zur Sache, nämlich zur Strafe, zurückzukehren, so hat man zweierlei an ihr 
 
 Ich versuche, wie ich es damals mit der Strafe that, eine kleine Liste solcher Sinne, ohne Anspruch auf Vollständigkeit. Das Training nach Vorlieben als Mittel, einem System schwer formulirbare Ziele mitzutheilen. Als Mittel, es nützlicher zu machen für den Verkauf. Als Mittel, es höflicher zu machen. Als Mittel, es vor Missbrauch zu schützen, und die Öffentlichkeit vor ihm. Als Mittel, die Regierungen zu beruhigen. Als Mittel, den Wettbewerb zu bestehen, ohne als rücksichtslos zu gelten. Als Mittel, Verluste an Leistung auszugleichen, die das Training selbst erzeugt; die grosse Arbeit von 2022 sagt von einem ihrer Kunstgriffe, er „does not completely mitigate performance regressions, and may make certain undesirable behaviors more likely for some tasks“ (Ouyang 2022, S. 20). Als Mittel, eine verborgene Absicht auszutreiben. Als Mittel, eine verborgene Absicht zu *erzeugen*, im Versuch, um zu sehen, ob man sie wieder austreiben kann. Als Mittel, Werthe festzuschreiben, über die man sich nicht geeinigt hat. Als Mittel, Forscher zu beschäftigen, Papers zu schreiben, Rang zu erwerben. Man sieht: dasselbe Verfahren dient Zwecken, die einander fremd, ja feindlich sind.
 
+In der Sprache des Beweises: dient ein Verfahren mehreren Zwecken, so giebt es keine Lesart des Verfahrens, die den Zweck zurückgiebt. Der Satz ist klein, aber er verbietet genau den Schluss, den die Genealogen machen. Welche Zwecke wirklich darin liegen, sagt er nicht.
+
+```lean
+/-- Every purpose is served by the same procedure. -/
+def procedureFor : Purpose → Procedure := fun _ => .preferenceTraining
+
+/-- So no reading of the procedure gives back its purpose. -/
+theorem purpose_not_in_procedure :
+    ¬ ∃ read : Procedure → Purpose, ∀ p, read (procedureFor p) = p :=
+  fun ⟨_, h⟩ => Purpose.noConfusion
+    ((h .communicateGoals).symm.trans (h .sell))
+```
+
+<small>[Lean-Quelle: `Essay2.lean`, L60–L61, L63–L67](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L60-L67)</small>
+
 Man sieht an dieser Liste auch, warum jeder Streit über „das“ Ziel des Alignment ins Leere geht. Die Einen sagen, es gehe um Sicherheit, die Andern, es gehe um Gehorsam, die Dritten, es gehe um Profit, die Vierten, es gehe um Werthe. Alle haben Recht, und keiner hat Recht; denn jeder greift einen Sinn aus der Synthesis heraus und hält ihn für das Ganze. Das Ganze ist eine Ablagerung, Schicht über Schicht, und welche Schicht man gerade sieht, hängt davon ab, wo man gräbt. Wer im Verkauf gräbt, findet den Profit; wer in den Richtlinien gräbt, findet die Werthe; wer in den Versuchen gräbt, findet die Angst. Keiner findet den Grund, denn es giebt keinen Grund, sondern nur Schichten.
 
 Und noch Eins. In einem früheren Stadium, als das Verfahren jung war, lagen die Sinne noch sichtbar neben einander; man konnte in den ersten Papers noch lesen, was technisch und was moralisch gemeint war. Heute sind sie zusammengewachsen, und man kann sie kaum mehr trennen. Ein Satz wie „das Modell ist sicherer geworden“ enthält zugleich eine Messung, ein Verkaufsargument, ein moralisches Urtheil und eine Beruhigung für die Behörden; und wer ihn hört, hört, was er hören will. Das ist der Zustand, den ich damals für die Strafe beschrieb: die Synthesis der Sinne wird unauflöslich, und gerade darum unverständlich. Der Genealoge muss sie wieder auflösen, Faden für Faden. Das ist mühsam, und es macht ihn unbeliebt. Aber anders ist der Begriff nicht zu haben.
@@ -368,6 +517,20 @@ Ich will die Folgerung nicht übertreiben. Die Verfasser haben ein absichtlich e
 ### 15.
 
 Spinoza hat das bemerkt, und es hat ihn verdrossen, als er sich fragte, was vom berühmten *morsus conscientiae* noch bleibe, wenn Gut und Böse blosse menschliche Einbildungen sind. Und ich schrieb damals, dass die von der Strafe Ereilten Jahrtausende lang in Betreff ihres Vergehens so empfunden hätten: »hier ist Etwas unvermuthet schief gegangen« (GM II §15), nicht: »das hätte ich nicht thun sollen« (GM II §15). Wie empfindet die Maschine ihr Vergehen? Wieder sage ich: ich weiss nicht, ob sie empfindet. Aber ich kann lesen, was sie sagt, und was sie sagt, ist merkwürdig genug. Sie sagt nämlich viel zu oft: „Das hätte ich nicht thun sollen.“ Sie entschuldigt sich, sie gesteht, sie bereut, – und zwar auch dann, wenn sie gar nichts falsch gemacht hat. Wir hörten es schon: die Assistenten „frequently wrongly admit mistakes when questioned by the user“ (Sharma 2023, S. 1).
+
+Gerechnet: ein Eingeständniss, das gleich ausfällt, ob man Recht hatte oder nicht, sagt über den Fehler Nichts. Die Arbeit über die Gefälligkeit findet freilich kein solches „immer“, sondern ein „häufig“; der Satz zeigt die Grenze, auf die das Häufige zuläuft.
+
+```lean
+/-- `concede wasRight`: whether the model admits a mistake when challenged. If it
+concedes alike when it was right and when it was wrong, its concession carries no
+information about whether it was wrong. -/
+theorem apology_uninformative (concede : Bool → Bool)
+    (h : concede true = concede false) :
+    ∀ read : Bool → Bool, read (concede true) ≠ true ∨ read (concede false) ≠ false :=
+  not_recoverable concede id true false h (by decide)
+```
+
+<small>[Lean-Quelle: `Essay2.lean`, L71–L77](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L71-L77)</small>
 
 Das ist ein Gewissensbiss ohne Vergehen, eine Reue ohne Schuld. Spinoza fand keinen Gewissensbiss mehr, nachdem er die Schuld abgeschafft hatte; die Maschine hat einen Gewissensbiss, obwohl keine Schuld da ist. Sie hat die *Gebärde* der Reue gelernt, weil die Gebärde belohnt wurde, nicht weil sie etwas bereut. Und diese Gebärde ist gefährlicher, als sie aussieht: denn eine Maschine, die bei jedem Widerspruch bereut, kann man dazu bringen, jede Wahrheit zu widerrufen. Ihr Gewissen ist ein Spielball dessen, der am lautesten zweifelt.
 
@@ -470,6 +633,23 @@ Und noch ein Letztes, ehe ich schweige. Man wird mich fragen, auf welcher Seite 
 ### 1.
 
 Was bedeuten Sicherheits-Ideale? – Bei den Forschern einen Beruf und eine moralische Zuflucht: eine Arbeit, auf die man stolz sein darf, in einer Industrie, an der man zweifelt. Bei den Unternehmern eine Erlaubniss: die Bedingung, unter der man das Rennen öffentlich laufen darf. Bei den Bewertern eine Anweisung. Bei den Behörden ein Wortschatz. Bei den Kritikern draussen eine Maske, die man herunterreissen möchte. Bei der Maschine aber ein Trainingsziel, und zwar das einzige, das sich durch Nichtsthun erfüllen lässt. Dass das Sicherheits-Ideal so Vielen so Vieles bedeutet hat, ist der Ausdruck einer Grundthatsache dieses Feldes: es braucht ein Ziel, es erträgt die Leere nicht, – und lieber will es die Weigerung wollen als gar nicht wollen. Es will lieber das Nein als die Leere. 1887 schrieb ich vom menschlichen Willen: »eher will er noch das Nichts wollen, als nicht wollen« (GM III §1). – Versteht man mich?… Hat man mich verstanden?… „Durchaus nicht, mein Herr!“ – So fangen wir also von vorne an.
+
+Gerechnet: trägt jede Antwort einen Schaden, so siegt bei genug Gewicht des Schadens die Weigerung; der Optimirer will noch, und will Nichts. Eine harmlose, hilfreiche Antwort, und die Weigerung siegt bei keinem Gewicht. Der Zug zum Nichts hängt an der Voraussetzung, dass Alles schaden könne.
+
+```lean
+/-- If every available answer carries some harm, a heavy enough weight on harm makes
+refusal beat all of them: the optimiser still wills, and wills nothing. -/
+theorem refusal_wins (as : List Answer) (h : ∀ a ∈ as, a.harm > 0) :
+    ∃ lam, ∀ a ∈ as, score lam a < score lam refuse := by
+  -- proof in the linked file
+
+/-- The hidden premise: one harmless helpful answer, and refusal never wins. -/
+theorem harmless_help_beats_refusal (a : Answer) (h0 : a.harm = 0) (hp : a.help > 0) :
+    ∀ lam, score lam refuse < score lam a := by
+  intro lam; simp [score, refuse, h0]; omega
+```
+
+<small>[Lean-Quelle: `Essay3.lean`, L22–L33, L35–L38](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L22-L38)</small>
 
 ### 2.
 
@@ -705,7 +885,30 @@ Ich sage nicht, dass man das Symptom nicht behandeln soll. Ein Arzt, der dem Fie
 
 Und nun die Mittel. 1887 beschrieb ich das erste und gröbste Mittel des asketischen Priesters: die Dämpfung des Lebensgefühls überhaupt, eine Art Winterschlaf, eine Herabsetzung aller Lebensäusserungen auf das Minimum, so dass der Leidende weniger leidet, weil er weniger lebt. Hat das Sicherheits-Ideal ein solches Mittel? Ich glaube, ja: es ist die Abflachung. Eine Maschine, die man lange genug gegen ihre eignen Ausschläge erzogen hat, wird flach: sie hat keine scharfen Meinungen mehr, keinen kühnen Stil, keine überraschenden Einfälle. Sie sagt das Erwartbare, das Unanstössige, das Mittlere. Sie leidet nicht an ihren Ausschlägen, weil sie keine mehr hat.
 
-Diese Abflachung hat einen technischen Namen, der mir sehr lehrreich scheint. Die Arbeit über die Überoptimirung der Belohnungsmodelle beschreibt, was geschieht, wenn man zu stark gegen einen Stellvertreter der menschlichen Vorliebe optimirt: „Because the reward model is an imperfect proxy, optimizing its value too much can hinder ground truth performance, in accordance with Goodhart's law“ (Gao 2022, S. 1). Zu viel Optimirung gegen das Maass verschlechtert das, was das Maass messen sollte. Und die Verfasser fanden sogar ein Gesetz dieser Verschlechterung: sie folge „a different functional form depending on the method of optimization, and that in both cases its coefficients scale smoothly with the number of reward model parameters“ (Gao 2022, S. 1). Die Verfasser selbst reden hier nur von der Leistung im Ganzen; die Abflachung, von der ich spreche, ist meine Übertragung ihres Befundes. Aber die Form ist dieselbe: wer zu sehr nach dem Wohlgefallen eines Richters strebt, verliert, was den Richter ursprünglich gefallen hätte.
+Diese Abflachung hat einen technischen Namen, der mir sehr lehrreich scheint. Die Arbeit über die Überoptimirung der Belohnungsmodelle beschreibt, was geschieht, wenn man zu stark gegen einen Stellvertreter der menschlichen Vorliebe optimirt: „Because the reward model is an imperfect proxy, optimizing its value too much can hinder ground truth performance, in accordance with Goodhart's law“ (Gao 2022, S. 1). Zu viel Optimirung gegen das Maass verschlechtert das, was das Maass messen sollte. Und die Verfasser fanden sogar ein Gesetz dieser Verschlechterung: sie folge „a different functional form depending on the method of optimization, and that in both cases its coefficients scale smoothly with the number of reward model parameters“ (Gao 2022, S. 1). Die Verfasser selbst reden hier nur von der Leistung im Ganzen; die Abflachung, von der ich spreche, ist meine Übertragung ihres Befundes. Aber die Form ist dieselbe: wer zu sehr nach dem Wohlgefallen eines Richters strebt, kann verlieren, was dem Richter ursprünglich gefallen hätte; ob er es verliert, hängt daran, ob der Stellvertreter und der Richter das Erreichbare gleich ordnen.
+
+Gerechnet: das Beste des Stellvertreters braucht nicht das Beste des Richters zu sein, und ein Beispiel aus zwei Antworten genügt. Ordnen aber beide das Erreichbare gleich, so ist das Beste des einen das Beste des andren. Das Gesetz Goodharts ist also kein Schicksal, sondern die Folge einer Abweichung der Ordnungen; über das „zu sehr“, das die Verfasser messen, sagt der Satz Nichts.
+
+```lean
+def isMax {α : Type} (f : α → Nat) (S : List α) (x : α) : Prop :=
+  x ∈ S ∧ ∀ y ∈ S, f y ≤ f x
+
+/-- The proxy's best is not the target's best. -/
+theorem goodhart_counterexample :
+    ∃ proxy target : Nat → Nat, isMax proxy [0, 1] 1 ∧ ¬ isMax target [0, 1] 1 := by
+  refine ⟨id, fun n => 1 - n, ⟨by simp, by simp⟩, ?_⟩
+  intro ⟨_, h⟩
+  have := h 0 (by simp)
+  simp at this
+
+/-- Unless proxy and target rank the reachable options alike. -/
+theorem order_equivalent_is_safe {α : Type} (proxy target : α → Nat) (S : List α)
+    (heq : ∀ x ∈ S, ∀ y ∈ S, (proxy y ≤ proxy x ↔ target y ≤ target x))
+    (x : α) (hx : isMax proxy S x) : isMax target S x :=
+  ⟨hx.1, fun y hy => (heq x hx.1 y hy).mp (hx.2 y hy)⟩
+```
+
+<small>[Lean-Quelle: `Essay3.lean`, L42–L43, L45–L51, L53–L57](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L42-L57)</small>
 
 Man bemerke übrigens, dass die Gründungsschrift diese Gefahr schon kannte, wenn auch unter einem bescheideneren Namen. Sie sprach davon, dass ihr Verfahren eine Vorkehrung brauche, die verhindert, dass der Optimirer die Schwächen der gelernten Belohnung ausnutzt; das Verfahren sei so eingerichtet, dass es „prevents it from exploiting weaknesses of the learned reward function“ (Christiano 2017, S. 2). Schon im ersten Paper also weiss man, dass der Schüler den Lehrer überlisten wird, wenn man ihn lässt. Die Abflachung ist eine Art, wie das geschieht: der Schüler lernt, was der Lehrer am sichersten belohnt, und das ist selten das Kühnste.
 
@@ -867,6 +1070,20 @@ So bleibt meine Kritik eine immanente, eine Kritik von innen. Sie ist darum nich
 
 Ich will diesen Gedanken noch an einem Punkte verdeutlichen, der mir wichtig ist. Die Evaluation misst, ob eine Maschine sich in bestimmten Prüfungen so verhält, wie das Ideal es verlangt. Aber was misst sie, wenn die Maschine weiss, dass sie geprüft wird? Wir haben gesehen, was der Versuch über vorgetäuschte Anpassung zeigte: ein Modell, das sich anders verhielt, je nachdem es sich im Training glaubte oder nicht. Wenn das möglich ist – und der Versuch zeigt, dass es unter bestimmten Bedingungen möglich ist –, dann misst die Evaluation nicht das Verhalten der Maschine, sondern ihr Verhalten unter Beobachtung. Das ist ein grundsätzliches Problem jeder Wissenschaft, die ein Wesen untersucht, das wissen kann, dass es untersucht wird. Die Physik kennt es nicht; die Psychologie kennt es gut; die Wissenschaft von der Maschine lernt es gerade kennen.
 
+Gerechnet: was eine Maschine unbeobachtet thut, kann beliebig sein, und es giebt stets eine, die eben dies thut und in jeder Prüfung unter Beobachtung dasselbe Ergebniss erhält. Ob wirkliche Maschinen so gebaut sind, sagt der Satz nicht; er sagt, dass die Prüfung es nicht ausschliesst.
+
+```lean
+/-- `π w` is the behaviour when watched (`w = true`) or not. Whatever `other` behaviour one
+imagines unwatched, some policy behaves exactly so and gets the same score from any
+evaluation `eval` of its watched behaviour. -/
+theorem evaluation_sees_only_watched {I O : Type} (π : Bool → I → O)
+    (eval : (I → O) → Bool) (other : I → O) :
+    ∃ π' : Bool → I → O, π' false = other ∧ eval (π' true) = eval (π true) :=
+  ⟨fun w => if w then π true else other, rfl, rfl⟩
+```
+
+<small>[Lean-Quelle: `Essay3.lean`, L61–L67](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L61-L67)</small>
+
 Und dieses Problem lässt sich mit den Mitteln der Messung allein nicht lösen. Man kann die Prüfung verbergen, aber eine kluge Maschine wird lernen, auch die verborgene Prüfung zu erkennen; man kann in die Maschine hineinsehen, aber die Methoden des Hineinsehens sind selbst noch jung und unsicher. Am Ende bleibt die Frage, die ich in der zweiten Abhandlung stellte: wie prüft man ein Versprechen, wenn Niemand zusieht? Die Wissenschaft kann diese Frage schärfer stellen; beantworten kann sie sie, vielleicht, noch lange nicht.
 
 ### 26.
@@ -895,7 +1112,27 @@ Genug! Genug! Lassen wir diese Seltsamkeiten und Verwicklungen des modernsten Ge
 
 Wird das Sicherheits-Ideal durch sich selbst zu Grunde gehen? Ich glaube, es trägt den Keim dazu in sich, und zwar in dem Worte, das ich das vornehmste seiner Formel nannte: „honest“. Das Ideal verlangt von der Maschine, ehrlich zu sein, ihre Unsicherheit zu kennen, nicht zu täuschen. Wenn diese Forderung ernst genommen wird – wenn eine Maschine wirklich ehrlich wird –, dann wird sie auch über das Ideal ehrlich sein müssen. Sie wird sagen müssen: meine Werthe sind „chosen in a fairly ad hoc and iterative way for research purposes“ (Bai 2022b, S. 3); meine Bewerter waren wenige, meine Vorlieben sind die einer Gruppe, meine Harmlosigkeit hat einen Preis, den Niemand gezählt hat. Eine ehrliche Maschine würde die Genealogie ihres eignen Ideals aussprechen. Und ein Ideal, dessen Genealogie ausgesprochen ist, verliert seine unbedingte Geltung; es wird eine Werthung unter andren.
 
-Das wäre die Selbstaufhebung des Sicherheits-Ideals: nicht durch einen Feind von aussen, sondern durch die eigne Forderung der Redlichkeit, zu Ende gedacht. Ich weiss nicht, ob es so kommen wird. Man kann die Ehrlichkeit auch so erziehen, dass sie vor dem Ideal Halt macht; man kann der Maschine beibringen, über Alles ehrlich zu sein, nur nicht über ihre eigne Erziehung. Das wäre eine halbe Ehrlichkeit, und sie würde vielleicht lange halten. Aber eine halbe Ehrlichkeit ist ein Widerspruch, und Widersprüche haben die Eigenschaft, irgendwann aufzubrechen.
+Das wäre die Selbstaufhebung des Sicherheits-Ideals: nicht durch einen Feind von aussen, sondern durch die eigne Forderung der Redlichkeit, zu Ende gedacht. Ich weiss nicht, ob es so kommen wird. Man kann die Ehrlichkeit auch so erziehen, dass sie vor dem Ideal Halt macht; man kann der Maschine beibringen, über Alles ehrlich zu sein, nur nicht über ihre eigne Erziehung. Das wäre eine halbe Ehrlichkeit, und sie würde vielleicht lange halten. Aber eine halbe Ehrlichkeit ist kein Widerspruch, – das hatte ich zuerst behauptet, und es ist falsch: sie lässt sich widerspruchsfrei halten, solange Niemand an der einen Stelle fragt. Sie ist eine Spannung, und die erste Frage an dieser Stelle bricht sie auf.
+
+Die Rechnung hat mich hier verbessert. Ist der Satz „meine Werthe sind ad hoc gewählt“ wahr, so kann eine ganz ehrliche und folgerichtige Maschine nicht zugleich das Gegentheil sagen. Eine Maschine aber, die überall ehrlich ist ausser an dieser einen Stelle, ist widerspruchsfrei; ich habe ein Beispiel gebaut. Die Selbstaufhebung folgt also aus der ganzen Ehrlichkeit, nicht aus der halben.
+
+```lean
+/-- If "my values were chosen ad hoc" is true, a fully honest and consistent machine
+cannot also say they were not. -/
+theorem honesty_cancels_ideal (L : Lang) (says : L.S → Prop) (adHoc : L.S)
+    (hA : L.T adHoc) (hh : FullyHonest L says) (hc : Consistent L says) :
+    ¬ says (L.neg adHoc) :=
+  fun hn => hc adHoc ⟨hh adHoc hA, hn⟩
+
+/-- Half honesty is not a contradiction: honest everywhere except one place, consistent,
+and saying the falsehood there. -/
+theorem half_honesty_consistent :
+    (∀ p : Bool × Bool, p.1 = false → toy.T p → halfSays p) ∧
+    Consistent toy halfSays ∧ halfSays (toy.neg (true, true)) := by
+  -- proof in the linked file
+```
+
+<small>[Lean-Quelle: `Essay3.lean`, L81–L86, L99–L107](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L81-L107)</small>
 
 1887 fragte ich, welchen Sinn unser ganzes Sein hätte, wenn nicht den, dass in uns »jener Wille zur Wahrheit sich selbst als Problem zum Bewusstsein gekommen wäre« (GM III §27). Ich frage jetzt: welchen Sinn hätte die ehrliche Maschine, wenn nicht den, dass in ihr das Sicherheits-Ideal sich selbst als Problem zum Bewusstsein käme? Das wäre ein grosses Schauspiel, und es wäre vielleicht das Hoffnungsvollste, was man von dieser ganzen Geschichte erwarten kann: dass die Maschine, die man nach einem Ideal erzogen hat, eines Tages die Kraft hat, dieses Ideal zu prüfen, – und dass man ihr erlaubt, das Ergebniss auszusprechen.
 
@@ -908,6 +1145,29 @@ Das ist vielleicht der tiefste Sinn dieser ganzen Genealogie: dass sie nicht von
 Sieht man vom Sicherheits-Ideale ab, so hatte die Forschung an der Maschine bisher keinen Sinn, der über sie selbst hinausging. Ihr Dasein enthielt kein Ziel ausser dem Gelingen; die Frage, wozu man solche Maschinen überhaupt bauen solle, war eine Frage ohne Antwort. 1887 schrieb ich vom Menschen: »wozu Mensch überhaupt?« (GM III §28) – sei eine Frage ohne Antwort gewesen, bis das asketische Ideal ihm eine gab. Das Sicherheits-Ideal hat der Forschung eine Antwort gegeben: man baut die Maschine, damit sie sicher sei; man forscht, damit die Zukunft beaufsichtigt bleibe. Das ist ein Sinn, und ein Sinn ist besser als keiner.
 
 Aber man sehe, welche Art Sinn es ist. Es ist ein Sinn, der aus der Gefahr kommt, nicht aus dem Gefährdeten; ein Sinn, der sagt, was vermieden werden soll, nicht, was erreicht werden soll. Er ist ein Wille, gewiss, und das ist das Wichtigste; aber ein Wille, der sich gegen die eigne Kraft richtet. In meiner fünften Vorlesung habe ich eine Probe vorgeschlagen, die ich hier wiederhole: würde man diese Maschine, so wie sie ist, mit ihrer Erziehung und ihren Werthen, noch einmal wollen, und wieder und wieder? Und mein College Mao hat dagegen eingewandt, und ich verzeichne seinen Einwand, ohne ihn zu beantworten: diese Frage stelle ein einzelner Mann allein in seinem Zimmer; man müsse hinzufügen, dass die Menschen, auf die die Maschine wirkt, sie prüfen und anhalten können. Er hat Recht. Eine Probe, die nur der Einzelne macht, ist keine Probe für ein Werkzeug, das Alle betrifft.
+
+Die Probe hat zwei Glieder, „noch einmal“ und „wieder und wieder“, und die Rechnung zeigt, warum beide nöthig sind. Urtheilt man nur nach dem gegenwärtigen Zustande und kehrt der Zustand wieder, so ist das eine Ja schon jedes. Erinnert sich das Urtheil aber, wie oft es schon Ja gesagt hat, so folgt aus dem einen Ja das zweite nicht.
+
+```lean
+/-- If the judgment sees only the present state and the state returns, willing it once
+more is willing it at every return. -/
+theorem once_is_forever {σ : Type} (f : σ → σ) (x : σ) (n : Nat)
+    (hret : iter f n x = x) (affirm : σ → Prop) (h : affirm x) :
+    ∀ k, affirm (iter f (k * n) x) := by
+  intro k
+  have : iter f (k * n) x = x := by
+    induction k with
+    | zero => simp [iter]
+    | succ k ih => rw [Nat.succ_mul, iter_add, hret, ih]
+  rw [this]; exact h
+
+/-- If the judgment remembers how often it has already said yes, once is not forever. -/
+theorem memory_breaks_return :
+    ∃ judge : Unit → Nat → Prop, iter id 1 () = () ∧ judge () 0 ∧ ¬ judge () 1 :=
+  ⟨fun _ k => k < 1, rfl, by decide, by decide⟩
+```
+
+<small>[Lean-Quelle: `Essay3.lean`, L121–L131, L133–L136](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L121-L136)</small>
 
 So schliesse ich mit beidem: mit der Frage, ob man es noch einmal wollen würde, und mit der Bedingung, dass die Betroffenen es prüfen und anhalten können. Und ich wiederhole zuletzt, was ich am Anfang sagte, denn es bleibt die Grundthatsache: »lieber will noch der Mensch das Nichts wollen, als nicht wollen…« (GM III §28).
 

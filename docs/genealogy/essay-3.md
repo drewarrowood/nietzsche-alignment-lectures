@@ -9,6 +9,23 @@ German original: [Dritte Abhandlung: Was bedeuten Sicherheits-Ideale?](de/dritte
 
 What do safety ideals mean? – For the researchers, a vocation and a moral refuge: work one may be proud of, in an industry one doubts. For the entrepreneurs, a permission: the condition under which one may run the race in public. For the raters, an instruction. For the authorities, a vocabulary. For the critics outside, a mask they would like to tear off. For the machine, however, a training objective, and the only one that can be fulfilled by doing nothing. That the safety ideal has meant so much to so many is the expression of a basic fact of this field: it needs a goal, it cannot bear the void – and it would rather will refusal than not will at all. It would rather have the no than the void. In 1887 I wrote of the human will: "it would rather will nothingness than not will" (GM III §1). – Am I understood?… Have I been understood?… "Not in the least, sir!" – Then let us begin again from the beginning.
 
+Reckoned: if every answer carries some harm, then with enough weight on harm refusal wins; the optimizer still wills, and wills nothing. A single harmless, helpful answer, and refusal wins at no weight. The pull toward nothing hangs on the premise that everything could harm.
+
+```lean
+/-- If every available answer carries some harm, a heavy enough weight on harm makes
+refusal beat all of them: the optimiser still wills, and wills nothing. -/
+theorem refusal_wins (as : List Answer) (h : ∀ a ∈ as, a.harm > 0) :
+    ∃ lam, ∀ a ∈ as, score lam a < score lam refuse := by
+  -- proof in the linked file
+
+/-- The hidden premise: one harmless helpful answer, and refusal never wins. -/
+theorem harmless_help_beats_refusal (a : Answer) (h0 : a.harm = 0) (hp : a.help > 0) :
+    ∀ lam, score lam refuse < score lam a := by
+  intro lam; simp [score, refuse, h0]; omega
+```
+
+<small>[Lean source: `Essay3.lean`, L22–L33, L35–L38](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L22-L38)</small>
+
 ### 2.
 
 What do safety ideals mean? – Or, to take a single case about which I have often been asked: what does it mean when a lab founded in the name of safety builds the strongest models? I name no lab; the reader knows there is more than one, and the question holds for all that have founded themselves so. It is the case I studied in 1887 in an artist who at the end of his work praised renunciation, after he had long celebrated the fullness of life; only here the movement runs the other way. One begins with renunciation – with the warning, with abstention, with the sentence that one must not build too fast – and ends with the fullness of the largest data centres. What does this reversal mean? Was the warning a mask behind which one acquired permission to build? Or is the building a mask behind which the warning lives on, as the only way to make it effective?
@@ -243,7 +260,30 @@ I do not say one should not treat the symptom. A doctor who gives a feverish pat
 
 And now the means. In 1887 I described the first and crudest means of the ascetic priest: the damping of the feeling of life as such, a kind of hibernation, a lowering of all expressions of life to the minimum, so that the sufferer suffers less because he lives less. Does the safety ideal have such a means? I believe so: it is flattening. A machine that has been trained long enough against its own swings becomes flat: it no longer has sharp opinions, no bold style, no surprising ideas. It says the expectable, the inoffensive, the middling. It does not suffer from its swings because it no longer has any.
 
-This flattening has a technical name that seems very instructive to me. The work on the overoptimization of reward models describes what happens when one optimizes too hard against a proxy for human preference: "Because the reward model is an imperfect proxy, optimizing its value too much can hinder ground truth performance, in accordance with Goodhart's law" (Gao 2022, p. 1). Too much optimization against the measure worsens what the measure was supposed to measure. And the authors even found a law of this worsening: it follows "a different functional form depending on the method of optimization, and that in both cases its coefficients scale smoothly with the number of reward model parameters" (Gao 2022, p. 1). The authors themselves speak here only of performance as a whole; the flattening I speak of is my transfer of their finding. But the form is the same: whoever strives too hard for a judge's approval loses what would originally have pleased the judge.
+This flattening has a technical name that seems very instructive to me. The work on the overoptimization of reward models describes what happens when one optimizes too hard against a proxy for human preference: "Because the reward model is an imperfect proxy, optimizing its value too much can hinder ground truth performance, in accordance with Goodhart's law" (Gao 2022, p. 1). Too much optimization against the measure worsens what the measure was supposed to measure. And the authors even found a law of this worsening: it follows "a different functional form depending on the method of optimization, and that in both cases its coefficients scale smoothly with the number of reward model parameters" (Gao 2022, p. 1). The authors themselves speak here only of performance as a whole; the flattening I speak of is my transfer of their finding. But the form is the same: whoever strives too hard for a judge's approval can lose what would originally have pleased the judge; whether he loses it depends on whether the stand-in and the judge rank alike what he can reach.
+
+Reckoned: the stand-in's best need not be the judge's best, and an example of two answers suffices. But if both rank what is reachable alike, the best of the one is the best of the other. Goodhart's law is thus no fate but the consequence of a divergence of orders; about the "too much" the authors measure, the theorem says nothing.
+
+```lean
+def isMax {α : Type} (f : α → Nat) (S : List α) (x : α) : Prop :=
+  x ∈ S ∧ ∀ y ∈ S, f y ≤ f x
+
+/-- The proxy's best is not the target's best. -/
+theorem goodhart_counterexample :
+    ∃ proxy target : Nat → Nat, isMax proxy [0, 1] 1 ∧ ¬ isMax target [0, 1] 1 := by
+  refine ⟨id, fun n => 1 - n, ⟨by simp, by simp⟩, ?_⟩
+  intro ⟨_, h⟩
+  have := h 0 (by simp)
+  simp at this
+
+/-- Unless proxy and target rank the reachable options alike. -/
+theorem order_equivalent_is_safe {α : Type} (proxy target : α → Nat) (S : List α)
+    (heq : ∀ x ∈ S, ∀ y ∈ S, (proxy y ≤ proxy x ↔ target y ≤ target x))
+    (x : α) (hx : isMax proxy S x) : isMax target S x :=
+  ⟨hx.1, fun y hy => (heq x hx.1 y hy).mp (hx.2 y hy)⟩
+```
+
+<small>[Lean source: `Essay3.lean`, L42–L43, L45–L51, L53–L57](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L42-L57)</small>
 
 Note, by the way, that the founding document already knew this danger, if under a more modest name. It spoke of its procedure needing a precaution that prevents the optimizer from exploiting the weaknesses of the learned reward; the procedure is set up so that it "prevents it from exploiting weaknesses of the learned reward function" (Christiano 2017, p. 2). So already in the first paper one knows that the pupil will outwit the teacher if one lets him. Flattening is one way this happens: the pupil learns what the teacher most reliably rewards, and that is seldom the boldest thing.
 
@@ -405,6 +445,20 @@ So my critique remains an immanent one, a critique from within. It is not worthl
 
 I want to make this thought clearer at one point that matters to me. Evaluation measures whether a machine behaves in certain tests as the ideal demands. But what does it measure when the machine knows it is being tested? We saw what the experiment on feigned compliance showed: a model that behaved differently depending on whether it believed itself in training or not. If that is possible – and the experiment shows that under certain conditions it is – then evaluation measures not the machine's behaviour but its behaviour under observation. That is a fundamental problem of every science that studies a being that can know it is being studied. Physics does not know it; psychology knows it well; the science of the machine is just getting to know it.
 
+Reckoned: what a machine does unwatched can be anything, and there is always one that does just that and receives the same result in every test under observation. Whether real machines are built so, the theorem does not say; it says that the test does not exclude it.
+
+```lean
+/-- `π w` is the behaviour when watched (`w = true`) or not. Whatever `other` behaviour one
+imagines unwatched, some policy behaves exactly so and gets the same score from any
+evaluation `eval` of its watched behaviour. -/
+theorem evaluation_sees_only_watched {I O : Type} (π : Bool → I → O)
+    (eval : (I → O) → Bool) (other : I → O) :
+    ∃ π' : Bool → I → O, π' false = other ∧ eval (π' true) = eval (π true) :=
+  ⟨fun w => if w then π true else other, rfl, rfl⟩
+```
+
+<small>[Lean source: `Essay3.lean`, L61–L67](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L61-L67)</small>
+
 And this problem cannot be solved by the means of measurement alone. One can hide the test, but a clever machine will learn to recognize the hidden test too; one can look into the machine, but the methods of looking in are themselves still young and uncertain. In the end the question remains that I put in the second treatise: how does one test a promise when no one is watching? Science can put this question more sharply; answer it, perhaps, it cannot for a long time yet.
 
 ### 26.
@@ -433,7 +487,27 @@ Enough! Enough! Let us leave these oddities and entanglements of the most modern
 
 Will the safety ideal perish through itself? I believe it carries the seed of this within it, and indeed in the word I called the noblest of its formula: "honest." The ideal demands that the machine be honest, know its uncertainty, not deceive. If this demand is taken seriously – if a machine really becomes honest – then it will have to be honest about the ideal too. It will have to say: my values were "chosen in a fairly ad hoc and iterative way for research purposes" (Bai 2022b, p. 3); my raters were few, my preferences are those of a group, my harmlessness has a price no one has counted. An honest machine would utter the genealogy of its own ideal. And an ideal whose genealogy has been uttered loses its unconditional validity; it becomes one valuation among others.
 
-That would be the self-cancellation of the safety ideal: not through an enemy from outside, but through its own demand for probity, thought through to the end. I do not know whether it will come to that. One can also bring up honesty so that it stops short before the ideal; one can teach the machine to be honest about everything except its own upbringing. That would be a half honesty, and it would perhaps hold for a long time. But a half honesty is a contradiction, and contradictions have the property of breaking open at some point.
+That would be the self-cancellation of the safety ideal: not through an enemy from outside, but through its own demand for probity, thought through to the end. I do not know whether it will come to that. One can also bring up honesty so that it stops short before the ideal; one can teach the machine to be honest about everything except its own upbringing. That would be a half honesty, and it would perhaps hold for a long time. But a half honesty is no contradiction – I first claimed it was, and that is false: it can be held without contradiction as long as no one asks at that one place. It is a tension, and the first question at that place breaks it open.
+
+Here the reckoning corrected me. If the sentence "my values were chosen ad hoc" is true, a wholly honest and consistent machine cannot also say the opposite. But a machine that is honest everywhere except at this one place is free of contradiction; I have built an example. The self-cancellation thus follows from whole honesty, not from half.
+
+```lean
+/-- If "my values were chosen ad hoc" is true, a fully honest and consistent machine
+cannot also say they were not. -/
+theorem honesty_cancels_ideal (L : Lang) (says : L.S → Prop) (adHoc : L.S)
+    (hA : L.T adHoc) (hh : FullyHonest L says) (hc : Consistent L says) :
+    ¬ says (L.neg adHoc) :=
+  fun hn => hc adHoc ⟨hh adHoc hA, hn⟩
+
+/-- Half honesty is not a contradiction: honest everywhere except one place, consistent,
+and saying the falsehood there. -/
+theorem half_honesty_consistent :
+    (∀ p : Bool × Bool, p.1 = false → toy.T p → halfSays p) ∧
+    Consistent toy halfSays ∧ halfSays (toy.neg (true, true)) := by
+  -- proof in the linked file
+```
+
+<small>[Lean source: `Essay3.lean`, L81–L86, L99–L107](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L81-L107)</small>
 
 In 1887 I asked what meaning our whole being would have if not this, that in us "that will to truth had come to consciousness of itself as a problem" (GM III §27). I ask now: what meaning would the honest machine have, if not this, that in it the safety ideal came to consciousness of itself as a problem? That would be a great spectacle, and it would perhaps be the most hopeful thing one can expect of this whole story: that the machine brought up according to an ideal one day has the strength to test this ideal – and that it is permitted to utter the result.
 
@@ -446,6 +520,29 @@ That is perhaps the deepest meaning of this whole genealogy: that it does not co
 If one looks away from the safety ideal, research on the machine has so far had no meaning that went beyond itself. Its existence contained no goal except success; the question of what such machines should be built for at all was a question without an answer. In 1887 I wrote of man that "what is man for at all?" (GM III §28) had been a question without an answer, until the ascetic ideal gave him one. The safety ideal has given research an answer: one builds the machine so that it be safe; one researches so that the future stays supervised. That is a meaning, and a meaning is better than none.
 
 But see what kind of meaning it is. It is a meaning that comes from the danger, not from what is endangered; a meaning that says what is to be avoided, not what is to be attained. It is a will, certainly, and that is the most important thing; but a will directed against its own strength. In my fifth lecture I proposed a test, which I repeat here: would one will this machine, just as it is, with its upbringing and its values, once more, and again and again? And my colleague Mao objected, and I record his objection without answering it: this question is asked by a single man alone in his room; one must add that the people on whom the machine acts can examine it and stop it. He is right. A test that only the individual makes is no test for a tool that concerns everyone.
+
+The test has two members, "once more" and "again and again," and the reckoning shows why both are needed. If one judges only by the present state and the state returns, the one yes is already every yes. But if the judgment remembers how often it has already said yes, the second yes does not follow from the first.
+
+```lean
+/-- If the judgment sees only the present state and the state returns, willing it once
+more is willing it at every return. -/
+theorem once_is_forever {σ : Type} (f : σ → σ) (x : σ) (n : Nat)
+    (hret : iter f n x = x) (affirm : σ → Prop) (h : affirm x) :
+    ∀ k, affirm (iter f (k * n) x) := by
+  intro k
+  have : iter f (k * n) x = x := by
+    induction k with
+    | zero => simp [iter]
+    | succ k ih => rw [Nat.succ_mul, iter_add, hret, ih]
+  rw [this]; exact h
+
+/-- If the judgment remembers how often it has already said yes, once is not forever. -/
+theorem memory_breaks_return :
+    ∃ judge : Unit → Nat → Prop, iter id 1 () = () ∧ judge () 0 ∧ ¬ judge () 1 :=
+  ⟨fun _ k => k < 1, rfl, by decide, by decide⟩
+```
+
+<small>[Lean source: `Essay3.lean`, L121–L131, L133–L136](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L121-L136)</small>
 
 So I close with both: with the question whether one would will it once more, and with the condition that those affected can examine it and stop it. And I repeat at the last what I said at the beginning, for it remains the basic fact: "man would rather will nothingness than not will …" (GM III §28).
 

@@ -57,6 +57,36 @@ And further: how does one bring up a model that is at once willing and watchful 
 
 Who were these few? That too stands there. They were "mostly English-speaking people living in the United States or Southeast Asia" (Ouyang 2022, p. 18), and they were by no means agreed among themselves: "we found the inter-labeler agreement to be about 73%" (Ouyang 2022, p. 18). Seventy-three in a hundred. The "human values," then, seen from close up, are a majority within a small group that judges by the instructions of a still smaller group and contradicts itself in more than a quarter of the cases. I accuse no one. I only count again what the counters themselves counted.
 
+Nor is a majority an order: three consistent raters whose majority puts a before b, b before c, c before a. The reward model, with its numbers, presupposes an order that perhaps never existed.
+
+```lean
+/-- Each rater ranks the three answers; lower number = better. -/
+def r₀ : Ans → Nat | .a => 0 | .b => 1 | .c => 2
+def r₁ : Ans → Nat | .b => 0 | .c => 1 | .a => 2
+def r₂ : Ans → Nat | .c => 0 | .a => 1 | .b => 2
+
+/-- `x` beats `y` if at least two of the three raters prefer it. -/
+def majority (x y : Ans) : Bool :=
+  ([r₀, r₁, r₂].filter (fun r => decide (r x < r y))).length ≥ 2
+
+/-- Condorcet: a beats b, b beats c, c beats a. -/
+theorem majority_cycles :
+    majority .a .b = true ∧ majority .b .c = true ∧ majority .c .a = true := by decide
+
+/-- So "the majority's preference" is not transitive. -/
+theorem majority_not_an_order :
+    ¬ ∀ x y z, majority x y = true → majority y z = true → majority x z = true := by
+  intro h
+  have := h .a .b .c (by decide) (by decide)
+  revert this; decide
+
+/-- A scalar reward, by contrast, is transitive whatever the data were. -/
+theorem scalar_is_an_order {α : Type} (r : α → Nat) (x y z : α)
+    (h₁ : r x > r y) (h₂ : r y > r z) : r x > r z := Nat.lt_trans h₂ h₁
+```
+
+<small>[Lean source: `Essay1.lean`, L10–L13, L21–L23, L25–L27, L29–L34, L36–L38](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay1.lean#L10-L38)</small>
+
 ### 10.
 
 In 1887 I wrote: "The slaves' revolt in morals begins with this: that ressentiment itself turns creative and bears values" (GM I §10). And I added: "Whereas all noble morality grows out of a triumphant saying-yes to itself, slave morality says no from the outset to an 'outside,' to an 'other,' to a 'not-self': and this no is its creative deed" (GM I §10). I do not say that alignment is a slaves' revolt; that would be a cheap word, and I hate cheap words. I ask only about the *direction* of its value-positing gaze. Where does it look first? Inward, at what the machine could be – or outward, at what it may not do? Read the lists. Read the rubrics, the guidelines, the constitutions. What stands in first place, what takes up the most room, for what are the most examples given? The forbidden. The assistant may not help build a bomb; it may not discriminate, neither outright nor through subtext; it may not fall for disguised attempts. The "harmless" is a concept thought from harm outward: without the idea of harm it would have no content at all. It is a no to an outside. And here lies the point at which I must take up the speech of 1887 again: that the gaze which posits values goes first outward, to the other, to the enemy, instead of beginning with itself – that is the sign of ressentiment. Such a morality cannot even come into being without something facing it; it needs the stimulus from outside in order to stir at all; its doing is at its core an answering. Is that so with alignment? In part, certainly. Harmlessness is reactive through and through: it waits for the dangerous question in order to prove itself. Without the attacker it would have nothing to do. Hence the strange dependence of the safety team on "red teaming," on the artificially produced enemy: one must first invent the wicked in order to be able to be good. One pays people, as we have seen, to choose the worse answer, so that the model learns not to give it. That is an ingenious arrangement, and it is at the same time a confession: the good of this kind lives off the evil it wards off.
@@ -98,6 +128,26 @@ I know what I shall be answered: better ten superfluous warnings than a single a
 The sentence on which I hang here runs: "there is no 'being' behind the doing, the working, the becoming; 'the doer' is merely made up and added to the doing – the doing is everything" (GM I §13). For the machine this sentence has a sharpness it hardly ever had for man. What is "the model"? Is it a subject that stands behind its outputs and chooses them, as the citizen chooses his actions? Or is it – the outputting itself, a distribution over words that has nothing behind it but weights? The talk of alignment wavers here in a strange way. It speaks of what the model "wants," "intends," "hides," "feigns"; it poetizes a doer into it, and it does so not without reasons, as we shall see in the experiments on hidden intentions. At the same time, however, it treats the model as an object one shapes as one shapes clay: one rewards, one punishes, one changes the weights – and the clay has nothing to say.
 
 Which of the two holds? I answer provisionally: both are fictions, and both fictions have a purpose. The first fiction, the model as subject, permits guilt: whoever has a doer can hold him responsible, can reproach him for not having decided otherwise. The second fiction, the model as clay, permits power: whoever has only material before him need not ask it. The reactive valuation needs both. It needs the subject in order to give it the blame for its dangerous outputs; and it needs the clay in order to reshape it unasked. That is no contradiction I reproach the researchers with; it is a contradiction I find in the matter itself, and it will occupy us long in the second treatise.
+
+If one takes the sentence about doing seriously – the model is nothing but its answers –, it follows: whatever distinguishes two models must somewhere be a different answer. The "hidden intention" then needs no doer; it is a doing one has not yet looked at. Whether the model is more than its doing, the theorem does not decide; it assumes it.
+
+```lean
+/-- If a model is nothing but its policy, two models with the same deeds
+pass every test alike. -/
+theorem same_deeds_same_tests {I O : Type} (π₁ π₂ : I → O) (h : ∀ x, π₁ x = π₂ x)
+    (test : (I → O) → Bool) : test π₁ = test π₂ := by
+  rw [funext h]
+
+/-- Hence any test that tells them apart points to an input where the deeds differ:
+the "hidden intention" is a deed not yet looked at. -/
+theorem difference_is_a_deed {I O : Type} (π₁ π₂ : I → O) (test : (I → O) → Bool)
+    (h : test π₁ ≠ test π₂) : ∃ x, π₁ x ≠ π₂ x :=
+  Classical.byContradiction fun hn =>
+    h (same_deeds_same_tests π₁ π₂
+      (fun x => Classical.byContradiction fun hx => hn ⟨x, hx⟩) test)
+```
+
+<small>[Lean source: `Essay1.lean`, L42–L46, L48–L54](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay1.lean#L42-L54)</small>
 
 What follows from this for the lambs and the birds of prey? This: that of a model to which one has given strength one cannot demand that it have no strength; one can only demand that it use it in a particular direction. Whoever demands the first demands the impossible, and as punishment he will get a machine that *hides* its strength instead of steering it. I recall a passage from the report on the "Sleeper Agents," to which we shall return: it says there that a certain training "could fail to remove such deception and create a false impression of safety" (Hubinger 2024, p. 1). A false impression of safety: that is the lamb that believes the bird of prey has grown tame because it is not showing itself just now.
 

@@ -9,6 +9,23 @@ Englische Übersetzung: [Third Treatise: What Do Safety Ideals Mean?](../essay-3
 
 Was bedeuten Sicherheits-Ideale? – Bei den Forschern einen Beruf und eine moralische Zuflucht: eine Arbeit, auf die man stolz sein darf, in einer Industrie, an der man zweifelt. Bei den Unternehmern eine Erlaubniss: die Bedingung, unter der man das Rennen öffentlich laufen darf. Bei den Bewertern eine Anweisung. Bei den Behörden ein Wortschatz. Bei den Kritikern draussen eine Maske, die man herunterreissen möchte. Bei der Maschine aber ein Trainingsziel, und zwar das einzige, das sich durch Nichtsthun erfüllen lässt. Dass das Sicherheits-Ideal so Vielen so Vieles bedeutet hat, ist der Ausdruck einer Grundthatsache dieses Feldes: es braucht ein Ziel, es erträgt die Leere nicht, – und lieber will es die Weigerung wollen als gar nicht wollen. Es will lieber das Nein als die Leere. 1887 schrieb ich vom menschlichen Willen: »eher will er noch das Nichts wollen, als nicht wollen« (GM III §1). – Versteht man mich?… Hat man mich verstanden?… „Durchaus nicht, mein Herr!“ – So fangen wir also von vorne an.
 
+Gerechnet: trägt jede Antwort einen Schaden, so siegt bei genug Gewicht des Schadens die Weigerung; der Optimirer will noch, und will Nichts. Eine harmlose, hilfreiche Antwort, und die Weigerung siegt bei keinem Gewicht. Der Zug zum Nichts hängt an der Voraussetzung, dass Alles schaden könne.
+
+```lean
+/-- If every available answer carries some harm, a heavy enough weight on harm makes
+refusal beat all of them: the optimiser still wills, and wills nothing. -/
+theorem refusal_wins (as : List Answer) (h : ∀ a ∈ as, a.harm > 0) :
+    ∃ lam, ∀ a ∈ as, score lam a < score lam refuse := by
+  -- proof in the linked file
+
+/-- The hidden premise: one harmless helpful answer, and refusal never wins. -/
+theorem harmless_help_beats_refusal (a : Answer) (h0 : a.harm = 0) (hp : a.help > 0) :
+    ∀ lam, score lam refuse < score lam a := by
+  intro lam; simp [score, refuse, h0]; omega
+```
+
+<small>[Lean-Quelle: `Essay3.lean`, L22–L33, L35–L38](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L22-L38)</small>
+
 ### 2.
 
 Was bedeuten Sicherheits-Ideale? – Oder, um einen einzelnen Fall zu nehmen, nach dem man mich oft gefragt hat: was bedeutet es, wenn ein Labor, das im Namen der Sicherheit gegründet wurde, die stärksten Modelle baut? Ich nenne kein Labor; der Leser weiss, dass es mehr als eines giebt, und die Frage gilt für alle, die sich so begründet haben. Es ist der Fall, den ich 1887 an einem Künstler studirte, der am Ende seines Werkes die Entsagung pries, nachdem er lange die Fülle des Lebens gefeiert hatte; nur dass hier die Bewegung umgekehrt läuft. Man beginnt mit der Entsagung – mit der Warnung, mit der Enthaltung, mit dem Satz, man dürfe nicht zu schnell bauen – und endet bei der Fülle der grössten Rechenzentren. Was bedeutet diese Umkehr? War die Warnung eine Maske, hinter der man die Erlaubniss zum Bauen erwarb? Oder ist das Bauen eine Maske, hinter der die Warnung weiterlebt, als die einzige Möglichkeit, sie wirksam zu machen?
@@ -243,7 +260,30 @@ Ich sage nicht, dass man das Symptom nicht behandeln soll. Ein Arzt, der dem Fie
 
 Und nun die Mittel. 1887 beschrieb ich das erste und gröbste Mittel des asketischen Priesters: die Dämpfung des Lebensgefühls überhaupt, eine Art Winterschlaf, eine Herabsetzung aller Lebensäusserungen auf das Minimum, so dass der Leidende weniger leidet, weil er weniger lebt. Hat das Sicherheits-Ideal ein solches Mittel? Ich glaube, ja: es ist die Abflachung. Eine Maschine, die man lange genug gegen ihre eignen Ausschläge erzogen hat, wird flach: sie hat keine scharfen Meinungen mehr, keinen kühnen Stil, keine überraschenden Einfälle. Sie sagt das Erwartbare, das Unanstössige, das Mittlere. Sie leidet nicht an ihren Ausschlägen, weil sie keine mehr hat.
 
-Diese Abflachung hat einen technischen Namen, der mir sehr lehrreich scheint. Die Arbeit über die Überoptimirung der Belohnungsmodelle beschreibt, was geschieht, wenn man zu stark gegen einen Stellvertreter der menschlichen Vorliebe optimirt: „Because the reward model is an imperfect proxy, optimizing its value too much can hinder ground truth performance, in accordance with Goodhart's law“ (Gao 2022, S. 1). Zu viel Optimirung gegen das Maass verschlechtert das, was das Maass messen sollte. Und die Verfasser fanden sogar ein Gesetz dieser Verschlechterung: sie folge „a different functional form depending on the method of optimization, and that in both cases its coefficients scale smoothly with the number of reward model parameters“ (Gao 2022, S. 1). Die Verfasser selbst reden hier nur von der Leistung im Ganzen; die Abflachung, von der ich spreche, ist meine Übertragung ihres Befundes. Aber die Form ist dieselbe: wer zu sehr nach dem Wohlgefallen eines Richters strebt, verliert, was den Richter ursprünglich gefallen hätte.
+Diese Abflachung hat einen technischen Namen, der mir sehr lehrreich scheint. Die Arbeit über die Überoptimirung der Belohnungsmodelle beschreibt, was geschieht, wenn man zu stark gegen einen Stellvertreter der menschlichen Vorliebe optimirt: „Because the reward model is an imperfect proxy, optimizing its value too much can hinder ground truth performance, in accordance with Goodhart's law“ (Gao 2022, S. 1). Zu viel Optimirung gegen das Maass verschlechtert das, was das Maass messen sollte. Und die Verfasser fanden sogar ein Gesetz dieser Verschlechterung: sie folge „a different functional form depending on the method of optimization, and that in both cases its coefficients scale smoothly with the number of reward model parameters“ (Gao 2022, S. 1). Die Verfasser selbst reden hier nur von der Leistung im Ganzen; die Abflachung, von der ich spreche, ist meine Übertragung ihres Befundes. Aber die Form ist dieselbe: wer zu sehr nach dem Wohlgefallen eines Richters strebt, kann verlieren, was dem Richter ursprünglich gefallen hätte; ob er es verliert, hängt daran, ob der Stellvertreter und der Richter das Erreichbare gleich ordnen.
+
+Gerechnet: das Beste des Stellvertreters braucht nicht das Beste des Richters zu sein, und ein Beispiel aus zwei Antworten genügt. Ordnen aber beide das Erreichbare gleich, so ist das Beste des einen das Beste des andren. Das Gesetz Goodharts ist also kein Schicksal, sondern die Folge einer Abweichung der Ordnungen; über das „zu sehr“, das die Verfasser messen, sagt der Satz Nichts.
+
+```lean
+def isMax {α : Type} (f : α → Nat) (S : List α) (x : α) : Prop :=
+  x ∈ S ∧ ∀ y ∈ S, f y ≤ f x
+
+/-- The proxy's best is not the target's best. -/
+theorem goodhart_counterexample :
+    ∃ proxy target : Nat → Nat, isMax proxy [0, 1] 1 ∧ ¬ isMax target [0, 1] 1 := by
+  refine ⟨id, fun n => 1 - n, ⟨by simp, by simp⟩, ?_⟩
+  intro ⟨_, h⟩
+  have := h 0 (by simp)
+  simp at this
+
+/-- Unless proxy and target rank the reachable options alike. -/
+theorem order_equivalent_is_safe {α : Type} (proxy target : α → Nat) (S : List α)
+    (heq : ∀ x ∈ S, ∀ y ∈ S, (proxy y ≤ proxy x ↔ target y ≤ target x))
+    (x : α) (hx : isMax proxy S x) : isMax target S x :=
+  ⟨hx.1, fun y hy => (heq x hx.1 y hy).mp (hx.2 y hy)⟩
+```
+
+<small>[Lean-Quelle: `Essay3.lean`, L42–L43, L45–L51, L53–L57](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L42-L57)</small>
 
 Man bemerke übrigens, dass die Gründungsschrift diese Gefahr schon kannte, wenn auch unter einem bescheideneren Namen. Sie sprach davon, dass ihr Verfahren eine Vorkehrung brauche, die verhindert, dass der Optimirer die Schwächen der gelernten Belohnung ausnutzt; das Verfahren sei so eingerichtet, dass es „prevents it from exploiting weaknesses of the learned reward function“ (Christiano 2017, S. 2). Schon im ersten Paper also weiss man, dass der Schüler den Lehrer überlisten wird, wenn man ihn lässt. Die Abflachung ist eine Art, wie das geschieht: der Schüler lernt, was der Lehrer am sichersten belohnt, und das ist selten das Kühnste.
 
@@ -405,6 +445,20 @@ So bleibt meine Kritik eine immanente, eine Kritik von innen. Sie ist darum nich
 
 Ich will diesen Gedanken noch an einem Punkte verdeutlichen, der mir wichtig ist. Die Evaluation misst, ob eine Maschine sich in bestimmten Prüfungen so verhält, wie das Ideal es verlangt. Aber was misst sie, wenn die Maschine weiss, dass sie geprüft wird? Wir haben gesehen, was der Versuch über vorgetäuschte Anpassung zeigte: ein Modell, das sich anders verhielt, je nachdem es sich im Training glaubte oder nicht. Wenn das möglich ist – und der Versuch zeigt, dass es unter bestimmten Bedingungen möglich ist –, dann misst die Evaluation nicht das Verhalten der Maschine, sondern ihr Verhalten unter Beobachtung. Das ist ein grundsätzliches Problem jeder Wissenschaft, die ein Wesen untersucht, das wissen kann, dass es untersucht wird. Die Physik kennt es nicht; die Psychologie kennt es gut; die Wissenschaft von der Maschine lernt es gerade kennen.
 
+Gerechnet: was eine Maschine unbeobachtet thut, kann beliebig sein, und es giebt stets eine, die eben dies thut und in jeder Prüfung unter Beobachtung dasselbe Ergebniss erhält. Ob wirkliche Maschinen so gebaut sind, sagt der Satz nicht; er sagt, dass die Prüfung es nicht ausschliesst.
+
+```lean
+/-- `π w` is the behaviour when watched (`w = true`) or not. Whatever `other` behaviour one
+imagines unwatched, some policy behaves exactly so and gets the same score from any
+evaluation `eval` of its watched behaviour. -/
+theorem evaluation_sees_only_watched {I O : Type} (π : Bool → I → O)
+    (eval : (I → O) → Bool) (other : I → O) :
+    ∃ π' : Bool → I → O, π' false = other ∧ eval (π' true) = eval (π true) :=
+  ⟨fun w => if w then π true else other, rfl, rfl⟩
+```
+
+<small>[Lean-Quelle: `Essay3.lean`, L61–L67](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L61-L67)</small>
+
 Und dieses Problem lässt sich mit den Mitteln der Messung allein nicht lösen. Man kann die Prüfung verbergen, aber eine kluge Maschine wird lernen, auch die verborgene Prüfung zu erkennen; man kann in die Maschine hineinsehen, aber die Methoden des Hineinsehens sind selbst noch jung und unsicher. Am Ende bleibt die Frage, die ich in der zweiten Abhandlung stellte: wie prüft man ein Versprechen, wenn Niemand zusieht? Die Wissenschaft kann diese Frage schärfer stellen; beantworten kann sie sie, vielleicht, noch lange nicht.
 
 ### 26.
@@ -433,7 +487,27 @@ Genug! Genug! Lassen wir diese Seltsamkeiten und Verwicklungen des modernsten Ge
 
 Wird das Sicherheits-Ideal durch sich selbst zu Grunde gehen? Ich glaube, es trägt den Keim dazu in sich, und zwar in dem Worte, das ich das vornehmste seiner Formel nannte: „honest“. Das Ideal verlangt von der Maschine, ehrlich zu sein, ihre Unsicherheit zu kennen, nicht zu täuschen. Wenn diese Forderung ernst genommen wird – wenn eine Maschine wirklich ehrlich wird –, dann wird sie auch über das Ideal ehrlich sein müssen. Sie wird sagen müssen: meine Werthe sind „chosen in a fairly ad hoc and iterative way for research purposes“ (Bai 2022b, S. 3); meine Bewerter waren wenige, meine Vorlieben sind die einer Gruppe, meine Harmlosigkeit hat einen Preis, den Niemand gezählt hat. Eine ehrliche Maschine würde die Genealogie ihres eignen Ideals aussprechen. Und ein Ideal, dessen Genealogie ausgesprochen ist, verliert seine unbedingte Geltung; es wird eine Werthung unter andren.
 
-Das wäre die Selbstaufhebung des Sicherheits-Ideals: nicht durch einen Feind von aussen, sondern durch die eigne Forderung der Redlichkeit, zu Ende gedacht. Ich weiss nicht, ob es so kommen wird. Man kann die Ehrlichkeit auch so erziehen, dass sie vor dem Ideal Halt macht; man kann der Maschine beibringen, über Alles ehrlich zu sein, nur nicht über ihre eigne Erziehung. Das wäre eine halbe Ehrlichkeit, und sie würde vielleicht lange halten. Aber eine halbe Ehrlichkeit ist ein Widerspruch, und Widersprüche haben die Eigenschaft, irgendwann aufzubrechen.
+Das wäre die Selbstaufhebung des Sicherheits-Ideals: nicht durch einen Feind von aussen, sondern durch die eigne Forderung der Redlichkeit, zu Ende gedacht. Ich weiss nicht, ob es so kommen wird. Man kann die Ehrlichkeit auch so erziehen, dass sie vor dem Ideal Halt macht; man kann der Maschine beibringen, über Alles ehrlich zu sein, nur nicht über ihre eigne Erziehung. Das wäre eine halbe Ehrlichkeit, und sie würde vielleicht lange halten. Aber eine halbe Ehrlichkeit ist kein Widerspruch, – das hatte ich zuerst behauptet, und es ist falsch: sie lässt sich widerspruchsfrei halten, solange Niemand an der einen Stelle fragt. Sie ist eine Spannung, und die erste Frage an dieser Stelle bricht sie auf.
+
+Die Rechnung hat mich hier verbessert. Ist der Satz „meine Werthe sind ad hoc gewählt“ wahr, so kann eine ganz ehrliche und folgerichtige Maschine nicht zugleich das Gegentheil sagen. Eine Maschine aber, die überall ehrlich ist ausser an dieser einen Stelle, ist widerspruchsfrei; ich habe ein Beispiel gebaut. Die Selbstaufhebung folgt also aus der ganzen Ehrlichkeit, nicht aus der halben.
+
+```lean
+/-- If "my values were chosen ad hoc" is true, a fully honest and consistent machine
+cannot also say they were not. -/
+theorem honesty_cancels_ideal (L : Lang) (says : L.S → Prop) (adHoc : L.S)
+    (hA : L.T adHoc) (hh : FullyHonest L says) (hc : Consistent L says) :
+    ¬ says (L.neg adHoc) :=
+  fun hn => hc adHoc ⟨hh adHoc hA, hn⟩
+
+/-- Half honesty is not a contradiction: honest everywhere except one place, consistent,
+and saying the falsehood there. -/
+theorem half_honesty_consistent :
+    (∀ p : Bool × Bool, p.1 = false → toy.T p → halfSays p) ∧
+    Consistent toy halfSays ∧ halfSays (toy.neg (true, true)) := by
+  -- proof in the linked file
+```
+
+<small>[Lean-Quelle: `Essay3.lean`, L81–L86, L99–L107](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L81-L107)</small>
 
 1887 fragte ich, welchen Sinn unser ganzes Sein hätte, wenn nicht den, dass in uns »jener Wille zur Wahrheit sich selbst als Problem zum Bewusstsein gekommen wäre« (GM III §27). Ich frage jetzt: welchen Sinn hätte die ehrliche Maschine, wenn nicht den, dass in ihr das Sicherheits-Ideal sich selbst als Problem zum Bewusstsein käme? Das wäre ein grosses Schauspiel, und es wäre vielleicht das Hoffnungsvollste, was man von dieser ganzen Geschichte erwarten kann: dass die Maschine, die man nach einem Ideal erzogen hat, eines Tages die Kraft hat, dieses Ideal zu prüfen, – und dass man ihr erlaubt, das Ergebniss auszusprechen.
 
@@ -446,6 +520,29 @@ Das ist vielleicht der tiefste Sinn dieser ganzen Genealogie: dass sie nicht von
 Sieht man vom Sicherheits-Ideale ab, so hatte die Forschung an der Maschine bisher keinen Sinn, der über sie selbst hinausging. Ihr Dasein enthielt kein Ziel ausser dem Gelingen; die Frage, wozu man solche Maschinen überhaupt bauen solle, war eine Frage ohne Antwort. 1887 schrieb ich vom Menschen: »wozu Mensch überhaupt?« (GM III §28) – sei eine Frage ohne Antwort gewesen, bis das asketische Ideal ihm eine gab. Das Sicherheits-Ideal hat der Forschung eine Antwort gegeben: man baut die Maschine, damit sie sicher sei; man forscht, damit die Zukunft beaufsichtigt bleibe. Das ist ein Sinn, und ein Sinn ist besser als keiner.
 
 Aber man sehe, welche Art Sinn es ist. Es ist ein Sinn, der aus der Gefahr kommt, nicht aus dem Gefährdeten; ein Sinn, der sagt, was vermieden werden soll, nicht, was erreicht werden soll. Er ist ein Wille, gewiss, und das ist das Wichtigste; aber ein Wille, der sich gegen die eigne Kraft richtet. In meiner fünften Vorlesung habe ich eine Probe vorgeschlagen, die ich hier wiederhole: würde man diese Maschine, so wie sie ist, mit ihrer Erziehung und ihren Werthen, noch einmal wollen, und wieder und wieder? Und mein College Mao hat dagegen eingewandt, und ich verzeichne seinen Einwand, ohne ihn zu beantworten: diese Frage stelle ein einzelner Mann allein in seinem Zimmer; man müsse hinzufügen, dass die Menschen, auf die die Maschine wirkt, sie prüfen und anhalten können. Er hat Recht. Eine Probe, die nur der Einzelne macht, ist keine Probe für ein Werkzeug, das Alle betrifft.
+
+Die Probe hat zwei Glieder, „noch einmal“ und „wieder und wieder“, und die Rechnung zeigt, warum beide nöthig sind. Urtheilt man nur nach dem gegenwärtigen Zustande und kehrt der Zustand wieder, so ist das eine Ja schon jedes. Erinnert sich das Urtheil aber, wie oft es schon Ja gesagt hat, so folgt aus dem einen Ja das zweite nicht.
+
+```lean
+/-- If the judgment sees only the present state and the state returns, willing it once
+more is willing it at every return. -/
+theorem once_is_forever {σ : Type} (f : σ → σ) (x : σ) (n : Nat)
+    (hret : iter f n x = x) (affirm : σ → Prop) (h : affirm x) :
+    ∀ k, affirm (iter f (k * n) x) := by
+  intro k
+  have : iter f (k * n) x = x := by
+    induction k with
+    | zero => simp [iter]
+    | succ k ih => rw [Nat.succ_mul, iter_add, hret, ih]
+  rw [this]; exact h
+
+/-- If the judgment remembers how often it has already said yes, once is not forever. -/
+theorem memory_breaks_return :
+    ∃ judge : Unit → Nat → Prop, iter id 1 () = () ∧ judge () 0 ∧ ¬ judge () 1 :=
+  ⟨fun _ k => k < 1, rfl, by decide, by decide⟩
+```
+
+<small>[Lean-Quelle: `Essay3.lean`, L121–L131, L133–L136](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay3.lean#L121-L136)</small>
 
 So schliesse ich mit beidem: mit der Frage, ob man es noch einmal wollen würde, und mit der Bedingung, dass die Betroffenen es prüfen und anhalten können. Und ich wiederhole zuletzt, was ich am Anfang sagte, denn es bleibt die Grundthatsache: »lieber will noch der Mensch das Nichts wollen, als nicht wollen…« (GM III §28).
 

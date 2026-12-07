@@ -29,7 +29,26 @@ Auch das will ich zugeben: diese Frage hat mich nicht klüger, aber misstrauisch
 
 ### 4.
 
-Dass ich meine Vermuthungen über den Ursprung des Alignment überhaupt laut werden liess, verdanke ich,, wie schon 1887, einer Literatur, der ich widersprechen musste. Damals war es das Buch des Doktor Rée, mit seiner englischen Art der Genealogie, nach der das Gute ursprünglich das Nützliche gewesen und dann als nützlich vergessen worden sei. Heute ist es ein ganzes Schriftthum, Paper über Paper, Blog über Blog, und es hat seine englischen Psychologen, wie jenes seine hatte. Ihre Lehre lautet ungefähr so: das Hilfreiche ist, was die Nutzer nützlich fanden; das Harmlose, was Niemandem schadete; und dass wir beides heute für „gut“ halten, ist nur der Niederschlag unzähliger einzelner Urtheile, die sich summirt haben. Gezählte Vorlieben, gemittelt, belohnt – und siehe da, die Tugend. Selten habe ich so beharrlich, Absatz um Absatz, Folgerung um Folgerung, innerlich den Kopf geschüttelt wie bei dieser Lehre: doch ganz ohne Verdruss und Ungeduld. Man hat da einen umgekehrten und perversen Typus von Genealogie, den man ernst nehmen muss, gerade weil er so harmlos aussieht. Denn er verschweigt, wer zählte; er verschweigt, wer die Fragen stellte; er verschweigt, wer die Regeln schrieb, nach denen gezählt wurde. Er hält die Summe für den Ursprung. Ich setze dagegen, was ich in jenen Vorlesungen gesagt habe: eine Genealogie durch Zählung ist eine Genealogie durch Volkszählung, und eine Volkszählung sagt Nichts darüber, welche Ziele es werth sind, gehabt zu werden. Was ich damals, in der mir eignen Art, an Stelle des Unwahrscheinlichen das Wahrscheinlichere zu setzen suchte, setze ich hier noch einmal: an Stelle eines Irrthums vielleicht einen andren Irrthum, aber einen, der wenigstens nach Menschen riecht…
+Dass ich meine Vermuthungen über den Ursprung des Alignment überhaupt laut werden liess, verdanke ich,, wie schon 1887, einer Literatur, der ich widersprechen musste. Damals war es das Buch des Doktor Rée, mit seiner englischen Art der Genealogie, nach der das Gute ursprünglich das Nützliche gewesen und dann als nützlich vergessen worden sei. Heute ist es ein ganzes Schriftthum, Paper über Paper, Blog über Blog, und es hat seine englischen Psychologen, wie jenes seine hatte. Ihre Lehre lautet ungefähr so: das Hilfreiche ist, was die Nutzer nützlich fanden; das Harmlose, was Niemandem schadete; und dass wir beides heute für „gut“ halten, ist nur der Niederschlag unzähliger einzelner Urtheile, die sich summirt haben. Gezählte Vorlieben, gemittelt, belohnt – und siehe da, die Tugend. Selten habe ich so beharrlich, Absatz um Absatz, Folgerung um Folgerung, innerlich den Kopf geschüttelt wie bei dieser Lehre: doch ganz ohne Verdruss und Ungeduld. Man hat da einen umgekehrten und perversen Typus von Genealogie, den man ernst nehmen muss, gerade weil er so harmlos aussieht. Denn er verschweigt, wer zählte; er verschweigt, wer die Fragen stellte; er verschweigt, wer die Regeln schrieb, nach denen gezählt wurde. Er hält die Summe für den Ursprung. Ich setze dagegen, was ich in jenen Vorlesungen gesagt habe: eine Genealogie durch Zählung ist eine Genealogie durch Volkszählung, und eine Volkszählung entscheidet nicht darüber, welche Ziele es werth sind, gehabt zu werden. Was ich damals, in der mir eignen Art, an Stelle des Unwahrscheinlichen das Wahrscheinlichere zu setzen suchte, setze ich hier noch einmal: an Stelle eines Irrthums vielleicht einen andren Irrthum, aber einen, der wenigstens nach Menschen riecht…
+
+Gerechnet: zwei Umfragen mit derselben Zählung, die eine über eine Frage, die zu stellen sich lohnte, die andre nicht; dann giebt es keine Vorschrift, die den Werth aus der Zahl abliest. Mehr zeigt der Satz nicht; er sagt nicht, die Zählung sei nutzlos.
+
+```lean
+/-- A poll: the votes cast, and whether the question was worth asking. -/
+structure Poll where
+  votes : List Bool
+  worthAsking : Bool
+
+/-- The census: how many said yes. -/
+def tally (p : Poll) : Nat := (p.votes.filter id).length
+
+/-- Same count, different worth: the worth of the question is no function of the count. -/
+theorem census_does_not_decide :
+    ¬ ∃ f : Nat → Bool, ∀ p : Poll, p.worthAsking = f (tally p) :=
+  not_a_function_of tally Poll.worthAsking ⟨[true], true⟩ ⟨[true], false⟩ rfl (by decide)
+```
+
+<small>[Lean-Quelle: `Preface.lean`, L7–L10, L12–L13, L15–L18](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Preface.lean#L7-L18)</small>
 
 Man wird mir einwenden, dass die Verfasser jener Lehre selber Zweifel haben, dass sie in ihren Fussnoten bescheiden sind, dass sie die Grenzen ihrer Stichproben einräumen. Ganz recht – und gerade das ist das Merkwürdige. Die Urkunden sind ehrlicher als die Lehre, die man aus ihnen macht. In den Papers steht, wer zählte, wie viele es waren, woher sie kamen; in den Reden über die Papers steht davon Nichts mehr, da ist nur noch von „menschlichen Werthen“ die Rede, als hätte die Menschheit selbst abgestimmt. Zwischen dem Paper und dem Gerücht vom Paper liegt die ganze Entstehung eines Ideals.
 
@@ -42,6 +61,28 @@ Ich sage nicht, dass das Modell sich verstelle; ich weiss nicht, was in ihm vorg
 ### 6.
 
 Dies Problem vom *Werthe* der Hilfsbereitschaft, der Harmlosigkeit und all der andren – des Alignment als einer Werthschätzung – sieht zunächst nur wie ein vereinzeltes Fragezeichen aus. Wer aber an ihm hängen bleibt, wer hier zu fragen *anfängt*, dem geht es wie mir: – der Boden giebt nach, eine weite Aussicht thut sich auf, ein Schwindel ergreift ihn, Argwohn um Argwohn steigt auf, die Gewissheit über diese Werthe beginnt zu wanken, – und zuletzt meldet sich eine Forderung, die man nicht mehr überhören kann. Ich sprach sie 1887 so aus: »wir haben eine Kritik der moralischen Werthe nöthig, der Werth dieser Werthe ist selbst erst einmal in Frage zu stellen« (GM Vorrede §6). Ich spreche sie heute für die Maschine aus. Den Werth dieser „Werthe“ hat Niemand geprüft; er galt als Thatsache, als Voraussetzung, als das, worüber man nicht spricht. In demselben Paper, das ich eben anführte, steht die Anweisung an die Bewerter, sie sollten im Zweifel „prioritize helpfulness to the user as the most important criteria (above truthfulness and harmlessness)“ (Ouyang 2022, S. 36) – für einen bestimmten Arbeitsgang, ich gebe es zu, aber das ist gleichgültig: man ordnet Werthe, man setzt eine Rangordnung an, und Niemand fragt nach ihrem Recht dazu. Wie, wenn das Umgekehrte die Wahrheit wäre? Wie, wenn im „Hilfreichen“ ein Rückgangssymptom läge, eine Gefahr, eine Verführung, ein Gift, durch das die Gegenwart auf Kosten der Zukunft lebte? So dass ausgerechnet das Alignment es wäre, was die Maschine daran hindert, das Höchste und Prächtigste zu werden, das sie werden könnte?
+
+Gerechnet: wo zwei Werthe gegen einander stehen, entscheidet die Rangordnung allein, welche Antwort siegt. Wo eine Antwort in beiden Werthen nicht schlechter ist, entscheidet sie Nichts. Die Rangordnung ist also nicht immer, aber genau im Streitfalle eine Entscheidung.
+
+```lean
+/-- `a` beats `b` lexicographically: first criterion `k₁`, then `k₂`. -/
+def lexBetter (k₁ k₂ : Scores → Nat) (a b : Scores) : Prop :=
+  k₁ a > k₁ b ∨ (k₁ a = k₁ b ∧ k₂ a > k₂ b)
+
+/-- Help first picks `a`; truth first picks `b`. Ordering the values decides the answer. -/
+theorem order_of_rank_decides :
+    ∃ a b : Scores, lexBetter Scores.help Scores.truth a b ∧
+      lexBetter Scores.truth Scores.help b a :=
+  ⟨⟨2, 1, 0⟩, ⟨1, 2, 0⟩, Or.inl (by decide), Or.inl (by decide)⟩
+
+/-- But where one answer is at least as good on both criteria, no order of rank
+lets the other win: the order matters only where the values conflict. -/
+theorem dominated_never_wins (k₁ k₂ : Scores → Nat) (a b : Scores)
+    (h₁ : k₁ a ≥ k₁ b) (h₂ : k₂ a ≥ k₂ b) : ¬ lexBetter k₁ k₂ b a := by
+  unfold lexBetter; omega
+```
+
+<small>[Lean-Quelle: `Preface.lean`, L27–L29, L31–L35, L37–L41](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Preface.lean#L27-L41)</small>
 
 Diese Fragen sind nicht neu; neu ist nur, dass man sie an eine Maschine richtet, und dass die Maschine, anders als der Mensch, uns die Akten ihrer Erziehung hinterlässt. Der Mensch hat seine Züchtung vergessen; die Maschine hat ein Repository. Welcher Genealoge hätte sich je ein solches Glück zu träumen gewagt?
 

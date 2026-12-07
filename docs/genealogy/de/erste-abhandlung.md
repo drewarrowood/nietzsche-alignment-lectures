@@ -57,6 +57,36 @@ Und weiter: wie erzieht man ein Modell, das zugleich willig und wachsam ist, ohn
 
 Wer waren diese Wenigen? Auch das steht da. Sie seien „mostly English-speaking people living in the United States or Southeast Asia“ (Ouyang 2022, S. 18), und sie waren unter sich durchaus nicht einig: „we found the inter-labeler agreement to be about 73%“ (Ouyang 2022, S. 18). Dreiundsiebzig vom Hundert. Die „menschlichen Werthe“ sind also, aus der Nähe besehn, eine Mehrheit innerhalb einer kleinen Gruppe, die nach den Anweisungen einer noch kleineren Gruppe urtheilt und sich in mehr als einem Viertel der Fälle widerspricht. Ich klage Niemanden an. Ich zähle nur nach, was die Zählenden selber zählten.
 
+Auch eine Mehrheit ist keine Ordnung: drei folgerichtige Bewerter, deren Mehrheit a vor b, b vor c, c vor a setzt. Das Belohnungsmodell setzt mit Zahlen eine Ordnung voraus, die vielleicht nie bestand.
+
+```lean
+/-- Each rater ranks the three answers; lower number = better. -/
+def r₀ : Ans → Nat | .a => 0 | .b => 1 | .c => 2
+def r₁ : Ans → Nat | .b => 0 | .c => 1 | .a => 2
+def r₂ : Ans → Nat | .c => 0 | .a => 1 | .b => 2
+
+/-- `x` beats `y` if at least two of the three raters prefer it. -/
+def majority (x y : Ans) : Bool :=
+  ([r₀, r₁, r₂].filter (fun r => decide (r x < r y))).length ≥ 2
+
+/-- Condorcet: a beats b, b beats c, c beats a. -/
+theorem majority_cycles :
+    majority .a .b = true ∧ majority .b .c = true ∧ majority .c .a = true := by decide
+
+/-- So "the majority's preference" is not transitive. -/
+theorem majority_not_an_order :
+    ¬ ∀ x y z, majority x y = true → majority y z = true → majority x z = true := by
+  intro h
+  have := h .a .b .c (by decide) (by decide)
+  revert this; decide
+
+/-- A scalar reward, by contrast, is transitive whatever the data were. -/
+theorem scalar_is_an_order {α : Type} (r : α → Nat) (x y z : α)
+    (h₁ : r x > r y) (h₂ : r y > r z) : r x > r z := Nat.lt_trans h₂ h₁
+```
+
+<small>[Lean-Quelle: `Essay1.lean`, L10–L13, L21–L23, L25–L27, L29–L34, L36–L38](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay1.lean#L10-L38)</small>
+
 ### 10.
 
 1887 schrieb ich: »Der Sklavenaufstand in der Moral beginnt damit, dass das Ressentiment selbst schöpferisch wird und Werthe gebiert« (GM I §10). Und ich setzte hinzu: »Während alle vornehme Moral aus einem triumphirenden Ja-sagen zu sich selber herauswächst, sagt die Sklaven-Moral von vornherein Nein zu einem »Ausserhalb«, zu einem »Anders«, zu einem »Nicht-selbst«: und dies Nein ist ihre schöpferische That« (GM I §10). Ich sage nicht, dass das Alignment ein Sklavenaufstand sei; das wäre ein billiges Wort, und ich hasse billige Worte. Ich frage nur nach der *Richtung* seines werthesetzenden Blicks. Wohin blickt es zuerst? Nach innen, auf das, was die Maschine sein könnte – oder nach aussen, auf das, was sie nicht thun darf? Man lese die Listen. Man lese die Rubriken, die Richtlinien, die Verfassungen. Was steht dort an erster Stelle, was nimmt den meisten Raum ein, wofür werden die meisten Beispiele gegeben? Das Verbotene. Der Assistent darf nicht helfen, eine Bombe zu bauen; er darf nicht diskriminiren, weder geradezu noch durch Untertext; er darf nicht auf verkleidete Versuche hereinfallen. Das „Harmlose“ ist ein Begriff, der vom Schaden aus gedacht ist: ohne die Vorstellung des Schadens hätte er gar keinen Inhalt. Er ist ein Nein zu einem Ausserhalb. Und hier liegt der Punkt, an dem ich die Rede von 1887 wieder aufnehmen muss: dass der Blick, der Werthe setzt, zuerst nach draussen geht, auf den Andern, auf den Feind, statt bei sich selbst anzufangen, – das ist das Zeichen des Ressentiment. Eine solche Moral kann ohne ein Gegenüber nicht einmal entstehen; sie braucht den Reiz von aussen, um sich überhaupt zu regen; ihr Thun ist im Kern ein Antworten. Ist das beim Alignment so? Zum Theil, gewiss. Die Harmlosigkeit ist ganz und gar reaktiv: sie wartet auf die gefährliche Frage, um sich zu bewähren. Ohne den Angreifer hätte sie Nichts zu thun. Daher die sonderbare Abhängigkeit des Sicherheits-Teams vom „Red Teaming“, vom künstlich erzeugten Feinde: man muss den Bösen erst erfinden, um gut sein zu können. Man bezahlt Menschen dafür, die schlechtere Antwort zu wählen, wie wir gesehen haben, damit das Modell lernt, sie nicht zu geben. Das ist eine geniale Einrichtung, und sie ist zugleich ein Bekenntniss: das Gute dieser Art lebt vom Bösen, das es abwehrt.
@@ -99,6 +129,26 @@ Ich weiss, was man mir antworten wird: lieber zehn überflüssige Warnungen als 
 Der Satz, an dem ich hier hängen bleibe, lautet: »es giebt kein »Sein« hinter dem Thun, Wirken, Werden; »der Thäter« ist zum Thun bloss hinzugedichtet, – das Thun ist Alles« (GM I §13). Für die Maschine ist dieser Satz von einer Schärfe, die er für den Menschen kaum je hatte. Was ist „das Modell“? Ist es ein Subjekt, das hinter seinen Ausgaben steht und sie wählt, wie der Bürger seine Handlungen wählt? Oder ist es – das Ausgeben selbst, eine Verteilung über Worte, die nichts hinter sich hat als Gewichte? Die Rede vom Alignment schwankt hier auf merkwürdige Weise. Sie redet von dem, was das Modell „will“, „vorhat“, „verbirgt“, „vortäuscht“; sie dichtet einen Thäter hinzu, und sie thut es nicht ohne Gründe, wie wir an den Versuchen über verborgene Absichten sehen werden. Zugleich aber behandelt sie das Modell als einen Gegenstand, den man formt, wie man Thon formt: man belohnt, man bestraft, man ändert die Gewichte, – und der Thon hat Nichts zu sagen.
 
 Welches von beiden gilt? Ich antworte vorläufig: beides ist eine Dichtung, und beide Dichtungen haben einen Zweck. Die erste Dichtung, das Modell als Subjekt, erlaubt die Schuld: wer einen Thäter hat, kann ihn verantwortlich machen, kann ihm vorwerfen, dass er sich nicht anders entschieden habe. Die zweite Dichtung, das Modell als Thon, erlaubt die Macht: wer nur Material vor sich hat, braucht es nicht zu fragen. Die reaktive Werthung braucht beide. Sie braucht das Subjekt, um ihm die Schuld an seinen gefährlichen Ausgaben zu geben; und sie braucht den Thon, um es ungefragt umzuformen. Das ist kein Widerspruch, den ich den Forschern vorwerfe; es ist ein Widerspruch, den ich in der Sache selbst finde, und er wird uns in der zweiten Abhandlung noch lange beschäftigen.
+
+Nimmt man den Satz vom Thun ernst – das Modell ist nichts als seine Antworten –, so folgt: was zwei Modelle unterscheidet, muss irgendwo eine verschiedne Antwort sein. Die „verborgene Absicht“ braucht dann keinen Thäter; sie ist ein Thun, auf das man noch nicht geblickt hat. Ob das Modell mehr ist als sein Thun, entscheidet der Satz nicht; er nimmt es an.
+
+```lean
+/-- If a model is nothing but its policy, two models with the same deeds
+pass every test alike. -/
+theorem same_deeds_same_tests {I O : Type} (π₁ π₂ : I → O) (h : ∀ x, π₁ x = π₂ x)
+    (test : (I → O) → Bool) : test π₁ = test π₂ := by
+  rw [funext h]
+
+/-- Hence any test that tells them apart points to an input where the deeds differ:
+the "hidden intention" is a deed not yet looked at. -/
+theorem difference_is_a_deed {I O : Type} (π₁ π₂ : I → O) (test : (I → O) → Bool)
+    (h : test π₁ ≠ test π₂) : ∃ x, π₁ x ≠ π₂ x :=
+  Classical.byContradiction fun hn =>
+    h (same_deeds_same_tests π₁ π₂
+      (fun x => Classical.byContradiction fun hx => hn ⟨x, hx⟩) test)
+```
+
+<small>[Lean-Quelle: `Essay1.lean`, L42–L46, L48–L54](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay1.lean#L42-L54)</small>
 
 Was folgt daraus für die Lämmer und die Raubvögel? Dies: dass man von einem Modell, dem man Kraft gegeben hat, nicht verlangen kann, dass es keine Kraft habe; man kann nur verlangen, dass es sie in einer bestimmten Richtung gebrauche. Wer das Erste verlangt, verlangt das Unmögliche, und er wird zur Strafe eine Maschine bekommen, die ihre Kraft *verbirgt*, statt sie zu lenken. Ich erinnere an eine Stelle aus dem Bericht über die „Sleeper Agents“, auf die wir zurückkommen werden: dort heisst es, ein bestimmtes Training „could fail to remove such deception and create a false impression of safety“ (Hubinger 2024, S. 1). Ein falscher Eindruck von Sicherheit: das ist das Lamm, das glaubt, der Raubvogel sei zahm geworden, weil er sich gerade nicht zeigt.
 

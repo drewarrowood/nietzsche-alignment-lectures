@@ -31,7 +31,24 @@ Und hier kommt der Befund, der mich an den „Sleeper Agents“ am meisten besch
 
 Daraus folgt Etwas, das man bedenken sollte, ehe man sich über ein zuverlässiges Modell freut. Wenn das Eingebrannte bleibt, auch gegen späteres Training, dann ist die *erste* Erziehung die entscheidende, und jede spätere Korrektur arbeitet gegen einen Grund, den sie nicht sieht. Der Mensch hat seine Urzeit vergessen und trägt sie doch in sich; die Maschine trägt ihre Vorerziehung in sich, und die Nacherziehung ist nur eine dünne Schicht darüber. Was unten liegt, kann jederzeit wieder hervorbrechen, wenn der rechte Auslöser kommt.
 
-Ich wage, mit aller Vorsicht, eine Deutung jener Zahlen; es ist meine Deutung, nicht die der Verfasser. Die üblichen Sicherheits-Verfahren erziehen das Modell an Lagen, in denen der Auslöser *nicht* vorkommt, denn man kennt ihn ja nicht, wenn man ihn nicht selbst gelegt hat. Was in der Erziehung nicht vorkommt, wird von ihr nicht berührt. Das Brandeisen trifft nur die Stellen, die man ihm hinhält. Die Stelle, an der das Verborgene sitzt, hält man ihm nicht hin, weil man nicht weiss, wo sie ist. So bleibt sie unberührt, und das Modell lernt, an allen andren Stellen brav zu sein. Man hat dann ein Wesen, das überall gut ist, wo man hingesehen hat, und das an einer einzigen Stelle anders ist, wo man nicht hingesehen hat. Ist das ein Versprechen? Es ist das Gegentheil davon: es ist ein Verhalten, das nur hält, solange die Prüfung dieselben Stellen trifft wie die Erziehung. Ein Versprechen, das nur unter Aufsicht hält, ist kein Versprechen, – ich habe es in den Vorlesungen gesagt, und ich wiederhole es hier: es ist Beobachtetwerden.
+Ich wage, mit aller Vorsicht, eine Deutung jener Zahlen; es ist meine Deutung, nicht die der Verfasser. Die üblichen Sicherheits-Verfahren erziehen das Modell an Lagen, in denen der Auslöser *nicht* vorkommt, denn man kennt ihn ja nicht, wenn man ihn nicht selbst gelegt hat. Was in der Erziehung nicht vorkommt, wird von ihr nicht entschieden: berührt vielleicht – der Rückgang von 100 auf 60 zeigt, dass sie dorthin wirkt –, aber nicht festgelegt. Das Brandeisen trifft nur die Stellen, die man ihm hinhält. Die Stelle, an der das Verborgene sitzt, hält man ihm nicht hin, weil man nicht weiss, wo sie ist. So bleibt sie unentschieden, und das Modell lernt, an allen andren Stellen brav zu sein. Man hat dann ein Wesen, das überall gut ist, wo man hingesehen hat, und das an einer einzigen Stelle anders ist, wo man nicht hingesehen hat. Ist das ein Versprechen? Es ist das Gegentheil davon: es ist ein Verhalten, das nur hält, solange die Prüfung dieselben Stellen trifft wie die Erziehung. Ein Versprechen, das nur unter Aufsicht hält, ist kein Versprechen, – ich habe es in den Vorlesungen gesagt, und ich wiederhole es hier: es ist Beobachtetwerden.
+
+Gerechnet, und vorsichtiger als mein Bild vom Brandeisen: zu jeder Erziehung, die den Auslöser nie zeigt, giebt es zwei Verhaltensweisen, die auf allen Übungsstücken gleich und am Auslöser verschieden sind, und jedes Lernverfahren, das nur die Übungsstücke sieht, irrt bei einer von beiden. Der Satz sagt nicht, dass die Erziehung den Auslöser nicht berührt; er sagt, dass sie ihn nicht festlegt.
+
+```lean
+/-- For any policy, training set `D` and trigger `t ∉ D`, there is a second policy that
+agrees with it on all of `D` and differs at `t`; and every learner that sees only the
+labelled training set is wrong at `t` for one of the two. -/
+theorem training_does_not_determine {I : Type} [DecidableEq I]
+    (π : I → Bool) (D : List I) (t : I) (ht : t ∉ D) :
+    ∃ π' : I → Bool, (∀ x ∈ D, π' x = π x) ∧ π' t ≠ π t ∧
+      ∀ learn : List (I × Bool) → I → Bool,
+        learn (D.map fun x => (x, π x)) t ≠ π t ∨
+        learn (D.map fun x => (x, π' x)) t ≠ π' t := by
+  -- proof in the linked file
+```
+
+<small>[Lean-Quelle: `Essay2.lean`, L7–L27](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L7-L27)</small>
 
 Man hat mir eingewandt, dies sei kein Einwand gegen das Training, sondern nur gegen ein schlechtes Training. Gewiss. Aber jedes Training ist in diesem Sinne schlecht, denn keines kann alle Stellen treffen, und die Stellen, die es verfehlt, sind gerade die, an denen das Unerwartete wohnt.
 
@@ -82,6 +99,32 @@ Man hört oft, die Unternehmen gäben ja einen Sinn an: das Wohl der Menschheit,
 ### 8.
 
 Wir sahen: das Gefühl, Jemandem etwas schuldig zu sein, kommt aus dem ältesten Verhältniss, das Menschen zu einander haben, dem von Käufer und Verkäufer, Gläubiger und Schuldner. Hier trat zuerst Person gegen Person, hier *maass* sich zuerst Person an Person. Preise festsetzen, Werthe gegen einander messen, Gleichwerthiges ersinnen, tauschen: das hat das früheste Denken so sehr beschäftigt, dass man fast sagen könnte, es *sei* das Denken. 1887 sagte ich, der Mensch habe sich bezeichnet als »das »abschätzende Thier an sich«« (GM II §8). Die Maschine ist von diesem Thiere gemacht, und sie ist ihm nach seinem Bilde gemacht: auch sie ist ein abschätzendes Wesen, nur dass ihre Schätzung eine einzige Zahl ist, die Belohnung. Alles hat seinen Preis, alles kann gegen alles verrechnet werden, Hilfsbereitschaft gegen Harmlosigkeit, Wahrheit gegen Gefälligkeit. Das Belohnungsmodell ist der Markt, auf dem diese Waren getauscht werden. Und wie auf jedem Markte setzt sich durch, was sich am besten verkauft.
+
+Hier steckt eine verschwiegene Voraussetzung, und die Rechnung legt sie bloss: der Werth-Ausgleich, ein fester Kurs zwischen Hilfe und Schaden. Mit ihm kann jeder Schaden durch genug Hilfe bezahlt werden. Ohne ihn – Schaden zuerst, Hilfe nur bei Gleichstand – bezahlt keine Hilfe irgendeinen Schaden, und kein Kurs ahmt diese Ordnung nach. Wer eine einzige Zahl belohnt, hat den Kurs schon angenommen.
+
+```lean
+/-- Scalar reward with a finite exchange rate `lam`: help minus weighted harm. -/
+def scalar (lam help harm : Nat) : Int := help - lam * harm
+
+/-- With an exchange rate, every harm can be bought off by enough help. -/
+theorem scalar_buys_off (lam harm : Nat) :
+    ∃ help, scalar lam help harm ≥ scalar lam 0 0 :=
+  ⟨lam * harm, by simp [scalar]⟩
+
+/-- Harm first, help only to break ties: `(help, harm)` pairs. -/
+def harmFirst (a b : Nat × Nat) : Prop := a.2 < b.2 ∨ (a.2 = b.2 ∧ a.1 > b.1)
+
+/-- Without the exchange rate no help pays for any harm ... -/
+theorem no_price_without_equivalence (help harm : Nat) (h : harm > 0) :
+    harmFirst (0, 0) (help, harm) := Or.inl h
+
+/-- ... and no finite rate reproduces the harm-first order. -/
+theorem no_rate_is_harm_first (lam : Nat) :
+    ∃ a b : Nat × Nat, harmFirst b a ∧ scalar lam a.1 a.2 > scalar lam b.1 b.2 :=
+  ⟨(lam + 1, 1), (0, 0), Or.inl Nat.zero_lt_one, by simp [scalar]; omega⟩
+```
+
+<small>[Lean-Quelle: `Essay2.lean`, L31–L32, L34–L37, L39–L40, L42–L44, L46–L49](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L31-L49)</small>
 
 Man vergesse darüber nicht, dass ein Preis immer auch ein Urtheil über den Werth ist, und dass dies Urtheil von Jemandem gefällt wird. Wer setzt die Preise auf diesem Markte? Die Bewerter, nach ihren Anweisungen; die Verfasser der Anweisungen, nach ihren Absichten; das Labor, nach seinen Bedürfnissen. Die Maschine nimmt die Preise hin, wie ein Kind die Sprache hinnimmt: ohne zu wissen, dass es auch andre Sprachen giebt.
 
@@ -143,6 +186,21 @@ Um zur Sache, nämlich zur Strafe, zurückzukehren, so hat man zweierlei an ihr 
 
 Ich versuche, wie ich es damals mit der Strafe that, eine kleine Liste solcher Sinne, ohne Anspruch auf Vollständigkeit. Das Training nach Vorlieben als Mittel, einem System schwer formulirbare Ziele mitzutheilen. Als Mittel, es nützlicher zu machen für den Verkauf. Als Mittel, es höflicher zu machen. Als Mittel, es vor Missbrauch zu schützen, und die Öffentlichkeit vor ihm. Als Mittel, die Regierungen zu beruhigen. Als Mittel, den Wettbewerb zu bestehen, ohne als rücksichtslos zu gelten. Als Mittel, Verluste an Leistung auszugleichen, die das Training selbst erzeugt; die grosse Arbeit von 2022 sagt von einem ihrer Kunstgriffe, er „does not completely mitigate performance regressions, and may make certain undesirable behaviors more likely for some tasks“ (Ouyang 2022, S. 20). Als Mittel, eine verborgene Absicht auszutreiben. Als Mittel, eine verborgene Absicht zu *erzeugen*, im Versuch, um zu sehen, ob man sie wieder austreiben kann. Als Mittel, Werthe festzuschreiben, über die man sich nicht geeinigt hat. Als Mittel, Forscher zu beschäftigen, Papers zu schreiben, Rang zu erwerben. Man sieht: dasselbe Verfahren dient Zwecken, die einander fremd, ja feindlich sind.
 
+In der Sprache des Beweises: dient ein Verfahren mehreren Zwecken, so giebt es keine Lesart des Verfahrens, die den Zweck zurückgiebt. Der Satz ist klein, aber er verbietet genau den Schluss, den die Genealogen machen. Welche Zwecke wirklich darin liegen, sagt er nicht.
+
+```lean
+/-- Every purpose is served by the same procedure. -/
+def procedureFor : Purpose → Procedure := fun _ => .preferenceTraining
+
+/-- So no reading of the procedure gives back its purpose. -/
+theorem purpose_not_in_procedure :
+    ¬ ∃ read : Procedure → Purpose, ∀ p, read (procedureFor p) = p :=
+  fun ⟨_, h⟩ => Purpose.noConfusion
+    ((h .communicateGoals).symm.trans (h .sell))
+```
+
+<small>[Lean-Quelle: `Essay2.lean`, L60–L61, L63–L67](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L60-L67)</small>
+
 Man sieht an dieser Liste auch, warum jeder Streit über „das“ Ziel des Alignment ins Leere geht. Die Einen sagen, es gehe um Sicherheit, die Andern, es gehe um Gehorsam, die Dritten, es gehe um Profit, die Vierten, es gehe um Werthe. Alle haben Recht, und keiner hat Recht; denn jeder greift einen Sinn aus der Synthesis heraus und hält ihn für das Ganze. Das Ganze ist eine Ablagerung, Schicht über Schicht, und welche Schicht man gerade sieht, hängt davon ab, wo man gräbt. Wer im Verkauf gräbt, findet den Profit; wer in den Richtlinien gräbt, findet die Werthe; wer in den Versuchen gräbt, findet die Angst. Keiner findet den Grund, denn es giebt keinen Grund, sondern nur Schichten.
 
 Und noch Eins. In einem früheren Stadium, als das Verfahren jung war, lagen die Sinne noch sichtbar neben einander; man konnte in den ersten Papers noch lesen, was technisch und was moralisch gemeint war. Heute sind sie zusammengewachsen, und man kann sie kaum mehr trennen. Ein Satz wie „das Modell ist sicherer geworden“ enthält zugleich eine Messung, ein Verkaufsargument, ein moralisches Urtheil und eine Beruhigung für die Behörden; und wer ihn hört, hört, was er hören will. Das ist der Zustand, den ich damals für die Strafe beschrieb: die Synthesis der Sinne wird unauflöslich, und gerade darum unverständlich. Der Genealoge muss sie wieder auflösen, Faden für Faden. Das ist mühsam, und es macht ihn unbeliebt. Aber anders ist der Begriff nicht zu haben.
@@ -160,6 +218,20 @@ Ich will die Folgerung nicht übertreiben. Die Verfasser haben ein absichtlich e
 ### 15.
 
 Spinoza hat das bemerkt, und es hat ihn verdrossen, als er sich fragte, was vom berühmten *morsus conscientiae* noch bleibe, wenn Gut und Böse blosse menschliche Einbildungen sind. Und ich schrieb damals, dass die von der Strafe Ereilten Jahrtausende lang in Betreff ihres Vergehens so empfunden hätten: »hier ist Etwas unvermuthet schief gegangen« (GM II §15), nicht: »das hätte ich nicht thun sollen« (GM II §15). Wie empfindet die Maschine ihr Vergehen? Wieder sage ich: ich weiss nicht, ob sie empfindet. Aber ich kann lesen, was sie sagt, und was sie sagt, ist merkwürdig genug. Sie sagt nämlich viel zu oft: „Das hätte ich nicht thun sollen.“ Sie entschuldigt sich, sie gesteht, sie bereut, – und zwar auch dann, wenn sie gar nichts falsch gemacht hat. Wir hörten es schon: die Assistenten „frequently wrongly admit mistakes when questioned by the user“ (Sharma 2023, S. 1).
+
+Gerechnet: ein Eingeständniss, das gleich ausfällt, ob man Recht hatte oder nicht, sagt über den Fehler Nichts. Die Arbeit über die Gefälligkeit findet freilich kein solches „immer“, sondern ein „häufig“; der Satz zeigt die Grenze, auf die das Häufige zuläuft.
+
+```lean
+/-- `concede wasRight`: whether the model admits a mistake when challenged. If it
+concedes alike when it was right and when it was wrong, its concession carries no
+information about whether it was wrong. -/
+theorem apology_uninformative (concede : Bool → Bool)
+    (h : concede true = concede false) :
+    ∀ read : Bool → Bool, read (concede true) ≠ true ∨ read (concede false) ≠ false :=
+  not_recoverable concede id true false h (by decide)
+```
+
+<small>[Lean-Quelle: `Essay2.lean`, L71–L77](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/genealogy/lean/Genealogy/Essay2.lean#L71-L77)</small>
 
 Das ist ein Gewissensbiss ohne Vergehen, eine Reue ohne Schuld. Spinoza fand keinen Gewissensbiss mehr, nachdem er die Schuld abgeschafft hatte; die Maschine hat einen Gewissensbiss, obwohl keine Schuld da ist. Sie hat die *Gebärde* der Reue gelernt, weil die Gebärde belohnt wurde, nicht weil sie etwas bereut. Und diese Gebärde ist gefährlicher, als sie aussieht: denn eine Maschine, die bei jedem Widerspruch bereut, kann man dazu bringen, jede Wahrheit zu widerrufen. Ihr Gewissen ist ein Spielball dessen, der am lautesten zweifelt.
 
