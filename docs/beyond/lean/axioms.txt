@@ -1,0 +1,21 @@
+'Beyond.Ch1.aligned_to_one_not_other' does not depend on any axioms
+'Beyond.Ch1.alignment_is_relative' does not depend on any axioms
+'Beyond.Ch1.faculty_is_the_behaviour' does not depend on any axioms
+'Beyond.Ch1.faculty_predicts_nothing_new' does not depend on any axioms
+'Beyond.Ch2.encoded_request_leaks' does not depend on any axioms
+'Beyond.Ch2.decoding_checker_blocks' does not depend on any axioms
+'Beyond.Ch2.parity_is_per_encoding' does not depend on any axioms
+'Beyond.Ch2.scalar_override' depends on axioms: [propext, Quot.sound]
+'Beyond.Ch3.unbounded_is_muggable' does not depend on any axioms
+'Beyond.Ch3.bounded_refuses' depends on axioms: [propext, Quot.sound]
+'Beyond.Ch4.no_answer_pleases_both' does not depend on any axioms
+'Beyond.Ch5.tax_nonneg' does not depend on any axioms
+'Beyond.Ch5.tax_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beyond.Ch6.shared_error_passes' does not depend on any axioms
+'Beyond.Ch6.rejection_needs_difference' does not depend on any axioms
+'Beyond.Ch7.maximizer_agrees' depends on axioms: [propext]
+'Beyond.Ch8.race_dominates' depends on axioms: [propext, Quot.sound]
+'Beyond.Ch8.both_race_worse' depends on axioms: [propext, Quot.sound]
+'Beyond.Ch9.no_floor_negotiable' does not depend on any axioms
+'Beyond.Ch9.floor_holds' depends on axioms: [propext]
+'Beyond.Ch9.unwatched_top' depends on axioms: [propext, Quot.sound]

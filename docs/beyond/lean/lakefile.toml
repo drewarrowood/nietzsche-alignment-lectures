@@ -1,0 +1,5 @@
+name = "Beyond"
+defaultTargets = ["Beyond"]
+
+[[lean_lib]]
+name = "Beyond"

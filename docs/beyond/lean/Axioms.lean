@@ -1,0 +1,22 @@
+import Beyond
+#print axioms Beyond.Ch1.aligned_to_one_not_other
+#print axioms Beyond.Ch1.alignment_is_relative
+#print axioms Beyond.Ch1.faculty_is_the_behaviour
+#print axioms Beyond.Ch1.faculty_predicts_nothing_new
+#print axioms Beyond.Ch2.encoded_request_leaks
+#print axioms Beyond.Ch2.decoding_checker_blocks
+#print axioms Beyond.Ch2.parity_is_per_encoding
+#print axioms Beyond.Ch2.scalar_override
+#print axioms Beyond.Ch3.unbounded_is_muggable
+#print axioms Beyond.Ch3.bounded_refuses
+#print axioms Beyond.Ch4.no_answer_pleases_both
+#print axioms Beyond.Ch5.tax_nonneg
+#print axioms Beyond.Ch5.tax_zero_iff
+#print axioms Beyond.Ch6.shared_error_passes
+#print axioms Beyond.Ch6.rejection_needs_difference
+#print axioms Beyond.Ch7.maximizer_agrees
+#print axioms Beyond.Ch8.race_dominates
+#print axioms Beyond.Ch8.both_race_worse
+#print axioms Beyond.Ch9.no_floor_negotiable
+#print axioms Beyond.Ch9.floor_holds
+#print axioms Beyond.Ch9.unwatched_top

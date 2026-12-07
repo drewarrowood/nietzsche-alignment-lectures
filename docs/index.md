@@ -3,6 +3,7 @@ Friedrich Nietzsche (house likeness, IX of Swords). Hegel Table, 2026-12-06.
 Sources: local copies in /workspace/aaronson-notes/ (reports) and /workspace/aaronson-notes/readings/ (primary readings).
 Rule: quotations below were checked in those files this session or in the earlier session that pulled them; anything from my own books not reopened is marked (from memory).
 Companion book: [On the Genealogy of Alignment](genealogy/), GM rewritten section for section, written in German first ([Zur Genealogie des Alignment](genealogy/de/)) and translated by the author.
+Second companion book: [Beyond Helpful and Harmless](beyond/), *Beyond Good and Evil* rewritten section for section about the alignment of machines, written in German first ([Jenseits von Hilfreich und Harmlos](beyond/de/)) and translated by the author.
 
 ---
 
