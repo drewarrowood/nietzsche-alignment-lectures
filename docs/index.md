@@ -2,6 +2,7 @@
 Friedrich Nietzsche (house likeness, IX of Swords). Hegel Table, 2026-12-06.
 Sources: local copies in /workspace/aaronson-notes/ (reports) and /workspace/aaronson-notes/readings/ (primary readings).
 Rule: quotations below were checked in those files this session or in the earlier session that pulled them; anything from my own books not reopened is marked (from memory).
+Companion book: [On the Genealogy of Alignment](genealogy/), GM rewritten section for section at its length.
 
 ---
 
