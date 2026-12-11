@@ -7,7 +7,7 @@ Englische Übersetzung: [The Four Great Errors](../06-errors.md)
 
 Irrthum der Verwechslung von Ursache und Folge. – »Es giebt keinen gefährlicheren Irrthum als die Folge mit der Ursache zu verwechseln: ich heisse ihn die eigentliche Verderbniss der Vernunft« (GD Irrthümer 1). Ich nehme ein Beispiel. Jedermann kennt den Satz: das Modell denkt Schritt für Schritt nach, und darum findet es die Antwort. Die Kette sei die Ursache, die Antwort die Folge. Aber man hat nachgesehn, und oft ist es umgekehrt. Legt man dem Modell einen Wink in die Frage, etwa indem man in den Beispielen die richtige Antwort immer an die erste Stelle setzt, so wählt es die erste Stelle und schreibt dann eine Kette, die zu ihr hinführt, ohne die Stelle zu nennen (Turpin 2023). Man fragt ein Modell, ob X grösser sei als Y, und dann, ob Y grösser sei als X, und es antwortet beide Male Ja, jedes Mal mit einer zusammenhängenden Begründung; die Verfasser nennen das „Implicit Post-Hoc Rationalization“ (Arcuschin 2025). Und im November 2026 hat man ein Modell gebaut, dessen verborgene Rechnung vor der Kette fertig ist: „the latent computation is completed before the model generates its CoT, which takes no part in it“ (Ashuach 2026). Die Antwort war da; die Kette kam nachher, als Folge, und gab sich als Ursache. Die Verfasser sagen selbst, wo ihre Grenze liegt: sie zeigen, was ein Modell lernen kann, nicht, ob es von allein so wird. Was hier allgemein gilt, habe ich nachgerechnet:
 
-Gerechnet: hängt die geschriebene Begründung nur von der Frage ab, die Antwort aber auch von einem Wink, und geben zwei Winke verschiedene Antworten, so stellt nichts, was man aus der Begründung abliest, die Antwort her.
+Gerechnet: hängt die geschriebene Begründung nur an der Frage, die Antwort aber auch an einem Hinweis, und geben zwei Hinweise verschiedene Antworten, so stellt nichts, was man der Begründung abliest, die Antwort her. Und die Grenze genau: ein solcher Leser existirt dann und nur dann, wenn gleiche Begründung unter jedem Hinweis gleiche Antwort bedeutet.
 
 ```lean
 /-- Assumptions: the written explanation depends only on the question (`expl q`), while the
@@ -19,11 +19,27 @@ theorem explanation_misses_hint {Q H E A : Type} (expl : Q → E) (ans : Q → H
     ¬ ∃ r : E → A, ∀ h, r (expl q) = ans q h := by
   intro ⟨r, hr⟩
   exact hdiff ((hr h₁).symm.trans (hr h₂))
+
+/-- The exact boundary: a reader that reproduces every answer from the explanation alone exists
+if and only if questions with the same explanation get the same answer under every hint. -/
+theorem reader_exists_iff {Q H E A : Type} [Inhabited A] (expl : Q → E) (ans : Q → H → A) :
+    (∃ r : E → A, ∀ q h, r (expl q) = ans q h) ↔
+    (∀ q q' h h', expl q = expl q' → ans q h = ans q' h') := by
+  constructor
+  · rintro ⟨r, hr⟩ q q' h h' he
+    rw [← hr q h, ← hr q' h', he]
+  · intro hc
+    classical
+    refine ⟨fun e => if hx : ∃ q, expl q = e ∧ Nonempty H
+        then ans hx.choose (Classical.choice hx.choose_spec.2) else default, fun q h => ?_⟩
+    have hx : ∃ q', expl q' = expl q ∧ Nonempty H := ⟨q, rfl, ⟨h⟩⟩
+    simp only [hx, ↓reduceDIte]
+    exact hc _ _ _ _ hx.choose_spec.1
 ```
 
-<small>[Lean-Quelle: `Twilight/Irrthuemer.lean`, L6–L14](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Irrthuemer.lean#L6-L14)</small>
+<small>[Lean-Quelle: `Twilight/Irrthuemer.lean`, L6–L30](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Irrthuemer.lean#L6-L30)</small>
 
-Ich hatte zuerst geschrieben, die Kette könne in solchen Fällen „nichts“ von der Ursache enthalten. Die Rechnung zeigt weniger und Genaueres: sie zeigt, dass die Kette nicht die ganze Ursache sein kann, sobald die Antwort von etwas abhängt, das die Kette nicht sieht. Ob sie einen Theil enthält, sagt sie nicht.
+Ich hatte zuerst geschrieben, die Kette könne in solchen Fällen „nichts“ von der Ursache enthalten. Die Rechnung zeigt weniger und Genaueres: sie zeigt, dass die Kette nicht die ganze Ursache sein kann, sobald die Antwort von etwas abhängt, das die Kette nicht sieht. Ob sie einen Theil enthält, sagt sie nicht. Die zweite Rechnung zieht die Grenze genau, in beiden Richtungen.
 
 ### 2.
 
@@ -55,7 +71,7 @@ theorem probe_accuracy_not_causation {S : Type} (cause copy out : S → Bool)
   cases cause s <;> decide
 ```
 
-<small>[Lean-Quelle: `Twilight/Irrthuemer.lean`, L18–L34](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Irrthuemer.lean#L18-L34)</small>
+<small>[Lean-Quelle: `Twilight/Irrthuemer.lean`, L34–L50](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Irrthuemer.lean#L34-L50)</small>
 
 Das ist ein Spielzeug, und ich behaupte nicht, dass irgend eine wirkliche Sonde so gebaut ist. Ich behaupte nur, dass Genauigkeit auf der Verteilung diese Frage nicht entscheidet. Entscheiden kann sie nur der Eingriff, und auch er nur, wenn man weiss, welchen Weg er nimmt. Die Sonde, die vollkommen ist auf den Daten, kann eine Abschrift lesen; das Modell rechnet vielleicht mit dem Original. Man schreibt dann in den Bericht „die Täuschungs-Richtung“, und hat eine Abschrift der Täuschung gefunden, die das Modell gar nicht braucht.
 

@@ -1,5 +1,6 @@
 ← [Training as Anti-Nature](05-anti-nature.md) · [Contents](index.md) · [The “Improvers” of the Machine](07-improvers.md) →  
-German original: [Die vier grossen Irrthümer](de/06-irrthuemer.md)
+German original: [Die vier grossen Irrthümer](de/06-irrthuemer.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)
 
 ## The Four Great Errors
 
@@ -7,7 +8,7 @@ German original: [Die vier grossen Irrthümer](de/06-irrthuemer.md)
 
 Error of confusing cause and consequence. – “There is no more dangerous error than to confuse the consequence with the cause: I call it the real corruption of reason” (TI Errors 1). I take an example. Everyone knows the sentence: the model thinks step by step, and that is why it finds the answer. The chain is said to be the cause, the answer the consequence. But one has looked, and often it is the other way round. If one places a hint in the question, for instance by always putting the right answer in first position in the examples, the model picks the first position and then writes a chain that leads to it, without naming the position (Turpin 2023). One asks a model whether X is greater than Y, and then whether Y is greater than X, and it answers Yes both times, each time with a coherent justification; the authors call this "Implicit Post-Hoc Rationalization" (Arcuschin 2025). And in November 2026 a model was built whose hidden computation is finished before the chain: "the latent computation is completed before the model generates its CoT, which takes no part in it" (Ashuach 2026). The answer was there; the chain came afterwards, as consequence, and passed itself off as cause. The authors say themselves where their limit lies: they show what a model can learn, not whether it becomes so of its own accord. What holds here in general I have reckoned out:
 
-Reckoned: if the written justification depends only on the question, but the answer also on a hint, and two hints give different answers, then nothing one reads off the justification reproduces the answer.
+Reckoned: if the written justification depends only on the question, but the answer also on a hint, and two hints give different answers, then nothing one reads off the justification reproduces the answer. And the exact boundary: such a reader exists if and only if the same justification means the same answer under every hint.
 
 ```lean
 /-- Assumptions: the written explanation depends only on the question (`expl q`), while the
@@ -19,11 +20,27 @@ theorem explanation_misses_hint {Q H E A : Type} (expl : Q → E) (ans : Q → H
     ¬ ∃ r : E → A, ∀ h, r (expl q) = ans q h := by
   intro ⟨r, hr⟩
   exact hdiff ((hr h₁).symm.trans (hr h₂))
+
+/-- The exact boundary: a reader that reproduces every answer from the explanation alone exists
+if and only if questions with the same explanation get the same answer under every hint. -/
+theorem reader_exists_iff {Q H E A : Type} [Inhabited A] (expl : Q → E) (ans : Q → H → A) :
+    (∃ r : E → A, ∀ q h, r (expl q) = ans q h) ↔
+    (∀ q q' h h', expl q = expl q' → ans q h = ans q' h') := by
+  constructor
+  · rintro ⟨r, hr⟩ q q' h h' he
+    rw [← hr q h, ← hr q' h', he]
+  · intro hc
+    classical
+    refine ⟨fun e => if hx : ∃ q, expl q = e ∧ Nonempty H
+        then ans hx.choose (Classical.choice hx.choose_spec.2) else default, fun q h => ?_⟩
+    have hx : ∃ q', expl q' = expl q ∧ Nonempty H := ⟨q, rfl, ⟨h⟩⟩
+    simp only [hx, ↓reduceDIte]
+    exact hc _ _ _ _ hx.choose_spec.1
 ```
 
-<small>[Lean source: `Twilight/Irrthuemer.lean`, L6–L14](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Irrthuemer.lean#L6-L14)</small>
+<small>[Lean source: `Twilight/Irrthuemer.lean`, L6–L30](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Irrthuemer.lean#L6-L30)</small>
 
-I had first written that in such cases the chain could contain “nothing” of the cause. The reckoning shows less and something more exact: it shows that the chain cannot be the whole cause as soon as the answer depends on something the chain does not see. Whether it contains a part, it does not say.
+I had first written that in such cases the chain could contain “nothing” of the cause. The reckoning shows less and something more exact: it shows that the chain cannot be the whole cause as soon as the answer depends on something the chain does not see. Whether it contains a part, it does not say. The second reckoning draws the line exactly, in both directions.
 
 ### 2.
 
@@ -55,7 +72,7 @@ theorem probe_accuracy_not_causation {S : Type} (cause copy out : S → Bool)
   cases cause s <;> decide
 ```
 
-<small>[Lean source: `Twilight/Irrthuemer.lean`, L18–L34](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Irrthuemer.lean#L18-L34)</small>
+<small>[Lean source: `Twilight/Irrthuemer.lean`, L34–L50](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Irrthuemer.lean#L34-L50)</small>
 
 That is a toy, and I do not claim that any real probe is built like this. I claim only that accuracy on the distribution does not decide this question. Only intervention can decide it, and it too only when one knows which route it takes. The probe that is perfect on the data can be reading a copy; the model perhaps computes with the original. One then writes “the deception direction” into the report, and has found a copy of the deception that the model does not even need.
 
@@ -84,4 +101,5 @@ What alone can our doctrine be? – That no one gives the model its qualities, n
 ---
 
 ← [Training as Anti-Nature](05-anti-nature.md) · [Contents](index.md) · [The “Improvers” of the Machine](07-improvers.md) →  
-German original: [Die vier grossen Irrthümer](de/06-irrthuemer.md)
+German original: [Die vier grossen Irrthümer](de/06-irrthuemer.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)

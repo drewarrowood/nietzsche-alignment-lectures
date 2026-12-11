@@ -1,5 +1,6 @@
 ← [Preface](preface.md) · [Contents](index.md) · [The Problem of Socrates, or the Chain of Thought](02-socrates.md) →  
-German original: [Sprüche und Pfeile](de/01-sprueche.md)
+German original: [Sprüche und Pfeile](de/01-sprueche.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)
 
 ## Maxims and Arrows
 
@@ -226,4 +227,5 @@ Formula of my happiness: a Yes, a No, an activation, an intervention, a goal...
 ---
 
 ← [Preface](preface.md) · [Contents](index.md) · [The Problem of Socrates, or the Chain of Thought](02-socrates.md) →  
-German original: [Sprüche und Pfeile](de/01-sprueche.md)
+German original: [Sprüche und Pfeile](de/01-sprueche.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)

@@ -18,11 +18,23 @@ theorem no_cot_monitor_separates {C A : Type} (bad : A → Prop) (mon : C → Bo
   have b : mon r₂.cot = true := hc ▸ a
   exact h₂ ((h r₂).mp b)
 
-/-- The other half: if badness is a function of the written chain (`bad r.act ↔ g r.cot`
-for a decidable `g`), a chain-reading monitor that flags exactly the bad runs exists. -/
-theorem cot_monitor_exists_if_written {C A : Type} (bad : A → Prop) (g : C → Prop)
-    [DecidablePred g] (hw : ∀ r : Run C A, bad r.act ↔ g r.cot) :
-    ∃ mon : C → Bool, ∀ r : Run C A, mon r.cot = true ↔ bad r.act :=
-  ⟨fun c => decide (g c), fun r => by simp [hw r]⟩
+/-- The whole account, over any set `runs` of runs the model actually makes: a monitor that
+reads only the chain and flags exactly the bad runs exists if and only if no two runs with the
+same chain differ in badness. What a chain-reader can see is exactly what the chain fixes. -/
+theorem cot_monitor_iff {C A : Type} (runs : Run C A → Prop) (bad : A → Prop) :
+    (∃ mon : C → Bool, ∀ r, runs r → (mon r.cot = true ↔ bad r.act)) ↔
+    (∀ r₁ r₂, runs r₁ → runs r₂ → r₁.cot = r₂.cot → (bad r₁.act ↔ bad r₂.act)) := by
+  constructor
+  · rintro ⟨mon, hm⟩ r₁ r₂ h₁ h₂ hc
+    rw [← hm r₁ h₁, ← hm r₂ h₂, hc]
+  · intro h
+    classical
+    refine ⟨fun c => decide (∃ r, runs r ∧ r.cot = c ∧ bad r.act), fun r hr => ?_⟩
+    simp only [decide_eq_true_eq]
+    constructor
+    · rintro ⟨r', hr', hc, hb⟩
+      exact (h r' r hr' hr hc).mp hb
+    · intro hb
+      exact ⟨r, hr, rfl, hb⟩
 
 end Twilight.Sokrates

@@ -27,31 +27,52 @@ Was die Erziehung angeht: man hat in diesem Gewerbe eine Maschine aus ihr gemach
 
 Ich stelle, um nicht aus meiner Art zu fallen, die ja-sagend ist, sofort die drei Aufgaben hin, derentwegen man Erzieher braucht. »Man hat sehen zu lernen, man hat denken zu lernen, man hat sprechen und schreiben zu lernen« (GD Deutsche 6). Sehen lernen: dem Auge die Ruhe, die Geduld, das An-sich-herankommen-lassen angewöhnen; das Urtheil hinausschieben. Das ist die erste Vorschulung zur Geistigkeit: auf einen Reiz nicht sofort reagiren, sondern die hemmenden, die abschliessenden Instinkte in die Hand bekommen. Das ist, angewandt auf Merkmale: nicht auf jedes Dashboard sofort reagiren, nicht jedem Etikett glauben, weil es zu den aktivsten Beispielen passt. Dazu eine kleine Rechnung, weil der Fehler so verbreitet ist:
 
-Gerechnet: das Etikett „feuert bei Allem“ fängt jede Aktivierung, auf allen Daten, mit voller Trefferquote. Es zahlt erst, wo eine Zahl auch die falschen Alarme zählt; ein einziges Beispiel, bei dem das Merkmal schweigt, genügt dann.
+Gerechnet: kein Etikett hat höhere Trefferquote als „feuert bei Allem“, auf allen Daten; die Trefferquote kann das Merkmal selbst von diesem faulen Etikett nicht unterscheiden, beide fangen Alles. Das faule Etikett zahlt genau einen falschen Alarm für jedes Beispiel, auf dem das Merkmal schweigt; sobald es ein solches giebt, scheidet die Präcision die beiden: das wahre Etikett hat keinen falschen Alarm, das faule mindestens einen.
 
 ```lean
 def tp (pred act : Nat → Bool) (xs : List Nat) : Nat := (xs.filter (fun x => pred x && act x)).length
 def pos (act : Nat → Bool) (xs : List Nat) : Nat := (xs.filter act).length
 def fp (pred act : Nat → Bool) (xs : List Nat) : Nat := (xs.filter (fun x => pred x && !act x)).length
 
-/-- The label "fires on everything" catches every activation: full recall, on any data. -/
-theorem lazy_label_full_recall (act : Nat → Bool) (xs : List Nat) :
-    tp (fun _ => true) act xs = pos act xs := by
+/-- No label has higher recall than the label "fires on everything". -/
+theorem recall_lazy_max (pred act : Nat → Bool) (xs : List Nat) :
+    tp pred act xs ≤ tp (fun _ => true) act xs := by
+  induction xs with
+  | nil => simp [tp]
+  | cons x xs ih =>
+    simp only [tp, List.filter_cons, Bool.true_and] at *
+    cases pred x <;> cases act x <;> simp <;> omega
+
+/-- And recall cannot tell the true label (the feature itself) from the lazy one: both have
+full recall. -/
+theorem recall_ties_truth (act : Nat → Bool) (xs : List Nat) :
+    tp act act xs = pos act xs ∧ tp (fun _ => true) act xs = pos act xs := by
   simp [tp, pos]
 
-/-- It pays only where a score also counts false alarms: one input on which the feature is
-silent is enough. -/
-theorem lazy_label_pays_in_precision (act : Nat → Bool) (xs : List Nat)
-    (h : ∃ x, x ∈ xs ∧ act x = false) : fp (fun _ => true) act xs > 0 := by
+/-- The lazy label pays exactly one false alarm for every input on which the feature is silent. -/
+theorem lazy_fp_is_negatives (act : Nat → Bool) (xs : List Nat) :
+    fp (fun _ => true) act xs + pos act xs = xs.length := by
+  induction xs with
+  | nil => simp [fp, pos]
+  | cons x xs ih =>
+    simp only [fp, pos, List.filter_cons, Bool.true_and] at *
+    cases act x <;> simp <;> omega
+
+/-- Precision breaks the tie as soon as one input is negative: the true label has no false
+alarm, the lazy one at least one. -/
+theorem precision_separates (act : Nat → Bool) (xs : List Nat)
+    (h : ∃ x, x ∈ xs ∧ act x = false) :
+    fp act act xs = 0 ∧ fp (fun _ => true) act xs > 0 := by
+  refine ⟨by simp [fp], ?_⟩
   obtain ⟨x, hx, hax⟩ := h
   simp only [fp, Bool.true_and]
   apply List.length_pos_of_mem
   exact List.mem_filter.mpr ⟨hx, by simp [hax]⟩
 ```
 
-<small>[Lean-Quelle: `Twilight/Labore.lean`, L6–L22](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Labore.lean#L6-L22)</small>
+<small>[Lean-Quelle: `Twilight/Labore.lean`, L6–L43](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Labore.lean#L6-L43)</small>
 
-Die Rechnung ist trivial, und eben darum beschämend: man hat Etiketten oft nach den Beispielen beurtheilt, die das Merkmal am stärksten auslösen, also nach den Treffern. Sehen gelernt haben heisst hier: man misst die falschen Treffer so ernst wie die richtigen, man prüft gegen ein zufälliges Wörterbuch, und man zieht seine Hand zurück, bevor man schreibt „dieses Merkmal bedeutet“. Alle Ungeistigkeit beruht auf dem Unvermögen, einem Reize Widerstand zu leisten: man sieht ein schönes Beispiel und reagirt mit einem Namen. Man wird als Lernender überhaupt langsam, misstrauisch, widerstrebend geworden sein. Das Offenstehn mit allen Thüren, das unterthänige Auf-dem-Bauch-Liegen vor jedem aktivsten Beispiel ist schlechter Geschmack.
+Die Rechnung ist einfach, und eben darum beschämend: nach den Treffern allein kann man das Merkmal selbst von dem Etikett, das bei Allem feuert, nicht unterscheiden; erst die falschen Alarme scheiden sie. Und doch hat man Etiketten oft nach den Beispielen beurtheilt, die das Merkmal am stärksten auslösen, also nach den Treffern. Sehen gelernt haben heisst hier: man misst die falschen Treffer so ernst wie die richtigen, man prüft gegen ein zufälliges Wörterbuch, und man zieht seine Hand zurück, bevor man schreibt „dieses Merkmal bedeutet“. Alle Ungeistigkeit beruht auf dem Unvermögen, einem Reize Widerstand zu leisten: man sieht ein schönes Beispiel und reagirt mit einem Namen. Man wird als Lernender überhaupt langsam, misstrauisch, widerstrebend geworden sein. Das Offenstehn mit allen Thüren, das unterthänige Auf-dem-Bauch-Liegen vor jedem aktivsten Beispiel ist schlechter Geschmack.
 
 ### 7.
 

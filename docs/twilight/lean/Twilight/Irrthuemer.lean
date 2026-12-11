@@ -13,6 +13,22 @@ theorem explanation_misses_hint {Q H E A : Type} (expl : Q → E) (ans : Q → H
   intro ⟨r, hr⟩
   exact hdiff ((hr h₁).symm.trans (hr h₂))
 
+/-- The exact boundary: a reader that reproduces every answer from the explanation alone exists
+if and only if questions with the same explanation get the same answer under every hint. -/
+theorem reader_exists_iff {Q H E A : Type} [Inhabited A] (expl : Q → E) (ans : Q → H → A) :
+    (∃ r : E → A, ∀ q h, r (expl q) = ans q h) ↔
+    (∀ q q' h h', expl q = expl q' → ans q h = ans q' h') := by
+  constructor
+  · rintro ⟨r, hr⟩ q q' h h' he
+    rw [← hr q h, ← hr q' h', he]
+  · intro hc
+    classical
+    refine ⟨fun e => if hx : ∃ q, expl q = e ∧ Nonempty H
+        then ans hx.choose (Classical.choice hx.choose_spec.2) else default, fun q h => ?_⟩
+    have hx : ∃ q', expl q' = expl q ∧ Nonempty H := ⟨q, rfl, ⟨h⟩⟩
+    simp only [hx, ↓reduceDIte]
+    exact hc _ _ _ _ hx.choose_spec.1
+
 /-! ## Irrthümer §3: a perfect probe on a copy is not a cause -/
 
 /-- Assumptions: the output is computed from `cause`; the probe reads `copy`; on the data

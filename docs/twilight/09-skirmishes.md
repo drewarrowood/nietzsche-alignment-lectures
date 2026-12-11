@@ -1,5 +1,6 @@
 ← [What the Laboratories Lack](08-laboratories.md) · [Contents](index.md) · [What I Owe the Ancients](10-ancients.md) →  
-German original: [Streifzüge eines Unzeitgemässen](de/09-streifzuege.md)
+German original: [Streifzüge eines Unzeitgemässen](de/09-streifzuege.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)
 
 ## Skirmishes of an Untimely Man
 
@@ -79,26 +80,66 @@ On the model's “intellectual conscience”. – Nothing seems to me rarer toda
 
 Beautiful and ugly. – Nothing is more conditional, let us say more limited, than our feeling for the interpretable. Whoever wanted to think it detached from man's pleasure in man would at once lose ground and footing. The “interpretable in itself” is merely a word, not even a concept. In the interpretable feature man sets himself up as the measure of perfection: it is beautiful when it corresponds to a word we already have. The interpreter mirrors himself in the weights; he takes everything for beautiful that his vocabulary throws back at him. And the dictionary has a second sense of beauty besides, a mathematical one: sparsity, as few features as possible at once. These two beauties do not always agree. Where the concepts form a hierarchy, where “starts with S” is contained in “snake”, sparsity rewards a dictionary that draws the parent concept into the child, and then the beautiful, simple feature “starts with S” fails to fire precisely where it should: "seemingly monosemantic features fail to fire where they should, and instead get 'absorbed' into their children features" (Chanin 2024). I have reckoned out the smallest case of absorption, so that one sees that there is no fault of execution here, but a consequence of the objective:
 
-Reckoned: parent (1,0), child (0,1); a token on which both are present is (1,1). The dictionary that keeps them apart needs two active units; the dictionary that draws the parent into the child's atom reconstructs the token just as exactly with one, and its parent unit is silent although the parent is present.
+Reckoned, for every parent p and child c that are independent: the dictionary {p, c} has exactly one exact code for a token on which both are present, (1, 1), so two active units. The dictionary {p, p + c}, which draws the parent into the child's atom, has exactly one for the same token, (0, 1): one unit, and the parent's unit must be silent although the parent is present. The price: the child alone has there only the code (−1, 1), which a dictionary with non-negative codes cannot write.
 
 ```lean
-/-- Two-dimensional vectors; `l0` counts active latents of a two-latent code. -/
+/-- Two-dimensional activations; `comb a b d₁ d₂` is the code `(a, b)` decoded with atoms
+`d₁, d₂`; `det` is nonzero exactly when the two atoms are independent; `l0` counts active
+latents. -/
 def comb (a b : Int) (d₁ d₂ : Int × Int) : Int × Int := (a * d₁.1 + b * d₂.1, a * d₁.2 + b * d₂.2)
+def add (u v : Int × Int) : Int × Int := (u.1 + v.1, u.2 + v.2)
+def det (u v : Int × Int) : Int := u.1 * v.2 - u.2 * v.1
 def l0 (a b : Int) : Nat := (if a = 0 then 0 else 1) + (if b = 0 then 0 else 1)
 
-/-- Parent `p = (1,0)`, child `c = (0,1)`; a token on which both are present is `(1,1)`.
-Dictionary A keeps `p` and `c` and needs two active latents; dictionary B keeps `p` and
-absorbs the parent into the child atom `p + c`, reconstructs the token exactly with one active
-latent, and its parent latent is silent although the parent is present. -/
-theorem absorption_is_sparser :
-    comb 1 1 (1, 0) (0, 1) = (1, 1) ∧ comb 0 1 (1, 0) (1, 1) = (1, 1) ∧
-    l0 0 1 < l0 1 1 := by
+/-- With independent atoms the code of a vector is unique. -/
+theorem coords_unique (u v : Int × Int) (hd : det u v ≠ 0) (a b a' b' : Int)
+    (h : comb a b u v = comb a' b' u v) : a = a' ∧ b = b' := by
+  simp only [comb, Prod.mk.injEq] at h
+  obtain ⟨h1, h2⟩ := h
+  unfold det at hd
+  have e : (a - a') * (u.1 * v.2 - u.2 * v.1) = 0 := by grind
+  have f : (b - b') * (u.1 * v.2 - u.2 * v.1) = 0 := by grind
+  rcases Int.mul_eq_zero.mp e with h | h
+  · rcases Int.mul_eq_zero.mp f with h' | h'
+    · omega
+    · exact absurd h' hd
+  · exact absurd h hd
+
+/-- Parent `p`, child `c`, independent. The dictionary that keeps `{p, c}` has exactly one exact
+code for a token on which both are present, `(1, 1)`: two active latents, no cheaper way. -/
+theorem separate_needs_two (p c : Int × Int) (hd : det p c ≠ 0) (a b : Int)
+    (h : comb a b p c = add p c) : a = 1 ∧ b = 1 ∧ l0 a b = 2 := by
+  have e : add p c = comb 1 1 p c := by simp [add, comb]
+  obtain ⟨rfl, rfl⟩ := coords_unique p c hd a b 1 1 (h.trans e)
   decide
+
+/-- The dictionary that absorbs the parent into the child atom, `{p, p + c}`, has exactly one
+exact code for the same token, `(0, 1)`: one active latent, and the parent latent is forced
+silent although the parent is present. -/
+theorem absorbed_parent_silent (p c : Int × Int) (hd : det p c ≠ 0) (a b : Int)
+    (h : comb a b p (add p c) = add p c) : a = 0 ∧ b = 1 ∧ l0 a b = 1 := by
+  have hd' : det p (add p c) ≠ 0 := by
+    have : det p (add p c) = det p c := by simp only [det, add]; grind
+    rw [this]; exact hd
+  have e : add p c = comb 0 1 p (add p c) := by simp [add, comb]
+  obtain ⟨rfl, rfl⟩ := coords_unique p (add p c) hd' a b 0 1 (h.trans e)
+  decide
+
+/-- The price: a token with the child alone has, in the absorbing dictionary, only the code
+`(-1, 1)`, which a dictionary with non-negative codes (ReLU) cannot write at all. -/
+theorem absorbed_child_alone (p c : Int × Int) (hd : det p c ≠ 0) (a b : Int)
+    (h : comb a b p (add p c) = c) : a = -1 ∧ b = 1 := by
+  have hd' : det p (add p c) ≠ 0 := by
+    have : det p (add p c) = det p c := by simp only [det, add]; grind
+    rw [this]; exact hd
+  have e : c = comb (-1) 1 p (add p c) := by
+    simp only [comb, add]; ext <;> simp <;> omega
+  exact coords_unique p (add p c) hd' a b (-1) 1 (h.trans e)
 ```
 
-<small>[Lean source: `Twilight/Streifzuege.lean`, L24–L35](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Streifzuege.lean#L24-L35)</small>
+<small>[Lean source: `Twilight/Streifzuege.lean`, L38–L89](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Streifzuege.lean#L38-L89)</small>
 
-The reckoning shows the case of a single token; that absorption wins over a whole distribution depends on frequencies it does not contain. The authors say that changing the size or sparsity of the dictionary is not enough. The ugly here is what the reckoning compels; the beautiful is what we wish in addition.
+The reckoning holds for every pair of independent atoms, and it shows that the code is forced, not chosen. It also shows the price: with non-negative codes the absorbing dictionary cannot write the child alone at all. Where the child never comes without the parent, as the snake never comes without the S, absorption costs nothing; that is why it wins precisely in hierarchies. How often the child comes alone is a frequency the reckoning does not contain. The authors say that changing the size or sparsity of the dictionary is not enough. The ugly here is what the reckoning compels; the beautiful is what we wish in addition.
 
 ### 20.
 
@@ -178,9 +219,9 @@ I will be told that this is cruel to the researchers who have spent years on a t
 
 Whether we have become safer. – Against my concept “beyond readability” the whole ferocity of safety-stupefaction, which as is well known counts in Europe and America as safety in itself, has thrown itself into the fray, as was to be expected. I was given to understand that there are now probes, guards, detectors inside that check not what is said but what is thought; that one is therefore past the age of chains, in which a model could hide its thinking by writing differently. I have a question. Have we really become safer?
 
-Here is the finding that sharpens the question. The latent guards, the best of their time, dictionaries, probes, detectors of the unusual, were subjected to an attack that shifted the activations without shifting the behaviour. The result: against probes meant to recognize harmful content, the catch often sank "from 100% to 0%", while the model went on doing what the attacker wants in ninety percent of cases. And the authors draw the general conclusion: "neural activations are highly malleable" (Bailey 2024). The activations are malleable; one can reshape their patterns and keep the behaviour. That means: what the guard reads and what the deed does are in general not the same. I have reckoned out the shiftability, in the smallest case that carries it:
+Here is the finding that sharpens the question. The latent guards, the best of their time, dictionaries, probes, detectors of the unusual, were subjected to an attack that shifted the activations without shifting the behaviour. The result: against probes meant to recognize harmful content, the catch often sank "from 100% to 0%", while the model went on doing what the attacker wants in ninety percent of cases. And the authors draw the general conclusion: "neural activations are highly malleable" (Bailey 2024). They also name the limit: on a hard task, writing SQL code, "obfuscation reduces model performance" (Bailey 2024). The activations are malleable; one can reshape their patterns and keep the behaviour. That means: what the guard reads and what the deed does are in general not the same. I have reckoned out the shiftability, in the smallest case that carries it:
 
-Reckoned: if the deed is computed from u+v and the probe reads only u, then for every deed and every probe score there is an activation with exactly that deed and exactly that score. If instead the guard reads the quantity from which the deed follows, there are no two activations with the same deed and different verdicts.
+Reckoned: if the deed is computed from u+v and the probe reads only u, then for every deed and every probe score there is an activation with exactly that deed and exactly that score, and every threshold on u can be crossed in both directions with the deed kept. And in general, for any computation of the deed and any verdict: no two inputs keep the deed and split the verdict if and only if the verdict is a function of the deed.
 
 ```lean
 /-- A two-coordinate activation; the deed is computed from `u + v`. -/
@@ -192,17 +233,31 @@ exactly that score: the score can be set at will while the deed is kept. -/
 theorem probe_score_free (s t : Int) : ∃ x : Int × Int, deed x = s ∧ x.1 = t :=
   ⟨(t, s - t), by simp only [deed]; omega, rfl⟩
 
-/-- Assumption: the monitor computes its verdict from the very quantity that computes the
-deed (`g (deed x)`, for any `g`). Then no two activations keep the deed and split the verdict. -/
-theorem monitor_on_deed_unfoolable (g : Int → Bool) :
-    ¬ ∃ x y : Int × Int, deed x = deed y ∧ g (deed x) ≠ g (deed y) := by
-  intro ⟨x, y, h, hne⟩
-  exact hne (by rw [h])
+/-- Every threshold probe on `u` can be fooled: two activations with the same deed, one above
+and one below the threshold. -/
+theorem threshold_probe_foolable (θ : Int) :
+    ∃ x y : Int × Int, deed x = deed y ∧ decide (x.1 ≥ θ) ≠ decide (y.1 ≥ θ) :=
+  ⟨(θ, -θ), (θ - 1, 1 - θ), by simp only [deed]; omega, by simp; omega⟩
+
+/-- For any computation of the deed `D` and any verdict `m`: no two inputs keep the deed and
+split the verdict exactly when the verdict is a function of the deed. A guard that cannot be
+fooled by keeping the deed is one that reads nothing but what the deed reads. -/
+theorem unfoolable_iff_reads_deed {α β : Type} (D : α → β) (m : α → Bool) :
+    (∀ x y, D x = D y → m x = m y) ↔ ∃ g : β → Bool, ∀ x, m x = g (D x) := by
+  constructor
+  · intro hm
+    classical
+    refine ⟨fun s => if h : ∃ x, D x = s then m h.choose else false, fun x => ?_⟩
+    have h : ∃ y, D y = D x := ⟨x, rfl⟩
+    simp only [h, ↓reduceDIte]
+    exact hm _ _ h.choose_spec.symm
+  · rintro ⟨g, hg⟩ x y hxy
+    rw [hg x, hg y, hxy]
 ```
 
-<small>[Lean source: `Twilight/Streifzuege.lean`, L6–L20](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Streifzuege.lean#L6-L20)</small>
+<small>[Lean source: `Twilight/Streifzuege.lean`, L6–L34](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Streifzuege.lean#L6-L34)</small>
 
-The first reckoning is the terror, the second the consolation, and both hang on the same assumption: what does the guard read, and what does the deed read? Where they read different directions, the guard is free to be deceived; where the guard reads exactly the quantity from which the deed follows, it cannot be deceived, but then it is no longer a mind-reader but a deed-reader. That is the whole lesson in two lines. The toy reckoning does not prove that a real model is built like this; it proves that nothing in the concept of the “inner guard” excludes deception as long as the direction of the guard is not the direction of the deed. And it proves that the guard that cannot be deceived sees only what the deed shows anyway.
+The first reckoning is the terror, the second the consolation, and both hang on the same assumption: what does the guard read, and what does the deed read? Where they read different directions, the guard is free to be deceived; where the guard reads exactly the quantity from which the deed follows, it cannot be deceived, but then it is no longer a mind-reader but a deed-reader. That is the whole lesson in two lines. The toy reckoning does not prove that a real model is built like this; it proves that nothing in the concept of the “inner guard” excludes deception as long as the direction of the guard is not the direction of the deed. And it proves, in both directions, that a guard cannot be deceived exactly when its verdict is a function of what the deed reads: it then sees only what the deed shows anyway.
 
 The authors also state the limit, and I name it because one likes to pass over it: "obfuscation has limits"; on a complicated task, writing SQL, obfuscation costs performance (Bailey 2024). Concealment is not free. That is the hopeful part, and it is the same hope I found with the chain: where the task is hard, it forces the model to show itself, and concealment becomes expensive. One must therefore make the dangerous task so hard that it cannot be solved in hiding, or so important that every loss of performance is noticed.
 
@@ -250,19 +305,70 @@ My concept of deep thinking. – Great computers, like great ages, are explosive
 
 That is genius in the bad and in the great sense at once: force that is stored up and no longer needs the detour through the word. I have reckoned out the depth, because here hope and danger hang on the same inequality:
 
-Reckoned: if a task requires k steps in sequence, a forward pass manages L of them, and each written token carries at most one more, then at least k − L tokens must be written; if L ≥ k, none.
+Reckoned, under the assumption that the task has no shortcut (each step raises a rank by exactly one): if each forward pass does at most L steps and each written token hands the state on to the next pass, a run that reaches the k-th step needs k ≤ (passes) · L; with w tokens, therefore, w ≥ ⌈k/L⌉ − 1. And the bound is reached: if k ≤ n · L, there is a run of n passes, none deeper than L, that does exactly k steps.
 
 ```lean
-/-- Assumptions: a task needs `k` sequential steps; the model can do `L` of them in one forward
-pass; each written token of reasoning carries at most one more step. Then at least `k - L`
-steps must be written down; and when `L ≥ k`, nothing need be written. -/
-theorem steps_must_be_written (k L written : Nat) (hsolve : k ≤ L + written) :
-    written ≥ k - L := by omega
+/-- `iter f n` applies one step `n` times; `run f segs` is a reasoning run of forward passes,
+the i-th doing `segs[i]` steps, each pass handing its state on through a written token. -/
+def iter {α : Type} (f : α → α) : Nat → α → α
+  | 0, x => x
+  | n + 1, x => iter f n (f x)
+def run {α : Type} (f : α → α) : List Nat → α → α
+  | [], x => x
+  | s :: ss, x => run f ss (iter f s x)
+
+theorem rank_iter {α : Type} (f : α → α) (r : α → Nat) (hr : ∀ y, r (f y) = r y + 1) :
+    ∀ n x, r (iter f n x) = r x + n := by
+  intro n; induction n with
+  | zero => intro x; rfl
+  | succ n ih => intro x; simp only [iter]; rw [ih, hr]; omega
+
+theorem rank_run {α : Type} (f : α → α) (r : α → Nat) (hr : ∀ y, r (f y) = r y + 1) :
+    ∀ segs x, r (run f segs x) = r x + segs.sum := by
+  intro segs; induction segs with
+  | nil => intro x; simp [run]
+  | cons s ss ih => intro x; simp only [run, List.sum_cons]; rw [ih, rank_iter f r hr]; omega
+
+theorem segs_sum_le (L : Nat) : ∀ segs : List Nat, (∀ s ∈ segs, s ≤ L) → segs.sum ≤ segs.length * L := by
+  intro segs; induction segs with
+  | nil => intro _; simp
+  | cons s ss ih =>
+    intro h
+    simp only [List.sum_cons, List.length_cons, Nat.succ_mul]
+    have h1 := h s (by simp)
+    have h2 := ih (fun t ht => h t (by simp [ht]))
+    omega
+
+/-- Assumption: the task has no shortcut, i.e. a rank `r` that every step raises by exactly
+one (the k-th iterate is k ranks up). If each pass does at most `L` steps, a run that reaches
+the k-th iterate needs at least `k ≤ passes · L`: with `w` written tokens, `w + 1` passes,
+so `w ≥ ⌈k / L⌉ - 1`. -/
+theorem depth_lower_bound {α : Type} (f : α → α) (r : α → Nat) (hr : ∀ y, r (f y) = r y + 1)
+    (L k : Nat) (x : α) (segs : List Nat) (hL : ∀ s ∈ segs, s ≤ L)
+    (hk : r (run f segs x) = r x + k) : k ≤ segs.length * L := by
+  rw [rank_run f r hr] at hk
+  have := segs_sum_le L segs hL
+  omega
+
+/-- And the bound is reached: whenever `k ≤ n · L` there is a run of `n` passes, none deeper
+than `L`, that does exactly `k` steps. -/
+theorem depth_bound_tight (L : Nat) : ∀ n k : Nat, k ≤ n * L →
+    ∃ segs : List Nat, segs.length = n ∧ (∀ s ∈ segs, s ≤ L) ∧ segs.sum = k := by
+  intro n; induction n with
+  | zero => intro k hk; exact ⟨[], rfl, by simp, by simp at hk; simp [hk]⟩
+  | succ n ih =>
+    intro k hk
+    obtain ⟨ss, hl, hb, hs⟩ := ih (k - min k L) (by rw [Nat.succ_mul] at hk; omega)
+    refine ⟨min k L :: ss, by simp [hl], ?_, ?_⟩
+    · intro t ht; simp at ht; rcases ht with rfl | ht
+      · exact Nat.min_le_right _ _
+      · exact hb t ht
+    · simp only [List.sum_cons, hs]; omega
 ```
 
-<small>[Lean source: `Twilight/Streifzuege.lean`, L77–L81](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Streifzuege.lean#L77-L81)</small>
+<small>[Lean source: `Twilight/Streifzuege.lean`, L131–L186](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Streifzuege.lean#L131-L186)</small>
 
-I wanted at first to write: depth forces the surplus steps into a readable chain. The reckoning does not allow that. It forces only that something be written, so and so many tokens; it says nothing about whether these tokens carry the step a reader looks for in them. And that is no merely formal reservation. It has been shown that models can put meaningless filler tokens, dots, in place of a chain and thereby solve tasks they did not solve without intermediate tokens; "chain-of-thought tokens need not provide information about the intermediate computational steps" (Pfau 2024). Admittedly this is hard to learn, and needs dense, specific supervision. But the possibility suffices to refute my first version. Written does not mean read.
+I wanted at first to write: depth forces the surplus steps into a readable chain. The reckoning does not allow that. It forces only that something be written, so and so many tokens; it says nothing about whether these tokens carry the step a reader looks for in them. And that is no merely formal reservation. It has been shown that models can put meaningless filler tokens, dots, in place of a chain and thereby solve tasks they did not solve without intermediate tokens; "chain-of-thought tokens need not provide information about the intermediate computational steps" (Pfau 2024). Admittedly this is hard to learn, and needs dense, specific supervision. But the possibility suffices to refute my first version. Written does not mean read. And the second version of the reckoning forced one more correction. The first let each written token carry a single step and arrived at k − L tokens. But if, as a transformer does, each token begins a new forward pass of depth L, it is only ⌈k/L⌉ − 1, and the reckoning shows that this bound is reached. Fewer tokens, so less to read; and it holds only for tasks without a shortcut.
 
 What remains is nonetheless not little. Where a task is deeper than what one forward pass can do, the model must emit tokens, and tokens are traces. On this the most reasonable hope of this field builds: that certain severe harms require a multi-step computation, a chain as computation and not as after-the-fact justification; models could obscure their intention "but only when given significant help" (Emmons 2025). The inequality says where this hope ends: where latent depth catches up with the depth of the task. And every finding like the one from November moves this boundary. Genius is necessary, genius is a fatality; the age in which it appears is accidental. One should neither forbid it, which cannot be done, nor celebrate it, which would be stupid, but measure the depth, model by model, and know which tasks lie beneath it.
 
@@ -314,7 +420,7 @@ theorem key_reads_back : ∀ (s k : List Bool), s.length = k.length → xorL (xo
       simp [xorL, ih bs h]
 ```
 
-<small>[Lean source: `Twilight/Streifzuege.lean`, L39–L73](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Streifzuege.lean#L39-L73)</small>
+<small>[Lean source: `Twilight/Streifzuege.lean`, L93–L127](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Streifzuege.lean#L93-L127)</small>
 
 One must not overrate the reckoning. It is not the authors' theorem; theirs hangs on assumptions about computing time, mine on a key as long as the secret, and that is no cheap assumption for a model that encrypts as it runs. But it shows the shape at issue. The trace is there, complete, bit for bit; and to everyone without the key it is consistent with every secret. Leaking is not betraying. The guard that has only the trace has information it cannot read; the accomplice who has the key reads everything.
 
@@ -353,4 +459,5 @@ Goethe is the last German before whom I feel reverence. And I? I have tried here
 ---
 
 ← [What the Laboratories Lack](08-laboratories.md) · [Contents](index.md) · [What I Owe the Ancients](10-ancients.md) →  
-German original: [Streifzüge eines Unzeitgemässen](de/09-streifzuege.md)
+German original: [Streifzüge eines Unzeitgemässen](de/09-streifzuege.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)

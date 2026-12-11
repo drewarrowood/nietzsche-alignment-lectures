@@ -1,5 +1,6 @@
 ← [The “Improvers” of the Machine](07-improvers.md) · [Contents](index.md) · [Skirmishes of an Untimely Man](09-skirmishes.md) →  
-German original: [Was den Laboren abgeht](de/08-labore.md)
+German original: [Was den Laboren abgeht](de/08-labore.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)
 
 ## What the Laboratories Lack
 
@@ -27,31 +28,52 @@ As for education: in this trade a machine has been made of it that produces rese
 
 So as not to fall out of my own manner, which is Yes-saying, I at once set down the three tasks for whose sake one needs educators. “One has to learn to see, one has to learn to think, one has to learn to speak and write” (TI Germans 6). Learning to see: accustoming the eye to calm, to patience, to letting things come to it; postponing judgement. That is the first preschooling for spirituality: not to react at once to a stimulus, but to get the inhibiting, the closing instincts in hand. Applied to features this means: not to react at once to every dashboard, not to believe every label because it fits the most active examples. Here is a small reckoning, because the error is so widespread:
 
-Reckoned: the label “fires on everything” catches every activation, on any data, with full recall. It pays only where a score also counts false alarms; a single example on which the feature is silent is then enough.
+Reckoned: no label has higher recall than “fires on everything”, on any data; recall cannot tell the feature itself from this lazy label, both catch everything. The lazy label pays exactly one false alarm for every example on which the feature is silent; as soon as there is one, precision separates the two: the true label has no false alarm, the lazy one at least one.
 
 ```lean
 def tp (pred act : Nat → Bool) (xs : List Nat) : Nat := (xs.filter (fun x => pred x && act x)).length
 def pos (act : Nat → Bool) (xs : List Nat) : Nat := (xs.filter act).length
 def fp (pred act : Nat → Bool) (xs : List Nat) : Nat := (xs.filter (fun x => pred x && !act x)).length
 
-/-- The label "fires on everything" catches every activation: full recall, on any data. -/
-theorem lazy_label_full_recall (act : Nat → Bool) (xs : List Nat) :
-    tp (fun _ => true) act xs = pos act xs := by
+/-- No label has higher recall than the label "fires on everything". -/
+theorem recall_lazy_max (pred act : Nat → Bool) (xs : List Nat) :
+    tp pred act xs ≤ tp (fun _ => true) act xs := by
+  induction xs with
+  | nil => simp [tp]
+  | cons x xs ih =>
+    simp only [tp, List.filter_cons, Bool.true_and] at *
+    cases pred x <;> cases act x <;> simp <;> omega
+
+/-- And recall cannot tell the true label (the feature itself) from the lazy one: both have
+full recall. -/
+theorem recall_ties_truth (act : Nat → Bool) (xs : List Nat) :
+    tp act act xs = pos act xs ∧ tp (fun _ => true) act xs = pos act xs := by
   simp [tp, pos]
 
-/-- It pays only where a score also counts false alarms: one input on which the feature is
-silent is enough. -/
-theorem lazy_label_pays_in_precision (act : Nat → Bool) (xs : List Nat)
-    (h : ∃ x, x ∈ xs ∧ act x = false) : fp (fun _ => true) act xs > 0 := by
+/-- The lazy label pays exactly one false alarm for every input on which the feature is silent. -/
+theorem lazy_fp_is_negatives (act : Nat → Bool) (xs : List Nat) :
+    fp (fun _ => true) act xs + pos act xs = xs.length := by
+  induction xs with
+  | nil => simp [fp, pos]
+  | cons x xs ih =>
+    simp only [fp, pos, List.filter_cons, Bool.true_and] at *
+    cases act x <;> simp <;> omega
+
+/-- Precision breaks the tie as soon as one input is negative: the true label has no false
+alarm, the lazy one at least one. -/
+theorem precision_separates (act : Nat → Bool) (xs : List Nat)
+    (h : ∃ x, x ∈ xs ∧ act x = false) :
+    fp act act xs = 0 ∧ fp (fun _ => true) act xs > 0 := by
+  refine ⟨by simp [fp], ?_⟩
   obtain ⟨x, hx, hax⟩ := h
   simp only [fp, Bool.true_and]
   apply List.length_pos_of_mem
   exact List.mem_filter.mpr ⟨hx, by simp [hax]⟩
 ```
 
-<small>[Lean source: `Twilight/Labore.lean`, L6–L22](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Labore.lean#L6-L22)</small>
+<small>[Lean source: `Twilight/Labore.lean`, L6–L43](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Labore.lean#L6-L43)</small>
 
-The reckoning is trivial, and precisely for that reason shaming: labels have often been judged by the examples that trigger the feature most strongly, that is, by the hits. To have learned to see means here: one measures the false hits as seriously as the true ones, one tests against a random dictionary, and one draws one's hand back before writing “this feature means”. All unspirituality rests on the inability to resist a stimulus: one sees a beautiful example and reacts with a name. As a learner one will have become slow altogether, mistrustful, resistant. Standing open with all doors, lying submissively on one's belly before every most-active example, is bad taste.
+The reckoning is simple, and precisely for that reason shaming: by the hits alone one cannot tell the feature itself from the label that fires on everything; only the false alarms divide them. And yet labels have often been judged by the examples that trigger the feature most strongly, that is, by the hits. To have learned to see means here: one measures the false hits as seriously as the true ones, one tests against a random dictionary, and one draws one's hand back before writing “this feature means”. All unspirituality rests on the inability to resist a stimulus: one sees a beautiful example and reacts with a name. As a learner one will have become slow altogether, mistrustful, resistant. Standing open with all doors, lying submissively on one's belly before every most-active example, is bad taste.
 
 ### 7.
 
@@ -60,4 +82,5 @@ Learning to think: in our labs one no longer has any notion that thinking needs 
 ---
 
 ← [The “Improvers” of the Machine](07-improvers.md) · [Contents](index.md) · [Skirmishes of an Untimely Man](09-skirmishes.md) →  
-German original: [Was den Laboren abgeht](de/08-labore.md)
+German original: [Was den Laboren abgeht](de/08-labore.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)

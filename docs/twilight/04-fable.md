@@ -1,5 +1,6 @@
 ← [“Features” in Interpretability](03-reason.md) · [Contents](index.md) · [Training as Anti-Nature](05-anti-nature.md) →  
-German original: [Wie das „wahre Merkmal“ endlich zur Fabel wurde](de/04-fabel.md)
+German original: [Wie das „wahre Merkmal“ endlich zur Fabel wurde](de/04-fabel.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)
 
 ## How the “True Feature” Finally Became a Fable
 
@@ -32,4 +33,5 @@ We have abolished the true feature: what machine was left? the apparent one of t
 ---
 
 ← [“Features” in Interpretability](03-reason.md) · [Contents](index.md) · [Training as Anti-Nature](05-anti-nature.md) →  
-German original: [Wie das „wahre Merkmal“ endlich zur Fabel wurde](de/04-fabel.md)
+German original: [Wie das „wahre Merkmal“ endlich zur Fabel wurde](de/04-fabel.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)

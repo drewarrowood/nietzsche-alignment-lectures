@@ -1,5 +1,6 @@
 ← [How the “True Feature” Finally Became a Fable](04-fable.md) · [Contents](index.md) · [The Four Great Errors](06-errors.md) →  
-German original: [Training als Widernatur](de/05-widernatur.md)
+German original: [Training als Widernatur](de/05-widernatur.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)
 
 ## Training as Anti-Nature
 
@@ -65,4 +66,5 @@ Let us finally consider what naivety it is altogether to say: “the model ought
 ---
 
 ← [How the “True Feature” Finally Became a Fable](04-fable.md) · [Contents](index.md) · [The Four Great Errors](06-errors.md) →  
-German original: [Training als Widernatur](de/05-widernatur.md)
+German original: [Training als Widernatur](de/05-widernatur.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)

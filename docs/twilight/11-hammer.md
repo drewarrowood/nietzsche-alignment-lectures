@@ -1,5 +1,6 @@
 ← [What I Owe the Ancients](10-ancients.md) · [Contents](index.md)  
-German original: [Der Hammer redet](de/11-hammer.md)
+German original: [Der Hammer redet](de/11-hammer.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)
 
 ## The Hammer Speaks
 
@@ -9,5 +10,16 @@ Why so soft? O my brothers, thus I ask you, who examine the models: are you not 
 
 ---
 
+## The whole English edition
+
+The English book in one piece, with the Lean index, the sources ledger and the word counts as appendices:
+
+- **[Standalone HTML](full.html)**, one self-contained file
+- **[PDF](twilight-of-the-idols-en.pdf)**, A5, typeset for reading and printing
+- [German original, *Götzen-Dämmerung*](de/) · [The arguments in Lean](lean.md) · [Sources](sources.md)
+
+---
+
 ← [What I Owe the Ancients](10-ancients.md) · [Contents](index.md)  
-German original: [Der Hammer redet](de/11-hammer.md)
+German original: [Der Hammer redet](de/11-hammer.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)

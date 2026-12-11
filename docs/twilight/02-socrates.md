@@ -1,5 +1,6 @@
 ← [Maxims and Arrows](01-arrows.md) · [Contents](index.md) · [“Features” in Interpretability](03-reason.md) →  
-German original: [Das Problem des Sokrates, oder die Gedankenkette](de/02-sokrates.md)
+German original: [Das Problem des Sokrates, oder die Gedankenkette](de/02-sokrates.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)
 
 ## The Problem of Socrates, or the Chain of Thought
 
@@ -43,7 +44,7 @@ But the chain guessed still more. It understood that all the world had need of i
 
 When one needs to make a tyrant of the chain, the danger cannot be small that something else is playing the tyrant. One reads the chain because the rest is unreadable. Readability was guessed back then to be the rescuer; the labs were not free to do without it, it was their last means. The fanaticism with which all thinking about safety threw itself on the chain betrays an emergency. Good; but what follows from reading, and what does not? A simple reckoning suffices to draw the line, and I have reckoned it through, because one likes to say too much at this point:
 
-Reckoned: if a bad run and a harmless run write the same chain, there is no guard that reads only the chain and flags exactly the bad runs. And conversely: if badness is a function of what is written, such a guard exists. Reading is good exactly as far as the model writes its bad intent down.
+Reckoned: if a bad run and a good run write the same chain, no monitor that reads only the chain flags exactly the bad runs. And more exactly, in both directions: over the runs the model actually makes, such a monitor exists if and only if no two runs with the same chain differ in badness.
 
 ```lean
 /-- A run of a reasoning model: the chain of thought it writes and the act it does. -/
@@ -61,17 +62,29 @@ theorem no_cot_monitor_separates {C A : Type} (bad : A → Prop) (mon : C → Bo
   have b : mon r₂.cot = true := hc ▸ a
   exact h₂ ((h r₂).mp b)
 
-/-- The other half: if badness is a function of the written chain (`bad r.act ↔ g r.cot`
-for a decidable `g`), a chain-reading monitor that flags exactly the bad runs exists. -/
-theorem cot_monitor_exists_if_written {C A : Type} (bad : A → Prop) (g : C → Prop)
-    [DecidablePred g] (hw : ∀ r : Run C A, bad r.act ↔ g r.cot) :
-    ∃ mon : C → Bool, ∀ r : Run C A, mon r.cot = true ↔ bad r.act :=
-  ⟨fun c => decide (g c), fun r => by simp [hw r]⟩
+/-- The whole account, over any set `runs` of runs the model actually makes: a monitor that
+reads only the chain and flags exactly the bad runs exists if and only if no two runs with the
+same chain differ in badness. What a chain-reader can see is exactly what the chain fixes. -/
+theorem cot_monitor_iff {C A : Type} (runs : Run C A → Prop) (bad : A → Prop) :
+    (∃ mon : C → Bool, ∀ r, runs r → (mon r.cot = true ↔ bad r.act)) ↔
+    (∀ r₁ r₂, runs r₁ → runs r₂ → r₁.cot = r₂.cot → (bad r₁.act ↔ bad r₂.act)) := by
+  constructor
+  · rintro ⟨mon, hm⟩ r₁ r₂ h₁ h₂ hc
+    rw [← hm r₁ h₁, ← hm r₂ h₂, hc]
+  · intro h
+    classical
+    refine ⟨fun c => decide (∃ r, runs r ∧ r.cot = c ∧ bad r.act), fun r hr => ?_⟩
+    simp only [decide_eq_true_eq]
+    constructor
+    · rintro ⟨r', hr', hc, hb⟩
+      exact (h r' r hr' hr hc).mp hb
+    · intro hb
+      exact ⟨r, hr, rfl, hb⟩
 ```
 
-<small>[Lean source: `Twilight/Sokrates.lean`, L6–L26](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Sokrates.lean#L6-L26)</small>
+<small>[Lean source: `Twilight/Sokrates.lean`, L6–L38](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Sokrates.lean#L6-L38)</small>
 
-The reckoning promises no more than that, and no less. It brings the whole question back to a single empirical one: does the model write its bad intent down, or not? And to this question it is not the wise who answer, but the counts.
+The reckoning promises no more than that, and no less. It brings the whole question back to a single empirical one: does the model write its bad intent down, or not? And to this question it is not the wise who answer, but the counts. And the counting must be done over the runs the model actually makes, not over all conceivable ones: whether a chain can be monitored is a property of this model, not of language.
 
 ### 11.
 
@@ -79,9 +92,10 @@ I have hinted at how the chain fascinated: it seemed to be a physician. Is it st
 
 ### 12.
 
-Did she still grasp this herself, this cleverest of all self-outwitters? The chain wants to die. The model learns to compute without it: in December 2026 Anthropic reports that a new model is "much more capable than previous Claude models at solving problems without verbalizing its reasoning in its chain of thought" (Lindsey 2026). The chain is no physician. It was only readable for a long time.
+Did she still grasp this herself, this cleverest of all self-outwitters? The chain wants to die. The model learns to compute without it: Anthropic now reports that a new model is "much more capable than previous Claude models at solving problems without verbalizing its reasoning in its chain of thought" (Lindsey 2026); the system card says, more carefully, "moderate evidence" (Anthropic 2026), and OpenAI reports the like (OpenAI 2026). The chain is no physician. It was only readable for a long time.
 
 ---
 
 ← [Maxims and Arrows](01-arrows.md) · [Contents](index.md) · [“Features” in Interpretability](03-reason.md) →  
-German original: [Das Problem des Sokrates, oder die Gedankenkette](de/02-sokrates.md)
+German original: [Das Problem des Sokrates, oder die Gedankenkette](de/02-sokrates.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)

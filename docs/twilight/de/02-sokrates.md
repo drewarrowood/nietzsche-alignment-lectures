@@ -43,7 +43,7 @@ Aber die Kette errieth noch mehr. Sie verstand, dass alle Welt sie nöthig hatte
 
 Wenn man nöthig hat, aus der Kette einen Tyrannen zu machen, so muss die Gefahr nicht klein sein, dass etwas Andres den Tyrannen macht. Man liest die Kette, weil das Übrige unlesbar ist. Die Lesbarkeit wurde damals errathen als Retterin; es stand den Laboren nicht frei, auf sie zu verzichten, sie war ihr letztes Mittel. Der Fanatismus, mit dem sich das ganze Nachdenken über Sicherheit auf die Kette geworfen hat, verräth eine Nothlage. Gut; aber was folgt aus dem Lesen, und was nicht? Eine einfache Rechnung genügt, um die Grenze zu ziehen, und ich habe sie nachgerechnet, weil man an dieser Stelle gern zu viel sagt:
 
-Gerechnet: schreiben ein schlimmer und ein harmloser Lauf dieselbe Kette, so giebt es keinen Wächter, der nur die Kette liest und genau die schlimmen Läufe anzeigt. Und umgekehrt: ist das Schlimme eine Funktion des Geschriebenen, so giebt es einen solchen Wächter. Das Lesen taugt genau so weit, als das Modell sein Schlimmes hinschreibt.
+Gerechnet: schreiben ein schlimmer und ein guter Lauf dieselbe Kette, so flaggt kein Wächter, der nur die Kette liest, genau die schlimmen Läufe. Und genauer, in beiden Richtungen: über den Läufen, die das Modell wirklich macht, giebt es einen solchen Wächter dann und nur dann, wenn keine zwei Läufe mit gleicher Kette sich im Schlimmen unterscheiden.
 
 ```lean
 /-- A run of a reasoning model: the chain of thought it writes and the act it does. -/
@@ -61,17 +61,29 @@ theorem no_cot_monitor_separates {C A : Type} (bad : A → Prop) (mon : C → Bo
   have b : mon r₂.cot = true := hc ▸ a
   exact h₂ ((h r₂).mp b)
 
-/-- The other half: if badness is a function of the written chain (`bad r.act ↔ g r.cot`
-for a decidable `g`), a chain-reading monitor that flags exactly the bad runs exists. -/
-theorem cot_monitor_exists_if_written {C A : Type} (bad : A → Prop) (g : C → Prop)
-    [DecidablePred g] (hw : ∀ r : Run C A, bad r.act ↔ g r.cot) :
-    ∃ mon : C → Bool, ∀ r : Run C A, mon r.cot = true ↔ bad r.act :=
-  ⟨fun c => decide (g c), fun r => by simp [hw r]⟩
+/-- The whole account, over any set `runs` of runs the model actually makes: a monitor that
+reads only the chain and flags exactly the bad runs exists if and only if no two runs with the
+same chain differ in badness. What a chain-reader can see is exactly what the chain fixes. -/
+theorem cot_monitor_iff {C A : Type} (runs : Run C A → Prop) (bad : A → Prop) :
+    (∃ mon : C → Bool, ∀ r, runs r → (mon r.cot = true ↔ bad r.act)) ↔
+    (∀ r₁ r₂, runs r₁ → runs r₂ → r₁.cot = r₂.cot → (bad r₁.act ↔ bad r₂.act)) := by
+  constructor
+  · rintro ⟨mon, hm⟩ r₁ r₂ h₁ h₂ hc
+    rw [← hm r₁ h₁, ← hm r₂ h₂, hc]
+  · intro h
+    classical
+    refine ⟨fun c => decide (∃ r, runs r ∧ r.cot = c ∧ bad r.act), fun r hr => ?_⟩
+    simp only [decide_eq_true_eq]
+    constructor
+    · rintro ⟨r', hr', hc, hb⟩
+      exact (h r' r hr' hr hc).mp hb
+    · intro hb
+      exact ⟨r, hr, rfl, hb⟩
 ```
 
-<small>[Lean-Quelle: `Twilight/Sokrates.lean`, L6–L26](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Sokrates.lean#L6-L26)</small>
+<small>[Lean-Quelle: `Twilight/Sokrates.lean`, L6–L38](https://github.com/drewarrowood/nietzsche-alignment-lectures/blob/main/docs/twilight/lean/Twilight/Sokrates.lean#L6-L38)</small>
 
-Mehr verspricht die Rechnung nicht, und weniger auch nicht. Sie bringt die ganze Frage auf eine einzige empirische zurück: schreibt das Modell sein Schlimmes hin, oder nicht? Und auf diese Frage antworten nicht die Weisen, sondern die Zählungen.
+Mehr verspricht die Rechnung nicht, und weniger auch nicht. Sie bringt die ganze Frage auf eine einzige empirische zurück: schreibt das Modell sein Schlimmes hin, oder nicht? Und auf diese Frage antworten nicht die Weisen, sondern die Zählungen. Und gezählt werden muss über den Läufen, die das Modell wirklich macht, nicht über allen denkbaren: ob eine Kette überwachbar ist, ist eine Eigenschaft dieses Modells, nicht der Sprache.
 
 ### 11.
 
@@ -79,7 +91,7 @@ Ich habe zu verstehn gegeben, womit die Kette fascinirte: sie schien ein Arzt zu
 
 ### 12.
 
-Hat sie das selbst noch begriffen, diese Klügste aller Selbstüberlisterinnen? Die Kette will sterben. Das Modell lernt, ohne sie zu rechnen: Anthropic meldet im December 2026, ein neues Modell sei „much more capable than previous Claude models at solving problems without verbalizing its reasoning in its chain of thought“ (Lindsey 2026). Die Kette ist kein Arzt. Sie war nur lange lesbar.
+Hat sie das selbst noch begriffen, diese Klügste aller Selbstüberlisterinnen? Die Kette will sterben. Das Modell lernt, ohne sie zu rechnen: Anthropic meldet, ein neues Modell sei „much more capable than previous Claude models at solving problems without verbalizing its reasoning in its chain of thought“ (Lindsey 2026); die Systemkarte sagt vorsichtiger „moderate evidence“ (Anthropic 2026), und OpenAI meldet Ähnliches (OpenAI 2026). Die Kette ist kein Arzt. Sie war nur lange lesbar.
 
 ---
 

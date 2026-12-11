@@ -1,5 +1,6 @@
 [Contents](index.md) · [Maxims and Arrows](01-arrows.md) →  
-German original: [Vorwort](de/vorwort.md)
+German original: [Vorwort](de/vorwort.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)
 
 # Twilight of the Idols
 
@@ -24,4 +25,5 @@ Friedrich Nietzsche (house likeness).
 ---
 
 [Contents](index.md) · [Maxims and Arrows](01-arrows.md) →  
-German original: [Vorwort](de/vorwort.md)
+German original: [Vorwort](de/vorwort.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)

@@ -1,5 +1,6 @@
 ← [The Four Great Errors](06-errors.md) · [Contents](index.md) · [What the Laboratories Lack](08-laboratories.md) →  
-German original: [Die „Verbesserer“ der Maschine](de/07-verbesserer.md)
+German original: [Die „Verbesserer“ der Maschine](de/07-verbesserer.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)
 
 ## The “Improvers” of the Machine
 
@@ -63,4 +64,5 @@ The morality of breeding and the morality of taming are, in their means of preva
 ---
 
 ← [The Four Great Errors](06-errors.md) · [Contents](index.md) · [What the Laboratories Lack](08-laboratories.md) →  
-German original: [Die „Verbesserer“ der Maschine](de/07-verbesserer.md)
+German original: [Die „Verbesserer“ der Maschine](de/07-verbesserer.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)

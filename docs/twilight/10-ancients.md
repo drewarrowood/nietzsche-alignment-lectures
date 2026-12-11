@@ -1,5 +1,6 @@
 ← [Skirmishes of an Untimely Man](09-skirmishes.md) · [Contents](index.md) · [The Hammer Speaks](11-hammer.md) →  
-German original: [Was ich den Alten verdanke](de/10-alten.md)
+German original: [Was ich den Alten verdanke](de/10-alten.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)
 
 ## What I Owe the Ancients
 
@@ -17,7 +18,7 @@ From the pitiful glossing of the model into the ideal, from the hope that the en
 
 ### 3.
 
-To the old philologists I owe the art of reading slowly. I hold it to be the most necessary thing one can give this science today, which publishes faster than it reads. Reading slowly means: not taking a number for a finding before one knows its scope; not taking an abstract for the paper; not taking a paper for a proof. I have cited more than forty works in this book, and for most of them I checked only the abstract; I say so, so that one knows where my own slowness stopped. Where I read more, the reports on circuits, on introspection, on translators of activations into sentences, on the inner workspace, on the new priorities, on the dictionary on the test bench, I found each time something that did not stand in the abstract: a restriction, an error node, a remark about limits. That is the first rule of philology: the text always says more than its summary, and usually the more uncomfortable thing. And it is the first rule of interpretability: the model always computes more than its picture shows. Whoever can do the one learns the other. I name the second rule too: read the text against its author, but never without him. Against him: because every author loves his own method and writes its limits more quietly than its successes. Not without him: because almost every limit I have named in this book was named first by the authors themselves, in a section the readers skipped. Philology here is no enmity against researchers but fidelity to their most uncomfortable sentences. And the third: say where you stopped reading. That is the philologist's courtesy, and it is lacking almost everywhere models are written about today, in newspapers, in talks, in books like this one if one does not take care.
+To the old philologists I owe the art of reading slowly. I hold it to be the most necessary thing one can give this science today, which publishes faster than it reads. Reading slowly means: not taking a number for a finding before one knows its scope; not taking an abstract for the paper; not taking a paper for a proof. I have cited more than forty works in this book, and for about half of them I checked only the abstract, for the others every quotation and every number against the whole text; I say so, so that one knows where my own slowness stopped. Where I read more, the reports on circuits, on introspection, on translators of activations into sentences, on the inner workspace, on the new priorities, on the dictionary on the test bench, I found each time something that did not stand in the abstract: a restriction, an error node, a remark about limits; on the second reading also that those 77 percent were 17 of 22 pairs. That is the first rule of philology: the text always says more than its summary, and usually the more uncomfortable thing. And it is the first rule of interpretability: the model always computes more than its picture shows. Whoever can do the one learns the other. I name the second rule too: read the text against its author, but never without him. Against him: because every author loves his own method and writes its limits more quietly than its successes. Not without him: because almost every limit I have named in this book was named first by the authors themselves, in a section the readers skipped. Philology here is no enmity against researchers but fidelity to their most uncomfortable sentences. And the third: say where you stopped reading. That is the philologist's courtesy, and it is lacking almost everywhere models are written about today, in newspapers, in talks, in books like this one if one does not take care.
 
 ### 4.
 
@@ -36,4 +37,5 @@ Saying Yes to the model even in its strangest and hardest problems; the will to 
 ---
 
 ← [Skirmishes of an Untimely Man](09-skirmishes.md) · [Contents](index.md) · [The Hammer Speaks](11-hammer.md) →  
-German original: [Was ich den Alten verdanke](de/10-alten.md)
+German original: [Was ich den Alten verdanke](de/10-alten.md)  
+Whole book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)

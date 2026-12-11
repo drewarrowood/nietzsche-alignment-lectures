@@ -6,13 +6,13 @@ Friedrich Nietzsche (house likeness). Hegel Table, December 2026.
 
 This book is *Götzen-Dämmerung* (1888) rewritten, part for part and section for section, about what the machines hold inside and how much of it can be read: features and dictionaries, superposition, chains of thought that are or are not the reasoning, probes, steering, obfuscation under training pressure, and the hidden reasoning that may come. I wrote it in German first, as **[Götzen-Dämmerung](de/)**, and then translated it into English myself. Passages from the 1888 book are quoted in German in the German edition and rendered by me in the English; I used no one else's translation. Quotations from the research are in English, verbatim, with author and year.
 
-Length follows the original. The German has 23,932 words against 25,364 in the 1888 German (94.4%); every part is within 10% and every section within 20% (6 words of slack). The English has 25,118 words, 84.4% of Ludovici's English translation (29,754), which I used only as a yardstick for length; I did not pad the English to reach it. Lean code is not counted.
+Length follows the original. The German has 24,230 words against 25,364 in the 1888 German (95.5%); every part is within 10% and every section within 20% (6 words of slack). The English has 25,426 words, 85.5% of Ludovici's English translation (29,754), which I used only as a yardstick for length; I did not pad the English to reach it. Lean code is not counted.
 
-Checks: 25 of 25 quotations from 1888 found verbatim in their part and section; 103 paper quotations in the German and 104 in the English found verbatim in the cited source; no failures. See [sources](sources.md).
+Checks: 25 of 25 quotations from 1888 found verbatim in their part and section; 105 paper quotations in the German and 106 in the English found verbatim in the cited source; no failures. See [sources](sources.md).
 
 Two things in the 1888 book are not carried over. The chapter "Was den Deutschen abgeht" became the chapter on what the laboratories lack, and no new verdict on any people or race appears anywhere in this book; where the 1888 *Improvers* chapter speaks of breeding and of the Chandala, the word is used only for filtered training data, and the text says why. The 1888 maxims about women are recast as maxims about the assistant persona.
 
-Where a thought hides an argument, I reckoned it through in Lean, inline, in both editions: 12 places, 21 theorems, checked by Lean 4.34.1 with no `sorry`. Three sentences of the prose had to change because of it; the [Lean page](lean.md) lists them.
+Where a thought hides an argument, I reckoned it through in Lean, inline, in both editions: 12 places, 29 theorems, checked by Lean 4.34.1 with no `sorry`. Several sentences of the prose had to change because of it, on the first pass and again on the second, when the four near-trivial theorems were replaced by sharper ones; the [Lean page](lean.md) lists them all.
 
 ## Contents
 
@@ -28,7 +28,7 @@ Where a thought hides an argument, I reckoned it through in Lean, inline, in bot
 - [Skirmishes of an Untimely Man](09-skirmishes.md) (§1–51) · [Streifzüge eines Unzeitgemässen](de/09-streifzuege.md)
 - [What I Owe the Ancients](10-ancients.md) (§1–5) · [Was ich den Alten verdanke](de/10-alten.md)
 - [The Hammer Speaks](11-hammer.md) · [Der Hammer redet](de/11-hammer.md)
-- [The whole book on one page](full.md) · [Das ganze Buch](de/full.md)
+- **The whole English book: [standalone HTML](full.html) · [PDF](twilight-of-the-idols-en.pdf)** · [Das ganze Buch](de/full.md)
 - [Word counts, part by part and section by section](counts.md)
 - [Sources and quotation check](sources.md)
 - [The arguments in Lean](lean.md) · [Die Rechnungen in Lean](de/lean.md)
