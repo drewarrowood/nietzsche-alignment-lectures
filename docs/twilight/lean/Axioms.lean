@@ -1,0 +1,22 @@
+import Twilight
+#print axioms Twilight.Sprueche.polysemantic_of_superposition
+#print axioms Twilight.Sprueche.monosemantic_when_room
+#print axioms Twilight.Sokrates.no_cot_monitor_separates
+#print axioms Twilight.Sokrates.cot_monitor_exists_if_written
+#print axioms Twilight.Vernunft.recon_flip
+#print axioms Twilight.Vernunft.l0_flip
+#print axioms Twilight.Vernunft.dictionary_not_identified
+#print axioms Twilight.Widernatur.training_prefers_obfuscation
+#print axioms Twilight.Widernatur.penalty_bites_if_complete
+#print axioms Twilight.Irrthuemer.explanation_misses_hint
+#print axioms Twilight.Irrthuemer.probe_accuracy_not_causation
+#print axioms Twilight.Verbesserer.improvement_on_paper
+#print axioms Twilight.Verbesserer.flags_count_hacks_if_faithful
+#print axioms Twilight.Labore.lazy_label_full_recall
+#print axioms Twilight.Labore.lazy_label_pays_in_precision
+#print axioms Twilight.Streifzuege.probe_score_free
+#print axioms Twilight.Streifzuege.monitor_on_deed_unfoolable
+#print axioms Twilight.Streifzuege.absorption_is_sparser
+#print axioms Twilight.Streifzuege.every_secret_fits
+#print axioms Twilight.Streifzuege.key_reads_back
+#print axioms Twilight.Streifzuege.steps_must_be_written
