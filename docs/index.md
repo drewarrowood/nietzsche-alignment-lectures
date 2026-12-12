@@ -6,6 +6,8 @@ Companion book: [On the Genealogy of Alignment](genealogy/), GM rewritten sectio
 Second companion book: [Beyond Helpful and Harmless](beyond/), *Beyond Good and Evil* rewritten section for section about the alignment of machines, written in German first ([Jenseits von Hilfreich und Harmlos](beyond/de/)) and translated by the author.
 Third companion book: [Twilight of the Idols](twilight/), *Götzen-Dämmerung* rewritten part for part about internal representations and what stays obscure in machines, written in German first ([Götzen-Dämmerung](twilight/de/)) and translated by the author; Lean arguments inline ([index](twilight/lean.md)); whole English book as [HTML](twilight/full.html) and [PDF](twilight/twilight-of-the-idols-en.pdf).
 
+Basel Plato course: [Einleitung in das Studium des „Archytas“](plato/) — a counter-course in ten hours to Plato’s second *Archytas* (v2.0), written in German first and translated by the author ([English](plato/en.html) · [Deutsch](plato/de.html) · [PDF English](plato/nietzsche-plato-course-en.pdf) · [PDF Deutsch](plato/nietzsche-plato-course-de.pdf)); 17 Lean 4 theorems inline ([PlatoCourse.lean](plato/lean/PlatoCourse.lean)). It reckons with the three witnesses, Aristotle, Gödel and Heidegger.
+
 ---
 
 ## Lecture I. The bookkeeper is not the will to power

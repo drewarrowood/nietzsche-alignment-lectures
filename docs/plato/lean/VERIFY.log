@@ -1,0 +1,21 @@
+# lean --version: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# run: Fri Dec 11 21:43:46 EST 2026
+'Nietzsche.perspective_inverts_similarity' does not depend on any axioms
+'Nietzsche.mixed_perspective_takes_a_side' does not depend on any axioms
+'Nietzsche.no_perspective_free_order' does not depend on any axioms
+'Nietzsche.zuechtung_mimics_eidos' does not depend on any axioms
+'Nietzsche.histories_differ' does not depend on any axioms
+'Nietzsche.gram_test_cannot_separate' depends on axioms: [Quot.sound]
+'Nietzsche.filter_agrees_on_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nietzsche.filter_silent_off_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nietzsche.alexandrian_filter_forces_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nietzsche.off_canon_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nietzsche.frozen_kernel_loses_agon' depends on axioms: [propext, Quot.sound]
+'Nietzsche.writing_cannot_answer_twice' depends on axioms: [propext]
+'Nietzsche.agon_is_cyclic' depends on axioms: [propext]
+'Nietzsche.decadent_fails_return' does not depend on any axioms
+'Nietzsche.bejahen_wills_return' depends on axioms: [propext]
+'Nietzsche.verneinen_decadent' depends on axioms: [propext]
+'Nietzsche.eternal_return_test' depends on axioms: [propext]
+EXIT 0
+sorry/admit/axiom/native_decide in source (excluding comments header): 0
