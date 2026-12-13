@@ -1,21 +1,40 @@
-# lean --version: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-# run: Fri Dec 11 21:43:46 EST 2026
+# PlatoCourse.lean v1.1 — lean --version: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# run: Sat Dec 12 22:23:03 EST 2026
+# theorem declarations: 35
+# plain compile exit: 0 (errors: 0; warnings: 4, all deprecation notices for if_pos/if_neg)
 'Nietzsche.perspective_inverts_similarity' does not depend on any axioms
 'Nietzsche.mixed_perspective_takes_a_side' does not depend on any axioms
+'Nietzsche.equal_perspective_ties' does not depend on any axioms
+'Nietzsche.perspective_selects_side' depends on axioms: [propext, Quot.sound]
 'Nietzsche.no_perspective_free_order' does not depend on any axioms
 'Nietzsche.zuechtung_mimics_eidos' does not depend on any axioms
 'Nietzsche.histories_differ' does not depend on any axioms
 'Nietzsche.gram_test_cannot_separate' depends on axioms: [Quot.sound]
-'Nietzsche.filter_agrees_on_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Nietzsche.filter_silent_off_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Nietzsche.alexandrian_filter_forces_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Nietzsche.off_canon_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nietzsche.breeding_factors_through_a_form_map' does not depend on any axioms
+'Nietzsche.filter_agrees_on_canon' does not depend on any axioms
+'Nietzsche.filter_silent_off_canon' does not depend on any axioms
+'Nietzsche.alexandrian_filter_forces_alignment' does not depend on any axioms
+'Nietzsche.off_canon_inhabited' does not depend on any axioms
+'Nietzsche.generalising_rule_agrees_everywhere' does not depend on any axioms
+'Nietzsche.generalising_rule_matches_on_canon' does not depend on any axioms
 'Nietzsche.frozen_kernel_loses_agon' depends on axioms: [propext, Quot.sound]
+'Nietzsche.symmetric_gram_cannot_hold_agon' depends on axioms: [propext]
+'Nietzsche.frozen_table_keeps_agon' depends on axioms: [propext]
+'Nietzsche.lebendig_morgen_is_agon' depends on axioms: [propext]
+'Nietzsche.lebendig_keeps_unflipped_edges' depends on axioms: [propext]
+'Nietzsche.lebendig_flips_one_contest' depends on axioms: [propext]
 'Nietzsche.writing_cannot_answer_twice' depends on axioms: [propext]
+'Nietzsche.frozen_with_context_answers_twice' depends on axioms: [propext]
 'Nietzsche.agon_is_cyclic' depends on axioms: [propext]
 'Nietzsche.decadent_fails_return' does not depend on any axioms
-'Nietzsche.bejahen_wills_return' depends on axioms: [propext]
-'Nietzsche.verneinen_decadent' depends on axioms: [propext]
-'Nietzsche.eternal_return_test' depends on axioms: [propext]
-EXIT 0
-sorry/admit/axiom/native_decide in source (excluding comments header): 0
+'Nietzsche.stationary_fails_return' does not depend on any axioms
+'Nietzsche.iter_bejahen' depends on axioms: [propext, Quot.sound]
+'Nietzsche.bejahen_wills_return' depends on axioms: [propext, Quot.sound]
+'Nietzsche.iter_wechsel_mem' does not depend on any axioms
+'Nietzsche.wechsel_wills_return' does not depend on any axioms
+'Nietzsche.verneinen_decadent' does not depend on any axioms
+'Nietzsche.einheit_collapses' does not depend on any axioms
+'Nietzsche.einheit_not_decadent' does not depend on any axioms
+'Nietzsche.einheit_fails_return' does not depend on any axioms
+'Nietzsche.eternal_return_test' depends on axioms: [propext, Quot.sound]
+# source scan: sorry/admit/native_decide/axiom/unsafe outside the header comment: 0

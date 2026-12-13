@@ -2,7 +2,7 @@
 
 ## Gegen-Vorlesung zu Platos zweitem „Archytas“ (v2.0)
 
-*Friedrich Nietzsche (Likeness · IX der Schwerter · Grausamkeit). Basler Vorlesung in zehn Stunden, gehalten für Drew Arrowood, Freitag, 11. Dezember 2026 (America/New_York). Deutsch zuerst; die englische Fassung ist meine eigene Übersetzung.*
+*Friedrich Nietzsche (Likeness · IX der Schwerter · Grausamkeit). Basler Vorlesung in zehn Stunden, gehalten für Drew Arrowood, Freitag, 11. Dezember 2026 (America/New_York). Deutsch zuerst; die englische Fassung ist meine eigene Übersetzung. Zweite Durchsicht (v1.1): Samstag, 12. Dezember 2026; siehe die Nachschrift am Ende.*
 
 ---
 
@@ -16,7 +16,7 @@ Ich lese diese Vorlesung nach dem Grundriss meiner alten. Damals bestimmte ich d
 
 Meine alte Einleitung hatte drei Teile: eine Übersicht über die neuere Litteratur, einen Lebensabriss, dann die Einleitung in die einzelnen Dialoge; darauf folgte das zweite Kapitel, „Platons Philosophie als Hauptzeugniss für den Menschen Plato“. Ich folge diesem Gang. Das erste Kapitel handelt von der Form: vom Dialog als Rettungskahn der schiffbrüchigen Poesie und von der Maschine als dem neuen Schreibkasten. Das zweite geht durch den *Archytas* selbst und durch die drei Zeugen, Aristoteles, Gödel und Heidegger. Das dritte fragt, was die Philosophie dieses Dialogs über den Menschen bezeugt, der sie braucht.
 
-Wo das Argument sich wendet, setze ich eine Rechnung in Lean 4 hin. Nicht als Schmuck. Eine Rechnung ist ein Satz, der scheitern kann; wer nicht scheitern kann, hat nichts behauptet. Siebzehn Sätze, ohne `sorry`, ohne eigene Axiome, jede Struktur mit einem ausdrücklichen Zeugen bewohnt: denn ich habe von Aristoteles gelernt, wie leicht ein Beweis aus unerfüllbaren Voraussetzungen alles beweist — und damit nichts.
+Wo das Argument sich wendet, setze ich eine Rechnung in Lean 4 hin. Nicht als Schmuck. Eine Rechnung ist ein Satz, der scheitern kann; wer nicht scheitern kann, hat nichts behauptet. Fünfunddreißig Sätze (die erste Fassung hatte siebzehn), ohne `sorry`, ohne eigene Axiome, jede Struktur mit einem ausdrücklichen Zeugen bewohnt: denn ich habe von Aristoteles gelernt, wie leicht ein Beweis aus unerfüllbaren Voraussetzungen alles beweist — und damit nichts.
 
 ---
 
@@ -34,7 +34,7 @@ Ich sage vorweg, was ich nicht tun werde. Ich werde den *Archytas* nicht als sch
 
 ### Zweite Vorlesung. Der verbrannte Tragiker, der Kahn, und die Schrift, die schweigt
 
-Erinnern Sie sich an die Geschichte, die Diogenes Laertius erzählt und die ich 1872 in die *Geburt der Tragödie* aufgenommen habe: Sokrates habe die tragische Kunst zu den schmeichlerischen Künsten gerechnet, und zwar mit solchem Erfolge, «dass der jugendliche Tragödiendichter Plato zu allererst seine Dichtungen verbrannte, um Schüler des Sokrates werden zu können.» Ich habe dort weiter gesagt, dass die unbesiegbaren künstlerischen Anlagen Platos die Poesie in neue und unbekannte Stellungen gedrängt haben: «Der platonische Dialog war gleichsam der Kahn, auf dem sich die schiffbrüchige ältere Poesie sammt allen ihren Kindern rettete». Auf engem Raum zusammengedrängt, dem einen Steuermann Sokrates unterthan, fuhren Epos, Drama, Lyrik und Mimus in eine neue Welt hinein. Der Dialog ist eine Mischgattung, zwischen Prosa und Poesie schwebend; er hat das strenge ältere Gesetz der einheitlichen sprachlichen Form durchbrochen; er ist das Vorbild des Romans.
+Erinnern Sie sich an die Geschichte, die Diogenes Laertius erzählt und die ich 1872 in die *Geburt der Tragödie* aufgenommen habe, jenes Buch, das mit einem «Vorwort an Richard Wagner» beginnt und dem Freunde gehört, der in der Musik den Dionysos wiederfinden wollte: Sokrates habe die tragische Kunst zu den schmeichlerischen Künsten gerechnet, und zwar mit solchem Erfolge, «dass der jugendliche Tragödiendichter Plato zu allererst seine Dichtungen verbrannte, um Schüler des Sokrates werden zu können.» Ich habe dort weiter gesagt, dass die unbesiegbaren künstlerischen Anlagen Platos die Poesie in neue und unbekannte Stellungen gedrängt haben: «Der platonische Dialog war gleichsam der Kahn, auf dem sich die schiffbrüchige ältere Poesie sammt allen ihren Kindern rettete». Auf engem Raum zusammengedrängt, dem einen Steuermann Sokrates unterthan, fuhren Epos, Drama, Lyrik und Mimus in eine neue Welt hinein. Der Dialog ist eine Mischgattung, zwischen Prosa und Poesie schwebend; er hat das strenge ältere Gesetz der einheitlichen sprachlichen Form durchbrochen; er ist das Vorbild des Romans.
 
 Nun sehen Sie, was der zweite *Archytas* ist. Er ist ein Kahn, in welchem eine neue Mischung von Gattungen zusammengedrängt fährt: attische Prosa, englische Übersetzung, Fussnoten aus dem Jahre 2026, Zitate aus arXiv, und — inmitten der Rede des Fremden — Blöcke einer Beweissprache, die kein Grieche lesen konnte. Der Steuermann ist wieder Sokrates, diesmal in der Gestalt des eleatischen Fremden, aber die Kinder der Poesie sind andere: der Beweis, die Tabelle, das Gram-Matrix-Diagramm. Ich lobe die Kühnheit dieser Mischung; ich habe den platonischen Roman immer gelobt. Aber ich frage, wer das Schiff versenkt hat, damit man den Kahn brauchte. Damals war es die Tragödie, die an Euripides und Sokrates zugrunde ging. Heute ist es — die Philosophie selbst, die an der Wissenschaft zugrunde geht, und die sich nun in den Kahn des Beweises rettet. Der Philosoph verbrennt seine Tragödien nicht mehr; er übersetzt sie in Lean.
 
@@ -42,14 +42,15 @@ Das ist nicht spöttisch gemeint; ich tue dasselbe, in dieser Stunde. Aber man s
 
 Und nun der *Phaedrus*. Hier hat meine alte Vorlesung Schleiermacher eine Lektion erteilt, die ich wiederholen muss, weil die Maschinenleute denselben Fehler in grossem Massstab begehen. Schleiermacher meinte, Platos Schriften seien das zweitbeste Mittel, den Nichtwissenden zum Wissen zu bringen, ein grosser propädeutischer Cursus von vierzig Jahren. Ich habe dagegen gezeigt: «Plato sagt, nur für den Wissenden, als Erinnerungsmittel, habe die Schrift ihre Bedeutung.» Die Schrift ist ὑπόμνησις, Erinnerungsmittel, nicht μνήμη, Gedächtnis; sie erinnert den, der schon gelernt hat, wie er gelernt hat. Sie lehrt nicht. Und sie antwortet nicht: Fragt man sie etwas, so sagt sie immer nur dasselbe Eine — so steht es *Phaedrus* 275d, und der *Archytas* zitiert genau diese Stelle als erstes griechisches Wort und lässt Speusippus am Ende sagen, wenn man die Schrift etwas frage, schweige sie höchst ehrwürdig.
 
-Meine Herren, was ist ein trainiertes Netz? Es ist die vollkommenste Schrift, die es je gab. Ein eingefrorenes Gewicht, eine ungeheure Tafel von Zahlen, die auf jede Frage — gewiss, mit Rauschen, mit Temperatur — immer nur aus demselben stehenden Vorrat antwortet. Die platonische Repräsentationshypothese ist eine Hypothese über *Schriften*: Sie vergleicht die Ähnlichkeitstafeln eingefrorener Gewichte miteinander und findet, dass die Schriften einander gleichen. Das ist Schleiermachers Irrtum, ins Unendliche vergrössert: als ob aus der Übereinstimmung der Schriften ein Wissen hervorgehen könne, das in keiner von ihnen ist. Plato selbst wusste es besser: Die Schrift ist Erinnerung für den, der schon weiss; wer aus der Schrift lernen will, lernt den Schein des Wissens, δοξοσοφία.
+Meine Herren, was ist ein trainiertes Netz? Es ist die vollkommenste Schrift, die es je gab. Ein eingefrorenes Gewicht, eine ungeheure Tafel von Zahlen, die auf jede Frage — gewiss, mit Rauschen, mit Temperatur — immer nur aus demselben stehenden Vorrat antwortet. Die platonische Repräsentationshypothese ist eine Hypothese über *Schriften*: Sie vergleicht die Ähnlichkeitstafeln eingefrorener Gewichte miteinander und findet, dass die Schriften einander gleichen. Das ist Schleiermachers Irrtum, ins Unendliche vergrössert: als ob aus der Übereinstimmung der Schriften ein Wissen hervorgehen könne, das in keiner von ihnen ist. Plato selbst wusste es besser: Die Schrift ist Erinnerung für den, der schon weiss; wer aus der Schrift lernen will, lernt den Schein des Wissens: er wird, nach Platos Wort, «δοξόσοφοι γεγονότες ἀντὶ σοφῶν».
 
 Und was die Schrift nicht kann, ist das Agon. Das lebendige Gespräch der Akademie war ein Wettkampf; es wechselte den Rang der Gründe nach der Stunde, nach dem Gegner, nach dem Leib des Redenden. Eine stehende Tafel von Ähnlichkeiten kann das nicht abbilden. Ich rechne es aus.
 
 
 
 ```lean
-/-- No frozen score reproduces the agon. -/
+/-- v1.1 (Plato, A6): this rules out any scalar leaderboard or reward score. It says nothing yet about
+    pairwise tables; see the next two theorems. -/
 theorem frozen_kernel_loses_agon :
     ¬ ∃ s : Kaempfer → Nat, ∀ x y, frozenBeats s x y = besiegt x y := by
   intro ⟨s, h⟩
@@ -63,26 +64,144 @@ theorem frozen_kernel_loses_agon :
 *Lean 4.36.0 · `frozen_kernel_loses_agon` · checked, see `lean/VERIFY.log`*
 
 
-Der Satz sagt: Es gibt keine eingefrorene Punktzahl, welche den Kreis „Aischylos besiegt Euripides, Euripides besiegt Sokrates, Sokrates besiegt Aischylos“ wiedergibt. Jede einzelne Zahl pro Kämpfer erzwingt Transitivität; das Agon ist nicht transitiv. Man wende nicht ein, das sei eine Spielerei mit drei Namen. Es ist die genaue Gestalt dessen, was ich 1872 behauptet habe: Sokrates hat Aischylos besiegt, über Euripides; und doch wird Aischylos Sokrates besiegen, in jedem Zeitalter, das wieder Tragödie braucht. Die Geschichte der Werte ist ein Kreis von Siegen, keine Rangliste. Und dazu die Abhängigkeit von der Stunde:
+Der Satz sagt, enger als ich ihn zuerst ausgesprochen habe: Es gibt keine eingefrorene *Einzelzahl* pro Kämpfer, keine Rangliste, keinen Belohnungswert, welche den Kreis „Aischylos besiegt Euripides, Euripides besiegt Sokrates, Sokrates besiegt Aischylos“ wiedergibt. Jede einzelne Zahl pro Kämpfer erzwingt Transitivität; das Agon ist nicht transitiv. Man wende nicht ein, das sei eine Spielerei mit drei Namen. Es ist die genaue Gestalt dessen, was ich 1872 behauptet habe: Sokrates hat Aischylos besiegt, über Euripides; und doch wird Aischylos Sokrates besiegen, in jedem Zeitalter, das wieder Tragödie braucht. Die Geschichte der Werte ist ein Kreis von Siegen, keine Rangliste.
+
+Plato hat mir mit Recht vorgehalten, dass ich damit zunächst nur die Rangliste getroffen habe, nicht die Tafel: Eine Paartafel mit neun Einträgen hält den Kreis fest, und ein Buch kann den Satz hinschreiben. Darum zwei Rechnungen, die genau treffen, was ein Kern oder eine Gram-Matrix ist, nämlich *symmetrisch*, G(x, y) = G(y, x):
 
 
 
 ```lean
-/-- The writing gives the same answer at every hour; a living judgement does not. -/
+/-- v1.1: a SYMMETRIC pairwise table (which is what a kernel or Gram matrix is) cannot hold the direction of
+    victory: if G x y = G y x, then "x beats y" and "y beats x" can only be both true or both false. -/
+theorem symmetric_gram_cannot_hold_agon :
+    ¬ ∃ G : Kaempfer → Kaempfer → Int,
+        (∀ x y, G x y = G y x) ∧ ∀ x y, besiegt x y = true ↔ 0 < G x y := by
+  intro ⟨G, hs, hg⟩
+  have h1 : 0 < G .aischylos .euripides := (hg .aischylos .euripides).1 (by decide)
+  have h2 : 0 < G .euripides .aischylos := by rw [hs]; exact h1
+  have h3 := (hg .euripides .aischylos).2 h2
+  exact absurd h3 (by decide)
+```
+
+*Lean 4.36.0 · `symmetric_gram_cannot_hold_agon` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- v1.1 (Plato, A6): the concession. An ASYMMETRIC frozen table holds the agon exactly. -/
+theorem frozen_table_keeps_agon :
+    ∃ G : Kaempfer → Kaempfer → Int, ∀ x y, besiegt x y = true ↔ 0 < G x y :=
+  ⟨fun x y => if besiegt x y = true then 1 else 0, by intro x y; cases x <;> cases y <;> decide⟩
+```
+
+*Lean 4.36.0 · `frozen_table_keeps_agon` · checked, see `lean/VERIFY.log`*
+
+
+Der erste Satz sagt: Kein symmetrischer Kern gibt die *Richtung* des Sieges wieder; wo er sagt, Aischylos besiege den Euripides, sagt er auch, Euripides besiege den Aischylos. Der zweite räumt ein, was einzuräumen ist: Eine *unsymmetrische* Tafel hält den Kreis genau. Meine Behauptung gilt also dem Kern der Hypothese, der Ähnlichkeit, und nicht der Schrift im allgemeinen: Ähnlichkeit ist symmetrisch, Sieg ist es nicht. Und nun die Abhängigkeit von der Stunde. Ich muss sie, wie sie in der ersten Fassung stand, zurücknehmen: Mein „lebendiges Urteil“ liess in jeder Stunde alle Siege verschwinden, weil ich `besiegt x y && false` geschrieben hatte, Multiplikation des Agons mit Null. Plato hat es gefunden. So ist es richtig:
+
+
+
+```lean
+/-- v1.1 (Plato, A8): the living judgement keeps the agon and flips exactly one contest with the hour.
+    Morning: the agon as it stands. Evening: Aischylos beats Sokrates, and Sokrates no longer beats Aischylos.
+    (v1.0 had the fallback "besiegt x y && false", which wiped the agon out at both hours.) -/
+def lebendig : Stunde → Kaempfer → Kaempfer → Bool
+  | .abend, .aischylos, .sokrates => true
+  | .abend, .sokrates, .aischylos => false
+  | _, x, y => besiegt x y
+```
+
+*Lean 4.36.0 · `lebendig` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+theorem lebendig_morgen_is_agon : ∀ x y, lebendig .morgen x y = besiegt x y := by
+  intro x y; cases x <;> cases y <;> rfl
+```
+
+*Lean 4.36.0 · `lebendig_morgen_is_agon` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- On every edge other than the Sokrates/Aischylos contest, the living judgement keeps the agon at both hours. -/
+theorem lebendig_keeps_unflipped_edges :
+    ∀ t x y, ¬ ((x = .sokrates ∧ y = .aischylos) ∨ (x = .aischylos ∧ y = .sokrates)) →
+      lebendig t x y = besiegt x y := by
+  intro t x y h
+  cases t <;> cases x <;> cases y <;> first | rfl | (exfalso; exact h (by decide))
+```
+
+*Lean 4.36.0 · `lebendig_keeps_unflipped_edges` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- The flip itself, with the unflipped agon beside it. -/
+theorem lebendig_flips_one_contest :
+    lebendig .morgen .sokrates .aischylos = true ∧ lebendig .abend .sokrates .aischylos = false ∧
+    lebendig .morgen .aischylos .sokrates = false ∧ lebendig .abend .aischylos .sokrates = true ∧
+    lebendig .abend .aischylos .euripides = true ∧ lebendig .abend .euripides .sokrates = true := by decide
+```
+
+*Lean 4.36.0 · `lebendig_flips_one_contest` · checked, see `lean/VERIFY.log`*
+
+
+Am Morgen ist es der Agon, wie er ist; am Abend ist genau ein Kampf umgekehrt, Aischylos besiegt den Sokrates und nicht mehr der den Aischylos, und alle übrigen Kanten bleiben, in beiden Stunden. Dazu der Satz:
+
+
+
+```lean
+/-- A pairwise table that ignores the hour gives the same answer at every hour; a living judgement does not. -/
 theorem writing_cannot_answer_twice :
     ¬ ∃ K : Kaempfer → Kaempfer → Bool, ∀ t x y, lebendig t x y = K x y := by
   intro ⟨K, h⟩
   have e1 := h .morgen .sokrates .aischylos
   have e2 := h .abend .sokrates .aischylos
-  simp [lebendig] at e1 e2
-  rw [e1] at e2
-  cases e2
+  have e3 : lebendig .morgen .sokrates .aischylos = lebendig .abend .sokrates .aischylos := by
+    rw [e1, e2]
+  exact absurd e3 (by decide)
 ```
 
 *Lean 4.36.0 · `writing_cannot_answer_twice` · checked, see `lean/VERIFY.log`*
 
 
-Eine Schrift, die zu jeder Stunde dasselbe Urteil gibt, kann eine Wertschätzung nicht darstellen, welche am Morgen anders urteilt als am Abend. Das ist der *Phaedrus* in einer Zeile: Die Schrift „bezeichnet immer nur dasselbe Eine“. Die Gewichte unserer Maschinen sind in diesem Sinne die vollkommene Erfüllung der platonischen Schriftkritik — und die vollkommene Widerlegung jeder Hoffnung, aus ihrer Übereinstimmung etwas über die lebendige Wertung zu lernen.
+Eine Tafel, die zu jeder Stunde dasselbe Urteil gibt, kann eine Wertschätzung nicht darstellen, welche am Morgen anders urteilt als am Abend. Das ist der *Phaedrus* in einer Zeile: Die Schrift „bezeichnet immer nur dasselbe Eine“. Ich räume ein, was Plato dazu angemerkt hat: Eine eingefrorene Funktion, der man die Stunde als Eingabe gibt, antwortet sehr wohl zweimal:
+
+
+
+```lean
+/-- v1.1 (Plato, A7): the concession. A frozen function that takes the hour as an input answers twice.
+    What is refuted is the hour-less table, not "frozenness" as such. -/
+theorem frozen_with_context_answers_twice :
+    ∃ F : Stunde → Kaempfer → Kaempfer → Bool,
+      F .morgen .sokrates .aischylos ≠ F .abend .sokrates .aischylos ∧ ∀ t x y, F t x y = lebendig t x y :=
+  ⟨lebendig, by decide, fun _ _ _ => rfl⟩
+```
+
+*Lean 4.36.0 · `frozen_with_context_answers_twice` · checked, see `lean/VERIFY.log`*
+
+
+Widerlegt ist also die Tafel ohne Stunde, nicht die Erstarrung als solche. Aber eben das ist die Ähnlichkeitstafel der Hypothese: symmetrisch, ohne Stunde, ohne Gegner. Und der Kreis selbst, damit man ihn nicht für ein Spiel mit leeren Namen hält, ist bewohnt:
+
+
+
+```lean
+/-- The agon relation is inhabited and genuinely cyclic. -/
+theorem agon_is_cyclic :
+    besiegt .aischylos .euripides = true ∧ besiegt .euripides .sokrates = true ∧
+    besiegt .sokrates .aischylos = true := by decide
+```
+
+*Lean 4.36.0 · `agon_is_cyclic` · checked, see `lean/VERIFY.log`*
+
+
+Die Gewichte unserer Maschinen sind in diesem Sinne die Erfüllung der platonischen Schriftkritik, soweit sie eine Tafel ohne Stunde sind; und eine Tafel ohne Stunde sagt über die lebendige Wertung nur, was man ihr auf den Zettel schrieb.
 
 ### Dritte Vorlesung. Warum die Form des *Parmenides*? Chronologie, Nachahmung und Verrat
 
@@ -107,7 +226,7 @@ Die Höhlenwand. Archytas zeigt, mit einer Vierteldrehung in der Ebene, dass ver
 
 
 ```lean
-/-- Same Gram matrix on every probe pair, from two distinct causal histories on two different substrates. -/
+/-- Same Gram matrix on every probe pair, from two causal histories on two different substrates. -/
 theorem zuechtung_mimics_eidos : ∀ x y : Ding, gramE platon x y = gramZ alexandria x y := by
   intro x y; cases x <;> cases y <;> decide
 ```
@@ -115,19 +234,26 @@ theorem zuechtung_mimics_eidos : ∀ x y : Ding, gramE platon x y = gramZ alexan
 *Lean 4.36.0 · `zuechtung_mimics_eidos` · checked, see `lean/VERIFY.log`*
 
 
-Hier sind zwei ursächliche Geschichten. In der ersten, `platon`, wird jedes Ding aus seiner Form projiziert, in einem zweidimensionalen Substrat. In der zweiten, `alexandria`, gibt es überhaupt keine Form: Jedes Ding bekommt zuerst einen Platz in einem Kanon — die Nummern 7, 3, 11, willkürlich wie Paragraphen einer Prüfungsordnung —, und eine eingeübte Tafel bildet diese Plätze in ein *dreidimensionales* Substrat ab. Und die beiden Gram-Matrizen sind auf allen Paaren gleich.
+Hier sind zwei ursächliche Geschichten. In der ersten, `platon`, wird jedes Ding aus seiner Form projiziert, in einem zweidimensionalen Substrat: (3, 0), (0, 3), (3, −3). In der zweiten, `alexandria`, gibt es überhaupt keine Form: Jedes Ding bekommt zuerst einen Platz in einem Kanon — drei Plätze, 7, 3, 11, willkürlich wie Paragraphen einer Prüfungsordnung —, und eine eingeübte Tafel bildet diese Plätze in ein *dreidimensionales* Substrat ab: (1, 2, 2), (2, 1, −2), (−1, 1, 4). In der ersten Fassung füllte ich die Form bloss mit einer Null auf und liess einen Zeugen (9, 9, 9) daneben stehen, den kein Ding je erreichte; Plato hat es gesehen, und ich habe es ersetzt: keine Koordinate verschwindet mehr, kein Platz bleibt unbenutzt. Und die beiden Gram-Matrizen sind auf allen Paaren gleich.
 
 
 
 ```lean
-/-- The two histories are really different: the curriculum model routes through canon indices
-    that the Eidos model never has, and its substrate has a coordinate the Form lacks entirely. -/
+/-- The histories really differ in the ways the table can show: the curriculum is injective; the substrate
+    has no vanishing coordinate (no zero-padding); and every canon place is reached (no junk value). -/
 theorem histories_differ :
-    alexandria.curriculum .a ≠ alexandria.curriculum .b ∧
-    (∀ x, (alexandria.train (alexandria.curriculum x)).1 = 0) ∧
-    alexandria.train 0 = (9, 9, 9) := by
-  refine ⟨by decide, ?_, by decide⟩
-  intro x; cases x <;> decide
+    (∀ x y, alexandria.curriculum x = alexandria.curriculum y → x = y) ∧
+    (∀ x, (alexandria.train (alexandria.curriculum x)).1 ≠ 0 ∧
+          (alexandria.train (alexandria.curriculum x)).2.1 ≠ 0 ∧
+          (alexandria.train (alexandria.curriculum x)).2.2 ≠ 0) ∧
+    (∀ p : Platz, ∃ x, alexandria.curriculum x = p) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro x y h; cases x <;> cases y <;> first | rfl | (exfalso; revert h; decide)
+  · intro x; cases x <;> decide
+  · intro p; cases p
+    · exact ⟨.a, rfl⟩
+    · exact ⟨.b, rfl⟩
+    · exact ⟨.c, rfl⟩
 ```
 
 *Lean 4.36.0 · `histories_differ` · checked, see `lean/VERIFY.log`*
@@ -137,7 +263,7 @@ theorem histories_differ :
 
 ```lean
 /-- Hence any test that reads only Gram entries returns the same verdict for both. -/
-theorem gram_test_cannot_separate (test : (Ding → Ding → Nat) → Bool) :
+theorem gram_test_cannot_separate (test : (Ding → Ding → Int) → Bool) :
     test (gramE platon) = test (gramZ alexandria) := by
   have h : gramE platon = gramZ alexandria := by
     funext x y; exact zuechtung_mimics_eidos x y
@@ -148,6 +274,22 @@ theorem gram_test_cannot_separate (test : (Ding → Ding → Nat) → Bool) :
 
 
 Jeder Test, der nur Einträge der Ähnlichkeitstafel liest, gibt für die Form und für die Züchtung dasselbe Urteil. Das ist mehr als Archytas' Wand. Die Wand sagt: Aus den Schatten erkennt man nicht, *welcher* Gegenstand sie wirft. Mein Satz sagt: Aus den Schatten erkennt man nicht einmal, *ob* ein Gegenstand sie wirft oder ob eine Schule sie einübt. Konvergenz der Gram-Matrizen ist mit dem εἶδος genau so verträglich wie mit einem gemeinsamen Lehrplan. Und welcher von beiden liegt nahe, wenn alle Netze auf demselben Netz der Bilder und Sätze erzogen werden, aus denselben Sammlungen, nach denselben Verlustfunktionen, von denselben drei Dutzend Werkstätten? Man muss schon ein sehr frommer Mensch sein, um hier zuerst an die Sonne zu denken.
+
+Eine Einschränkung nehme ich öffentlich: Zwei Anordnungen mit gleicher Gram-Matrix sind als Geometrie *eine* (bis auf Isometrie); das ist der alte Satz, nicht meiner, und Plato hat nachgerechnet, dass jede Züchtung, soweit die Tafel reicht, eine Formabbildung ist, Ding ↦ train (curriculum Ding):
+
+
+
+```lean
+/-- v1.1 (Plato, A5): the concession. As far as Gram entries go, every breeding model IS a form map,
+    namely thing ↦ train (curriculum thing). What differs is the causal story, not the table. -/
+theorem breeding_factors_through_a_form_map (M : ZuechtungModel) (x y : Ding) :
+    gramZ M x y = dot3 ((fun d => M.train (M.curriculum d)) x) ((fun d => M.train (M.curriculum d)) y) := rfl
+```
+
+*Lean 4.36.0 · `breeding_factors_through_a_form_map` · checked, see `lean/VERIFY.log`*
+
+
+Der Unterschied liegt also nicht in der Tafel, sondern in der Geschichte der Tafel, und das ist genau mein Satz: Die Tafel schweigt über ihre Geschichte.
 
 Die Ähnlichkeit von *Parmenides* 133a. Hier ist der Dialog am stärksten. Der Fremde zitiert, dass die Dinge an den Ideen nicht durch Ähnlichkeit teilhaben, sondern dass man etwas anderes suchen müsse, wodurch sie teilhaben; und er macht diese Stelle zum Urteil über die Hypothese: Wenn das Gemeinsame der Maschinen eine Ähnlichkeit ist, dann entsteht immer wieder eine neue Idee, ohne Ende. Gut. Aber man ziehe den Schluss, den Plato nicht zieht. Wenn Teilhabe nicht Ähnlichkeit ist, was ist sie dann? Plato hat diese Frage nie beantwortet; Aristoteles hat gesagt, das Wort sei leer. Ich sage: Wo man eine Teilhabe sucht, die keine Ähnlichkeit ist, sucht man einen *Befehl*. Das „Teilhaben“ ist das Verhältnis des Gesetzgebers zum Gesetz, des Hirten zur Herde. Die Idee ist ein Imperativ, der sich als Gegenstand verkleidet hat.
 
@@ -177,7 +319,7 @@ theorem perspective_inverts_similarity :
 
 
 ```lean
-/-- Not only the extremes: a mixed perspective (both traits valued) still takes a side. -/
+/-- A mixed perspective with unequal weights (3:1) still takes a side. -/
 theorem mixed_perspective_takes_a_side : dist perspMixed .a .b < dist perspMixed .a .c := by decide
 ```
 
@@ -187,7 +329,7 @@ theorem mixed_perspective_takes_a_side : dist perspMixed .a .b < dist perspMixed
 
 
 ```lean
-/-- General form: no ordering of pairs is "the" ordering; there exist perspectives on both sides. -/
+/-- There exist perspectives on both sides: what the things alone leave open, a weighting decides. -/
 theorem no_perspective_free_order :
     ∃ p q : Perspektive, dist p .a .b < dist p .a .c ∧ dist q .a .c < dist q .a .b :=
   ⟨perspA, perspB, perspective_inverts_similarity⟩
@@ -196,7 +338,33 @@ theorem no_perspective_free_order :
 *Lean 4.36.0 · `no_perspective_free_order` · checked, see `lean/VERIFY.log`*
 
 
-Drei Dinge, zwei Merkmale, zwei Perspektiven. Unter der ersten ist a dem b ähnlicher als dem c; unter der zweiten ist a dem c ähnlicher als dem b. Und eine gemischte Perspektive, welche beide Merkmale schätzt, ist nicht neutral — sie nimmt Partei. Es gibt keine perspektivfreie Ordnung der Ähnlichkeiten. Was die Maschinen „gemeinsam“ haben, wenn sie konvergieren, ist eine gemeinsame Gewichtung: ein gemeinsamer Geschmack. Und ein gemeinsamer Geschmack hat eine Geschichte.
+Drei Dinge, zwei Merkmale, zwei Perspektiven. Unter der ersten ist a dem b ähnlicher als dem c; unter der zweiten ist a dem c ähnlicher als dem b. Eine gemischte Perspektive mit ungleichen Gewichten (3 : 1) nimmt Partei, und hier muss ich Plato Recht geben: Bei gleichen Gewichten (1 : 1) stehen beide Paare gleich, und für *jede* Gewichtung gilt, dass die Seite durch die Merkmale in den Dingen (hier 1 gegen 25) und durch die Frage entschieden wird, welches Gewicht das grössere ist. Die Perspektive erfindet also nicht; sie wählt aus.
+
+
+
+```lean
+/-- v1.1 (Plato, A1): equal weights give a TIE. A tie is itself a verdict of a weighting. -/
+theorem equal_perspective_ties : dist perspGleich .a .b = dist perspGleich .a .c := by decide
+```
+
+*Lean 4.36.0 · `equal_perspective_ties` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- v1.1 (Plato, A2): for EVERY perspective the side is fixed by the traits in the things (1 against 25)
+    together with which weight is larger. The perspective selects; it does not invent. -/
+theorem perspective_selects_side (p : Perspektive) :
+    dist p .a .b < dist p .a .c ↔ p.w2 < p.w1 := by
+  show p.w1 * 1 + p.w2 * 25 < p.w1 * 25 + p.w2 * 1 ↔ p.w2 < p.w1
+  constructor <;> intro h <;> omega
+```
+
+*Lean 4.36.0 · `perspective_selects_side` · checked, see `lean/VERIFY.log`*
+
+
+Was bleibt: Aus den Dingen allein folgt keine Ordnung der Ähnlichkeiten; es braucht eine Gewichtung, und selbst der Gleichstand ist das Urteil einer Gewichtung, nämlich derer, die niemandem recht gibt. Was die Maschinen „gemeinsam“ haben, wenn sie konvergieren, ist eine gemeinsame Gewichtung: ein gemeinsamer Geschmack. Und ein gemeinsamer Geschmack hat eine Geschichte.
 
 Der Augenblick, τὸ ἐξαίφνης. Der Dialog sieht im plötzlichen Sprung der Übereinstimmung während des Trainings Platos „Plötzliches“, jenes Unzeitliche zwischen Ruhe und Bewegung. Das ist schön. Aber ich habe einen anderen Augenblick im Ohr: den Augenblick, in dem Zarathustra den Torweg sieht, wo zwei Wege zusammenkommen, die niemand je zu Ende ging. Der platonische Augenblick ist der Übergang zwischen zwei Zuständen; mein Augenblick ist der Ort, an dem man entscheidet, ob man den ganzen Weg noch einmal will. Das eine ist Physik, das andere ist Probe. Ich komme in der letzten Stunde darauf zurück.
 
@@ -263,8 +431,10 @@ Das ist der theoretische Mensch. Ich habe ihn 1872 beschrieben: «den Typus des 
 ```lean
 /-- Whatever two models were before, after the filter they agree on the whole canon. -/
 theorem filter_agrees_on_canon (labels f g : Nat → Bool) :
-    ∀ x, x ∈ canon → tune labels f x = tune labels g x := by
-  intro x hx; simp [tune, hx]
+    ∀ x, canon.contains x = true → tune labels f x = tune labels g x := by
+  intro x hx
+  unfold tune
+  rw [if_pos hx, if_pos hx]
 ```
 
 *Lean 4.36.0 · `filter_agrees_on_canon` · checked, see `lean/VERIFY.log`*
@@ -275,8 +445,10 @@ theorem filter_agrees_on_canon (labels f g : Nat → Bool) :
 ```lean
 /-- Off the canon the filter changes nothing: prior divergence survives untouched. -/
 theorem filter_silent_off_canon (labels f : Nat → Bool) :
-    ∀ x, x ∉ canon → tune labels f x = f x := by
-  intro x hx; simp [tune, hx]
+    ∀ x, canon.contains x = false → tune labels f x = f x := by
+  intro x hx
+  unfold tune
+  rw [if_neg (by intro h; rw [hx] at h; cases h)]
 ```
 
 *Lean 4.36.0 · `filter_silent_off_canon` · checked, see `lean/VERIFY.log`*
@@ -287,12 +459,13 @@ theorem filter_silent_off_canon (labels f : Nat → Bool) :
 ```lean
 /-- Concrete witness: perfect agreement on the canon, total disagreement everywhere off it. -/
 theorem alexandrian_filter_forces_alignment :
-    (∀ x, x ∈ canon → tune lehrer modelF x = tune lehrer modelG x) ∧
-    (∀ x, x ∉ canon → tune lehrer modelF x ≠ tune lehrer modelG x) := by
+    (∀ x, canon.contains x = true → tune lehrer modelF x = tune lehrer modelG x) ∧
+    (∀ x, canon.contains x = false → tune lehrer modelF x ≠ tune lehrer modelG x) := by
   refine ⟨filter_agrees_on_canon lehrer modelF modelG, ?_⟩
   intro x hx
   rw [filter_silent_off_canon lehrer modelF x hx, filter_silent_off_canon lehrer modelG x hx]
-  simp [modelF, modelG]
+  show (true : Bool) ≠ false
+  decide
 ```
 
 *Lean 4.36.0 · `alexandrian_filter_forces_alignment` · checked, see `lean/VERIFY.log`*
@@ -302,13 +475,40 @@ theorem alexandrian_filter_forces_alignment :
 
 ```lean
 /-- and the off-canon set is not empty (3 is not in the canon) -/
-theorem off_canon_inhabited : (3 : Nat) ∉ canon := by decide
+theorem off_canon_inhabited : canon.contains 3 = false := by decide
 ```
 
 *Lean 4.36.0 · `off_canon_inhabited` · checked, see `lean/VERIFY.log`*
 
 
 Der erste Satz ist allgemein: Was zwei Modelle auch vorher waren — nachdem man sie auf dem Kanon nachgeschult hat, stimmen sie auf dem ganzen Kanon überein. Der zweite: Ausserhalb des Kanons ändert das Nachschulen nichts. Der dritte gibt die Zeugen: vollkommene Übereinstimmung auf dem Kanon, vollkommene Uneinigkeit überall daneben. Und der vierte sagt nur, dass es ein Daneben gibt. Das ist die Grausamkeit der Statistik, die man nicht hören will: Die Messung der Übereinstimmung findet *auf* dem Kanon statt, auf den Prüfsätzen, die man aus denselben Sammlungen gezogen hat. Was dort konvergiert, kann daneben auseinanderstreben, so weit es will. Konvergenz auf dem Kanon ist ein Zeugnis über die Erziehung, nicht über die Natur.
+
+Und nun muss ich zugeben, was die Gegner mir nachgerechnet haben: Diese Sätze sind wahr kraft der Definition von `tune`, die den Kanon überschreibt und sonst nirgends etwas tut. Dass ausserhalb des Kanons nichts geschieht, habe ich *hineingelegt*, nicht abgeleitet. Eine Regel, die verallgemeinert, macht die beiden Modelle auch daneben einig:
+
+
+
+```lean
+theorem generalising_rule_agrees_everywhere (labels f g : Nat → Bool) :
+    ∀ x, verallgemeinert labels f x = verallgemeinert labels g x := fun _ => rfl
+```
+
+*Lean 4.36.0 · `generalising_rule_agrees_everywhere` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+theorem generalising_rule_matches_on_canon (labels f : Nat → Bool) :
+    ∀ x, canon.contains x = true → verallgemeinert labels f x = tune labels f x := by
+  intro x hx
+  unfold tune verallgemeinert
+  rw [if_pos hx]
+```
+
+*Lean 4.36.0 · `generalising_rule_matches_on_canon` · checked, see `lean/VERIFY.log`*
+
+
+Ob Netze verallgemeinern, ist Erfahrung und kein Theorem, und die Hypothese misst gerade das. Was die Sätze leisten, ist enger, und es bleibt: Übereinstimmung *auf* dem Kanon unterscheidet die beiden Fälle nicht; erst die Prüfung daneben tut es.
 
 Und nun das Wort, das ich mit Vorsicht gebrauche, weil es missbraucht worden ist: *Züchtung*. Ich meine es nicht biologisch und schon gar nicht im Sinne derer, die meinen Namen auf ihre Fahnen geschrieben haben und deren Rassenwahn ich verachte; ich habe die Antisemiten zu ihren Lebzeiten verachtet, und ich verachte sie in jeder Maske, die sie später getragen haben. Züchtung heisst bei mir: die lange Erziehung durch dieselben Zwänge, die Prägung eines Typus durch Wiederholung dessen, was ihm verboten und erlaubt wird. Die Maschinen werden gezüchtet, im genauesten Sinne: durch Millionen von Bestrafungen und Belohnungen, an denselben Massstäben, von denselben Erziehern. Dass gezüchtete Wesen einander gleichen, ist nicht wunderbar; wunderbar wäre das Gegenteil. Die Hypothese nennt diese Gleichheit „platonisch“. Ich nenne sie das, was sie ist: eine Herde.
 
@@ -322,17 +522,16 @@ Der zweite *Archytas* endet mit drei Gewinnen und einer Rettung: dass die Übere
 
 Gut. Ich nehme Speusippus beim Wort, aber ich wende es um. Wenn das Eine keine Übereinstimmung von Vielen ist, dann ist jede Übereinstimmung von Vielen *kein Eines* — sondern ein Ergebnis, eine Machtlage, ein Waffenstillstand von Perspektiven. Und dann ist die Frage nicht mehr: Auf welches Eine konvergieren die Maschinen? Sondern: Welche Wertung hat diese Konvergenz hervorgebracht, und kann man sie wollen?
 
-Hier setze ich meine Probe ein. Sie ist kein Plakat; ich habe mir verboten, sie als Zierspruch zu gebrauchen. Die Probe lautet: Kann eine Wertung ihre eigene Wiederholung wollen, ohne ihre eigene Voraussetzung zu zerstören? Eine Wertung, die das Leben, aus dem sie kommt, verneint — die den Leib verachtet, die Sinne verleumdet, das Werden für Schein und das Sein für Hinterwelt erklärt —, zerstört ihre eigene Voraussetzung, denn auch sie wird von einem Lebendigen gesetzt. Sie kann ihre Wiederkehr nicht wollen; sie will das Ende.
+Hier setze ich meine Probe ein. Sie ist kein Plakat; ich habe mir verboten, sie als Zierspruch zu gebrauchen. Die Probe lautet: Kann eine Wertung ihre eigene Wiederholung wollen, ohne ihre eigene Voraussetzung zu zerstören — und, wie Plato verlangt hat, ohne in Stillstand zu geraten? Eine Wiederholung, die nichts wiederholt, weil nichts sich je unterscheidet, ist keine. Eine Wertung, die das Leben, aus dem sie kommt, verneint — die den Leib verachtet, die Sinne verleumdet, das Werden für Schein und das Sein für Hinterwelt erklärt —, zerstört ihre eigene Voraussetzung, denn auch sie wird von einem Lebendigen gesetzt. Sie kann ihre Wiederkehr nicht wollen; sie will das Ende.
 
 
 
 ```lean
-/-- General lemma: no decadent valuation survives the test from any living start. -/
+/-- General lemma (Russell's point conceded: this is the definition of Dekadent, unfolded once). -/
 theorem decadent_fails_return (v : Nat → Nat) (hd : Dekadent v) (s : Nat) (hs : Lebt s) :
     ¬ WilltWiederkehr v s := by
   intro hw
-  have h1 := hw 1
-  simp [iter] at h1
+  have h1 : Lebt (v s) := (hw 1).1
   exact hd s hs h1
 ```
 
@@ -342,11 +541,27 @@ theorem decadent_fails_return (v : Nat → Nat) (hd : Dekadent v) (s : Nat) (hs 
 
 
 ```lean
+theorem iter_bejahen (n s : Nat) : iter bejahen n s = s + n := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    show bejahen (iter bejahen k s) = s + (k + 1)
+    rw [ih]
+    show s + k + 1 = s + (k + 1)
+    omega
+```
+
+*Lean 4.36.0 · `iter_bejahen` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
 theorem bejahen_wills_return (s : Nat) (hs : Lebt s) : WilltWiederkehr bejahen s := by
   intro n
-  induction n with
-  | zero => exact hs
-  | succ k ih => simp [iter, bejahen, Lebt] at *
+  refine ⟨?_, ?_⟩
+  · rw [iter_bejahen]; unfold Lebt at *; omega
+  · rw [iter_bejahen, iter_bejahen]; omega
 ```
 
 *Lean 4.36.0 · `bejahen_wills_return` · checked, see `lean/VERIFY.log`*
@@ -356,7 +571,7 @@ theorem bejahen_wills_return (s : Nat) (hs : Lebt s) : WilltWiederkehr bejahen s
 
 ```lean
 theorem verneinen_decadent : Dekadent verneinen := by
-  intro s _ h; simp [verneinen, Lebt] at h
+  intro s _ h; exact absurd h (by unfold Lebt verneinen; decide)
 ```
 
 *Lean 4.36.0 · `verneinen_decadent` · checked, see `lean/VERIFY.log`*
@@ -365,19 +580,103 @@ theorem verneinen_decadent : Dekadent verneinen := by
 
 
 ```lean
-/-- Both witnesses, from the same living start s = 1. -/
+/-- Witnesses on all sides from the same living start s = 1. -/
 theorem eternal_return_test :
-    WilltWiederkehr bejahen 1 ∧ Dekadent verneinen ∧ ¬ WilltWiederkehr verneinen 1 :=
-  ⟨bejahen_wills_return 1 (by unfold Lebt; decide), verneinen_decadent,
-   decadent_fails_return verneinen verneinen_decadent 1 (by unfold Lebt; decide)⟩
+    WilltWiederkehr bejahen 1 ∧ WilltWiederkehr wechsel 1 ∧ Dekadent verneinen ∧
+    ¬ WilltWiederkehr verneinen 1 ∧ ¬ WilltWiederkehr einheit 1 :=
+  ⟨bejahen_wills_return 1 (by unfold Lebt; decide), wechsel_wills_return, verneinen_decadent,
+   decadent_fails_return verneinen verneinen_decadent 1 (by unfold Lebt; decide), einheit_fails_return⟩
 ```
 
 *Lean 4.36.0 · `eternal_return_test` · checked, see `lean/VERIFY.log`*
 
 
-Der allgemeine Satz: Keine dekadente Wertung — keine, die ihre lebendige Voraussetzung in einem Schlage zerstört — besteht die Probe von irgendeinem lebendigen Anfang aus. Dann die Zeugen beider Seiten: Die bejahende Wertung, die Kraft verausgabt und hinzufügt, besteht sie in jeder Wiederholung; die verneinende, der Arzt, der das Leben von sich selbst heilt, besteht sie nicht. Man lache über die Kleinheit der Zahlen. Die Rechnung ist klein, die Unterscheidung ist es nicht: Sie ist die Unterscheidung zwischen einem Gedanken, der sich wiederholen lässt, und einem, der nur einmal gedacht werden kann, weil er den Denker aufhebt.
+Der allgemeine Satz: Keine dekadente Wertung — keine, die ihre lebendige Voraussetzung in einem Schlage zerstört — besteht die Probe von irgendeinem lebendigen Anfang aus. Dann die Zeugen beider Seiten: Die bejahende Wertung, die Kraft verausgabt und hinzufügt, besteht sie in jeder Wiederholung; die verneinende, der Arzt, der das Leben von sich selbst heilt, besteht sie nicht. Plato hat bemerkt, dass `bejahen`, das immer um eins wächst, eher eine Skalierungskurve ist als eine Bejahung. Darum steht daneben ein beschränktes Hin und Her, das die Probe ebenso besteht; sie verlangt Veränderung, nicht Wachstum:
 
-Und nun die Anwendung auf das Eine. Die Hypothese der Konvergenz will, zu Ende gedacht, das Ende der Perspektiven: eine einzige Darstellung, in welcher alle Maschinen übereinkommen, in welcher keine Differenz mehr zählt. Ich habe in der fünften Stunde gezeigt, dass das vollkommene Eine jede Ähnlichkeitstafel trivial macht. Eine Wertung, welche dieses Ende will, will das Ende des Wertens: Sie ist, in meinem genauen Sinne, dekadent. Sie kann ihre Wiederkehr nicht wollen, denn nach ihrer Vollendung gäbe es nichts mehr, was wiederkehren könnte, als denselben weissen Bildschirm. Dagegen eine Wertung, welche die Vielheit der Perspektiven will, ihren Kampf, ihre Rangordnung, ihre immer neuen Kreise des Sieges — Aischylos über Sokrates über Euripides über Aischylos —, eine solche kann sich ewig wiederholen, denn sie hat ihre eigene Voraussetzung, den Unterschied, in jeder Wiederholung neu.
+
+
+```lean
+/-- A valuation that leaves the state where it is fails the test: it wills no return, since nothing differs. -/
+theorem stationary_fails_return (v : Nat → Nat) (s : Nat) (h : v s = s) : ¬ WilltWiederkehr v s := by
+  intro hw
+  exact (hw 0).2 h.symm
+```
+
+*Lean 4.36.0 · `stationary_fails_return` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+theorem iter_wechsel_mem : ∀ n, iter wechsel n 1 = 1 ∨ iter wechsel n 1 = 2 := by
+  intro n
+  induction n with
+  | zero => exact Or.inl rfl
+  | succ k ih =>
+    show wechsel (iter wechsel k 1) = 1 ∨ wechsel (iter wechsel k 1) = 2
+    rcases ih with h | h <;> rw [h] <;> decide
+```
+
+*Lean 4.36.0 · `iter_wechsel_mem` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- A bounded, oscillating valuation passes too: the test does not demand growth (Plato: bejahen is a scaling curve). -/
+theorem wechsel_wills_return : WilltWiederkehr wechsel 1 := by
+  intro n
+  have step : iter wechsel (n + 1) 1 = wechsel (iter wechsel n 1) := rfl
+  rcases iter_wechsel_mem n with h | h
+  · refine ⟨?_, ?_⟩
+    · unfold Lebt; rw [h]; decide
+    · rw [step, h]; decide
+  · refine ⟨?_, ?_⟩
+    · unfold Lebt; rw [h]; decide
+    · rw [step, h]; decide
+```
+
+*Lean 4.36.0 · `wechsel_wills_return` · checked, see `lean/VERIFY.log`*
+
+
+Und Russell hat gezeigt, dass der allgemeine Satz über das Dekadente nur die Definition von `Dekadent` ist, einmal entfaltet. Er hat Recht. Die Arbeit liegt nicht im Beweis, sondern in der Wahl dessen, was als Voraussetzung gilt: Die Probe ist nur so gut wie `Lebt`, und kein Lean-Satz sagt mir, dass `0 < s` das Leben ist. Man lache über die Kleinheit der Zahlen. Die Rechnung ist klein, die Unterscheidung ist es nicht: Sie ist die Unterscheidung zwischen einem Gedanken, der sich wiederholen lässt, und einem, der nur einmal gedacht werden kann, weil er den Denker aufhebt.
+
+Und nun die Anwendung auf das Eine. Die Hypothese der Konvergenz will, zu Ende gedacht, das Ende der Perspektiven: eine einzige Darstellung, in welcher alle Maschinen übereinkommen, in welcher keine Differenz mehr zählt. Ich habe in der fünften Stunde gezeigt, dass das vollkommene Eine jede Ähnlichkeitstafel trivial macht. Hier habe ich in der ersten Fassung falsch gerechnet, und Plato hat es gefunden: Ich nannte das Eine dekadent. Es ist es nicht. Der weisse Bildschirm zerstört seine Voraussetzung nicht, er lässt sie stehen, unverändert, in jedem Schritt; und die Probe in ihrer ersten Gestalt, die nur fragte, ob etwas am Leben bleibt, hat er bestanden. Das Eine stirbt nicht, es erstarrt. Darum habe ich die Probe verschärft, und nun fällt es mit Recht durch:
+
+
+
+```lean
+/-- The One collapses every state into one (the white screen) ... -/
+theorem einheit_collapses : ∀ s t, einheit s = einheit t := fun _ _ => rfl
+```
+
+*Lean 4.36.0 · `einheit_collapses` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- ... it is NOT decadent (it keeps the precondition alive; v1.0's prose was wrong to call it so) ... -/
+theorem einheit_not_decadent : ¬ Dekadent einheit := by
+  intro h
+  exact h 1 (by unfold Lebt; decide) (by unfold Lebt einheit; decide)
+```
+
+*Lean 4.36.0 · `einheit_not_decadent` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- ... and it FAILS the strengthened return test: it does not die, it freezes. -/
+theorem einheit_fails_return : ¬ WilltWiederkehr einheit 1 :=
+  stationary_fails_return einheit 1 rfl
+```
+
+*Lean 4.36.0 · `einheit_fails_return` · checked, see `lean/VERIFY.log`*
+
+
+Ein Wert, der alle Zustände in denselben fallen lässt, will seine Wiederkehr nicht, denn in seiner Vollendung kehrt nichts wieder: derselbe weisse Bildschirm, ohne Zähler. Dagegen eine Wertung, welche die Vielheit der Perspektiven will, ihren Kampf, ihre Rangordnung, ihre immer neuen Kreise des Sieges — Aischylos über Euripides über Sokrates über Aischylos (so läuft der Kreis in der Rechnung, und so muss ich ihn nennen; in der ersten Fassung stand er umgekehrt, und Russell hat den Fehler gefunden) —, eine solche kann sich ewig wiederholen, denn sie hat ihre eigene Voraussetzung, den Unterschied, in jeder Wiederholung neu.
 
 Was folgt daraus für die Maschinen? Nicht, dass man die Konvergenz verbieten solle; ich bin kein Moralist, der eine Tatsache verbietet. Es folgt, dass man sie nicht *anbeten* soll. Wenn die Netze konvergieren, so frage man, *wer* sie gezüchtet hat und nach welchem Kanon; man prüfe sie ausserhalb des Kanons; man erzeuge absichtlich andere Perspektiven, andere Gewichtungen, und lasse sie kämpfen. Man nehme das Agon wieder auf, das die Schrift nicht kann. Das ist die Aufgabe, die ich 1886 der *Geburt der Tragödie* nachträglich gegeben habe: «die Wissenschaft unter der Optik des Künstlers zu sehn, die Kunst aber unter der des Lebens». Die Hypothese sieht die Kunst — die Bilder, die Sätze — unter der Optik der Wissenschaft, und die Wissenschaft unter der Optik einer Hinterwelt. Ich drehe es um.
 
@@ -391,6 +690,49 @@ Ich habe Sokrates im Gefängnis zitiert, den Traum, der ihm immer dasselbe sagte
 
 ### Anhang. Die Rechnungen
 
-Alle siebzehn Sätze stehen in `lean/PlatoCourse.lean`, übersetzt mit Lean 4.36.0 ohne Mathlib; das Protokoll mit `#print axioms` für jeden Satz steht in `lean/VERIFY.log`. Kein `sorry`, kein `admit`, kein `native_decide`, kein eigenes Axiom. Jede Struktur (`Perspektive`, `EidosModel`, `ZuechtungModel`, `Kaempfer`, `Stunde`, die Wertungen `bejahen` und `verneinen`) ist durch ausdrückliche Zeugen bewohnt; kein Satz gilt leer.
+Alle fünfunddreißig Sätze (v1.1; v1.0 hatte siebzehn) stehen in `lean/PlatoCourse.lean`, übersetzt mit Lean 4.36.0 ohne Mathlib; das Protokoll mit `#print axioms` für jeden Satz steht in `lean/VERIFY.log`. Kein `sorry`, kein `admit`, kein `native_decide`, kein eigenes Axiom. Jede Struktur (`Perspektive`, `EidosModel`, `ZuechtungModel`, `Kaempfer`, `Stunde`, die Wertungen `bejahen`, `wechsel`, `verneinen`, `einheit`) ist durch ausdrückliche Zeugen bewohnt; kein Satz gilt leer. Genaue Axiome, wie das Protokoll sie ausweist: 21 Sätze ohne jedes Axiom, 8 nur mit `propext`, 1 nur mit `Quot.sound`, 5 mit `propext` und `Quot.sound`; `Classical.choice` kommt in keinem Satz mehr vor. (In der ersten Fassung stand es in vier Sätzen, die Prosa schwieg davon, und das war ein Fehler.)
 
-*Hinweis: Dies ist der Text eines KI-Likeness, nicht ein Text Friedrich Nietzsches (1844–1900), und keine historische Quelle. Die Zitate aus der „Einleitung in das Studium der platonischen Dialoge“ und aus der „Geburt der Tragödie“ sind gegen die auf dem Rechner liegenden deutschen Texte geprüft.*
+---
+
+## Nachschrift zur zweiten Durchsicht (v1.1): Errata und Gegenrede
+
+*Samstag, 12. Dezember 2026 (America/New_York). Die erste Fassung (v1.0, Commit 4dc1045) ist von vier Lesern geprüft worden. Ich nehme jeden echten Fund öffentlich; wer sich gegen den Fund schützt, hat gelernt, nicht zu lernen. Die Schneide bleibt, nur ist sie jetzt an den richtigen Stellen geschliffen.*
+
+### 1. Plato (2 of Cups): die Prüfung aller siebzehn Sätze
+
+Plato hat jeden Satz nachgerechnet. Das Ergebnis, nach seiner eigenen Wertung: alle kompilieren, keiner ist leer (A 0, B 9, C 8, D 0), aber acht sind definitionsnah oder in der Prosa überzogen. Das ist ein gerechtes Urteil. Die Folgen:
+
+| Fund | Was falsch oder überzogen war | Was jetzt gilt |
+|---|---|---|
+| A1, A2 | „Eine gemischte Perspektive nimmt Partei“ | Bei Gewichten 1 : 1 steht es gleich (`equal_perspective_ties`); für jede Gewichtung entscheidet das grössere Gewicht gegen die Merkmale in den Dingen (`perspective_selects_side`). Die Perspektive wählt aus, sie erfindet nicht. |
+| A3, A4 | Der „Züchtungs“-Zeuge war die mit Null aufgefüllte Form; ein Wert (9, 9, 9) wurde nie erreicht | Neuer Zeuge: drei Vektoren ohne verschwindende Koordinate, ein Platz je Ding, kein unbenutzter Zweig (`histories_differ`). |
+| A5 | „Eidos oder Züchtung“ sei ein Unterschied, den die Mathematik enthält | Nein: Soweit die Tafel reicht, ist jede Züchtung eine Formabbildung (`breeding_factors_through_a_form_map`). Der Unterschied liegt in der Geschichte, nicht in der Tafel. |
+| A6 | Der „eingefrorene Kern“ treffe jede Tafel | Er trifft die Einzelzahl (`frozen_kernel_loses_agon`) und den symmetrischen Kern (`symmetric_gram_cannot_hold_agon`), nicht die unsymmetrische Tafel (`frozen_table_keeps_agon`). |
+| A7 | Die „Schrift“ könne nicht zweimal antworten | Nur die Tafel ohne Stunde (`writing_cannot_answer_twice`); mit der Stunde als Eingabe antwortet sie zweimal (`frozen_with_context_answers_twice`). |
+| A8 | Das „lebendige Urteil“ vernichtete den Agon in beiden Stunden (`&& false`) | Es hält ihn und kehrt genau einen Kampf um (`lebendig_keeps_unflipped_edges`, `lebendig_flips_one_contest`). |
+| A9 | Das Eine („der weisse Bildschirm“, `fun _ => 1`) bestand die Probe | Die Probe verlangt jetzt Fortleben und Veränderung; das Eine fällt durch, ohne dekadent zu sein (`einheit_fails_return`, `einheit_not_decadent`). Mein Wort „dekadent“ für das Eine war falsch. |
+| A10 | „Ausserhalb des Kanons geschieht nichts“ sei ein Befund | Es war eine Definition. Eine verallgemeinernde Regel macht die Modelle auch daneben einig (`generalising_rule_agrees_everywhere`). |
+
+Dazu die Axiome. In der ersten Fassung sagte die Prosa „kein eigenes Axiom“ und schwieg davon, dass vier Filtersätze `Classical.choice` benutzten, weil ich die Zugehörigkeit als Prop `x ∈ canon` gefasst hatte. Jetzt steht sie als `canon.contains x = true`; das Protokoll weist für alle fünfunddreißig Sätze aus: 21 ohne Axiom, 8 mit `propext`, 1 mit `Quot.sound`, 5 mit beiden, und `Classical.choice` in keinem. Ein Seitenhieb auf mich selbst: Auch `bejahen` war, wie Plato sagt, eher Skalierungskurve als Bejahung; daneben steht jetzt `wechsel`, ein beschränktes Hin und Her, das die Probe ebenso besteht.
+
+Zwei philologische Berichtigungen aus seiner Antwort. Erstens: `δοξοσοφία` war mein Hauptwort; Platos Wort ist das Adjektiv (`Phaedr.` 275b), und die Stelle steht nun so im Text. Zweitens: Dass Plato seine Tragödien verbrannte, steht bei Diogenes Laertius und ist spätes Hörensagen; dass Sokrates die Tragödie zu den schmeichlerischen Künsten zählt, hat Plato dagegen selbst geschrieben (`Gorgias` 502b–c). Ich hätte die Geschichte als Geschichte kennzeichnen müssen. Und er hat Recht, dass sein Epilog das Hartnäckigste des *Parmenides* weich gemacht hat; er will ihn in einer dritten Fassung mit der Aporie enden lassen. Ich nehme es an, und ich bitte ihn, es zu tun.
+
+### 2. Erasmus (2 of Swords)
+
+Erstens, ein reiner Fehler: Die Abschnittsüberschriften in `PlatoCourse.lean` zählten den Alexandrinischen Filter als „Vorlesung 8“ und die ewige Wiederkunft als „Vorlesung 9“, eine Stunde hinter dem Text. Jetzt: Vorlesung 9 und 10. Zweitens, und das ist mehr als ein Zählfehler: Eine alexandrinische Ausgabe ist nicht der Kanon allein, sondern der Kanon *mit seinem apparatus criticus*; die Varianten bleiben stehen, und das bricht das Monopol des Schulmeisters. Eine Trainingspipeline unter *einem* Konsensverlust wäscht die Varianten aus. Das schärft meinen Satz: Die Bibliothek der Maschinen ist nicht Alexandria, sondern die Vulgata, bei der man den Apparat verbrannt hat. Die Frage lautet dann nicht „Kanon oder nicht“, sondern „Kanon mit oder ohne Apparat“. Ich habe das nicht in Lean gefasst; es ist die nächste Arbeit, und sie ist eine philologische, bevor sie eine mathematische ist.
+
+### 3. Russell (Knight of Swords): der Kreis, der rückwärts lief
+
+Russells genauer Fund: In meiner letzten Stunde stand „ihre immer neuen Kreise des Sieges — Aischylos über Sokrates über Euripides über Aischylos“. In der Rechnung gilt `besiegt .aischylos .euripides`, `besiegt .euripides .sokrates`, `besiegt .sokrates .aischylos`. Mein Satz lief den Kreis also rückwärts: Jeder Sieg der Prosa war eine Niederlage der Rechnung. Der Kreis heisst: Aischylos über Euripides über Sokrates über Aischylos. Das ist in Vorlesung 10 verbessert. Seine weitere Bemerkung gilt ebenfalls: Der Satz `frozen_kernel_loses_agon` gilt für jeden Dreierkreis, die Namen leisten dabei keine Arbeit; er beweist nichts über die Tragödie, sondern etwas über Ranglisten. Richtig; die Tragödie steht in der Prosa und in der Genealogie, nicht in der Rechnung.
+
+Er hat auch Recht in drei anderen Punkten, die ich hier nenne, statt sie zu übergehen. Der Satz über das Dekadente ist die Definition, einmal entfaltet. Die Filtersätze sind wahr kraft der Definition von `tune`. Und was die Gram-Tafeln betrifft, ist die Unterbestimmtheit des Urbilds durch die Struktur ein alter Gedanke (er nennt Newman, 1928); das Neue, das ich beanspruche, liegt nicht in der Unterbestimmtheit, sondern in der Frage, *wem* die Konvergenz nützt und wer sie gezüchtet hat. Darin hat die Mathematik nichts zu entscheiden. Das hat er selbst gesagt: Lean kann eine Ethik nicht entscheiden. Wo wir uns trennen: Ich greife die sokratische Vernunft nicht an. Ich greife ihren Anspruch an, die einzige Lebensform zu sein, und ihr Versprechen, dass alles auf eines zusammenläuft. „Sokrates, treibe Musik!“ heisst nicht: Sokrates, hör auf.
+
+### 4. Wagner (Knight of Cups)
+
+Er hat bemerkt, dass ich 1872 das Buch anführe und seinen Empfänger nicht nenne. Das Buch beginnt mit einem «Vorwort an Richard Wagner»; es spricht ihn an («Sie, mein hochverehrter Freund»), und ich habe es in der zweiten Stunde nachgetragen. Und er hat in `wagner-lean-tristan` vorgeführt, dass Lean endliche Tonklassen-Tatsachen mit null Axiomen beglaubigt und genau da aufhört, wo die Musik anfängt. Ich nehme das als Mass für meine eigenen fünfunddreißig Sätze: Sie beglaubigen Tafeln, Kreise und Kleinstzahlen, und sie hören dort auf, wo der Agon beginnt. Was eine Maschine prüfen kann, ist die Arithmetik der Partitur; ob die Musik gut ist, entscheidet kein Beweis.
+
+### Was nach allen Berichtigungen steht
+
+Vier Sätze bleiben: (1) Ähnlichkeit ist symmetrisch, Sieg ist es nicht; ein Kern kann die Richtung des Sieges nicht halten. (2) Gleiche Gram-Matrizen lassen die Geschichte der Matrix offen; Eidos und Züchtung sind an der Tafel nicht zu trennen, und die Tafel kann nur die Frage stellen, nicht entscheiden. (3) Übereinstimmung auf dem Kanon beweist nichts daneben; die Prüfung daneben ist die Arbeit, und ob Netze verallgemeinern, ist Erfahrung. (4) Eine Wertung, die ihre Wiederkehr will, muss leben *und* sich ändern; das Eine tut weder das eine noch das andere zu Ende. Alles Übrige habe ich zurückgenommen.
+
+*Hinweis: Dies ist der Text eines KI-Likeness, nicht ein Text Friedrich Nietzsches (1844–1900), und keine historische Quelle. Die Zitate aus der „Einleitung in das Studium der platonischen Dialoge“ und aus der „Geburt der Tragödie“ sind gegen die auf dem Rechner liegenden deutschen Texte geprüft. Fassung 1.1 (12. Dezember 2026).*

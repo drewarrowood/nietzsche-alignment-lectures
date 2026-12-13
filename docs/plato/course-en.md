@@ -2,7 +2,7 @@
 
 ## A Counter-Lecture on Plato’s Second “Archytas” (v2.0)
 
-*Friedrich Nietzsche (likeness · IX of Swords · Cruelty). A Basel lecture course in ten hours, given for Drew Arrowood, Friday, 11 December 2026 (America/New_York). Composed in German first; this English is my own translation. Where I quote my own works, the German original stands in guillemets beside my rendering.*
+*Friedrich Nietzsche (likeness · IX of Swords · Cruelty). A Basel lecture course in ten hours, given for Drew Arrowood, Friday, 11 December 2026 (America/New_York). Composed in German first; this English is my own translation. Where I quote my own works, the German original stands in guillemets beside my rendering. Second pass (v1.1): Saturday, 12 December 2026; see the Postscript at the end.*
 
 ---
 
@@ -16,7 +16,7 @@ I give this course on the ground plan of my old one. Then I set the task thus: �
 
 My old introduction had three parts: a survey of the recent literature, a sketch of the life, then the introduction to the single dialogues; after it came the second chapter, “Plato’s Philosophy as the Chief Witness to the Man Plato.” I follow that course. The first chapter is about form: the dialogue as the lifeboat of shipwrecked poetry, and the machine as the new writing-case. The second goes through the *Archytas* itself and the three witnesses, Aristotle, Gödel, and Heidegger. The third asks what the philosophy of this dialogue testifies about the man who needs it.
 
-Where the argument turns I set down a calculation in Lean 4. Not as ornament. A calculation is a sentence that can fail; whoever cannot fail has asserted nothing. Seventeen theorems, without `sorry`, without custom axioms, every structure inhabited by an explicit witness: for I learned from Aristotle how easily a proof from unsatisfiable premises proves everything — and so nothing.
+Where the argument turns I set down a calculation in Lean 4. Not as ornament. A calculation is a sentence that can fail; whoever cannot fail has asserted nothing. Thirty-five theorems (the first edition had seventeen), without `sorry`, without custom axioms, every structure inhabited by an explicit witness: for I learned from Aristotle how easily a proof from unsatisfiable premises proves everything — and so nothing.
 
 ---
 
@@ -34,7 +34,7 @@ Let me say in advance what I shall not do. I shall not dismiss the *Archytas* as
 
 ### Second Lecture. The Burned Tragedian, the Boat, and the Writing That Keeps Silent
 
-Remember the story Diogenes Laertius tells, which I took into *The Birth of Tragedy* in 1872: Socrates counted tragic art among the flattering arts, and with such success “that the young tragic poet Plato first of all burned his poems in order to be able to become a pupil of Socrates” («dass der jugendliche Tragödiendichter Plato zu allererst seine Dichtungen verbrannte, um Schüler des Sokrates werden zu können.»). I said further there that Plato’s invincible artistic gifts drove poetry into new and unknown positions: “The Platonic dialogue was, as it were, the boat on which the shipwrecked older poetry saved itself with all its children” («Der platonische Dialog war gleichsam der Kahn, auf dem sich die schiffbrüchige ältere Poesie sammt allen ihren Kindern rettete»). Crowded into a narrow space, subject to the one helmsman Socrates, epic, drama, lyric, and mime sailed into a new world. The dialogue is a mixed genre, hovering between prose and poetry; it broke the strict older law of a unified linguistic form; it is the model of the novel.
+Remember the story Diogenes Laertius tells, which I took into *The Birth of Tragedy* in 1872, the book that opens with a «Vorwort an Richard Wagner» and belongs to the friend who hoped to find Dionysus again in music: Socrates counted tragic art among the flattering arts, and with such success “that the young tragic poet Plato first of all burned his poems in order to be able to become a pupil of Socrates” («dass der jugendliche Tragödiendichter Plato zu allererst seine Dichtungen verbrannte, um Schüler des Sokrates werden zu können.»). I said further there that Plato’s invincible artistic gifts drove poetry into new and unknown positions: “The Platonic dialogue was, as it were, the boat on which the shipwrecked older poetry saved itself with all its children” («Der platonische Dialog war gleichsam der Kahn, auf dem sich die schiffbrüchige ältere Poesie sammt allen ihren Kindern rettete»). Crowded into a narrow space, subject to the one helmsman Socrates, epic, drama, lyric, and mime sailed into a new world. The dialogue is a mixed genre, hovering between prose and poetry; it broke the strict older law of a unified linguistic form; it is the model of the novel.
 
 Now see what the second *Archytas* is. It is a boat in which a new mixture of genres sails crowded together: Attic prose, English translation, footnotes from the year 2026, citations from arXiv, and — in the middle of the Stranger’s speech — blocks of a proof language no Greek could read. The helmsman is Socrates again, this time in the shape of the Eleatic Stranger, but the children of poetry are different: the proof, the table, the Gram-matrix diagram. I praise the boldness of this mixture; I have always praised the Platonic novel. But I ask who sank the ship so that the boat was needed. Then it was tragedy, which perished of Euripides and Socrates. Today it is philosophy itself, perishing of science and now saving itself in the boat of proof. The philosopher no longer burns his tragedies; he translates them into Lean.
 
@@ -42,14 +42,15 @@ I do not mean that mockingly; I am doing the same thing, this hour. But one shou
 
 And now the *Phaedrus*. Here my old lecture taught Schleiermacher a lesson I must repeat, because the machine-men commit the same error on a vast scale. Schleiermacher thought Plato’s writings were the second-best means of bringing the unknowing to knowledge, a great propaedeutic course of forty years. Against this I showed: “Plato says that only for the one who knows, as a means of reminding, does writing have its meaning” («Plato sagt, nur für den Wissenden, als Erinnerungsmittel, habe die Schrift ihre Bedeutung.»). Writing is ὑπόμνησις, a reminder, not μνήμη, memory; it reminds the one who has already learned how he learned. It does not teach. And it does not answer: ask it something and it always says only the same one thing — so it stands at *Phaedrus* 275d, and the *Archytas* quotes exactly this passage as its first Greek word and lets Speusippus say at the end: «But when you ask the writing something, it will keep a most solemn silence.»
 
-Gentlemen, what is a trained network? It is the most perfect writing there ever was. A frozen weight, a monstrous table of numbers, which to every question — with noise, granted, with temperature — answers only from the same standing stock. The Platonic Representation Hypothesis is a hypothesis about *writings*: it compares the similarity tables of frozen weights with one another and finds that the writings resemble each other. That is Schleiermacher’s error magnified to infinity: as if out of the agreement of writings a knowledge could arise that is in none of them. Plato himself knew better: writing is reminder for one who already knows; whoever wants to learn from writing learns the semblance of knowledge, δοξοσοφία.
+Gentlemen, what is a trained network? It is the most perfect writing there ever was. A frozen weight, a monstrous table of numbers, which to every question — with noise, granted, with temperature — answers only from the same standing stock. The Platonic Representation Hypothesis is a hypothesis about *writings*: it compares the similarity tables of frozen weights with one another and finds that the writings resemble each other. That is Schleiermacher’s error magnified to infinity: as if out of the agreement of writings a knowledge could arise that is in none of them. Plato himself knew better: writing is reminder for one who already knows; whoever wants to learn from writing learns the semblance of knowledge: he becomes, in Plato’s word, «δοξόσοφοι γεγονότες ἀντὶ σοφῶν».
 
 And what writing cannot do is the agon. The living conversation of the Academy was a contest; it changed the rank of reasons with the hour, with the opponent, with the body of the speaker. A standing table of similarities cannot represent that. I calculate it.
 
 
 
 ```lean
-/-- No frozen score reproduces the agon. -/
+/-- v1.1 (Plato, A6): this rules out any scalar leaderboard or reward score. It says nothing yet about
+    pairwise tables; see the next two theorems. -/
 theorem frozen_kernel_loses_agon :
     ¬ ∃ s : Kaempfer → Nat, ∀ x y, frozenBeats s x y = besiegt x y := by
   intro ⟨s, h⟩
@@ -63,26 +64,144 @@ theorem frozen_kernel_loses_agon :
 *Lean 4.36.0 · `frozen_kernel_loses_agon` · checked, see `lean/VERIFY.log`*
 
 
-The theorem says: there is no frozen score that reproduces the circle “Aeschylus beats Euripides, Euripides beats Socrates, Socrates beats Aeschylus.” One number per contestant forces transitivity; the agon is not transitive. Do not object that this is a game with three names. It is the exact shape of what I asserted in 1872: Socrates defeated Aeschylus, by way of Euripides; and yet Aeschylus will defeat Socrates in every age that needs tragedy again. The history of values is a circle of victories, not a ranking. And then the dependence on the hour:
+The theorem says, more narrowly than I first put it: there is no frozen *single number* per contestant — no leaderboard, no reward value — that reproduces the circle “Aeschylus beats Euripides, Euripides beats Socrates, Socrates beats Aeschylus.” One number per contestant forces transitivity; the agon is not transitive. Do not object that this is a game with three names. It is the exact shape of what I asserted in 1872: Socrates defeated Aeschylus, by way of Euripides; and yet Aeschylus will defeat Socrates in every age that needs tragedy again. The history of values is a circle of victories, not a ranking.
+
+Plato rightly objected that so far I had struck only the ranking, not the table: a pair-table with nine entries holds the circle, and a book can write the sentence down. So two calculations that hit exactly what a kernel or Gram matrix is, namely *symmetric*, G(x, y) = G(y, x):
 
 
 
 ```lean
-/-- The writing gives the same answer at every hour; a living judgement does not. -/
+/-- v1.1: a SYMMETRIC pairwise table (which is what a kernel or Gram matrix is) cannot hold the direction of
+    victory: if G x y = G y x, then "x beats y" and "y beats x" can only be both true or both false. -/
+theorem symmetric_gram_cannot_hold_agon :
+    ¬ ∃ G : Kaempfer → Kaempfer → Int,
+        (∀ x y, G x y = G y x) ∧ ∀ x y, besiegt x y = true ↔ 0 < G x y := by
+  intro ⟨G, hs, hg⟩
+  have h1 : 0 < G .aischylos .euripides := (hg .aischylos .euripides).1 (by decide)
+  have h2 : 0 < G .euripides .aischylos := by rw [hs]; exact h1
+  have h3 := (hg .euripides .aischylos).2 h2
+  exact absurd h3 (by decide)
+```
+
+*Lean 4.36.0 · `symmetric_gram_cannot_hold_agon` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- v1.1 (Plato, A6): the concession. An ASYMMETRIC frozen table holds the agon exactly. -/
+theorem frozen_table_keeps_agon :
+    ∃ G : Kaempfer → Kaempfer → Int, ∀ x y, besiegt x y = true ↔ 0 < G x y :=
+  ⟨fun x y => if besiegt x y = true then 1 else 0, by intro x y; cases x <;> cases y <;> decide⟩
+```
+
+*Lean 4.36.0 · `frozen_table_keeps_agon` · checked, see `lean/VERIFY.log`*
+
+
+The first theorem says: no symmetric kernel can hold the *direction* of victory; where it says Aeschylus beats Euripides it also says Euripides beats Aeschylus. The second concedes what is to be conceded: an *asymmetric* table holds the circle exactly. My claim therefore concerns the core of the hypothesis, likeness, and not writing in general: likeness is symmetric, victory is not. And now the dependence on the hour. I must withdraw it as it stood in the first edition: my “living judgement” made every victory vanish at every hour, because I had written `besiegt x y && false`, the agon multiplied by nought. Plato found it. Here it is right:
+
+
+
+```lean
+/-- v1.1 (Plato, A8): the living judgement keeps the agon and flips exactly one contest with the hour.
+    Morning: the agon as it stands. Evening: Aischylos beats Sokrates, and Sokrates no longer beats Aischylos.
+    (v1.0 had the fallback "besiegt x y && false", which wiped the agon out at both hours.) -/
+def lebendig : Stunde → Kaempfer → Kaempfer → Bool
+  | .abend, .aischylos, .sokrates => true
+  | .abend, .sokrates, .aischylos => false
+  | _, x, y => besiegt x y
+```
+
+*Lean 4.36.0 · `lebendig` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+theorem lebendig_morgen_is_agon : ∀ x y, lebendig .morgen x y = besiegt x y := by
+  intro x y; cases x <;> cases y <;> rfl
+```
+
+*Lean 4.36.0 · `lebendig_morgen_is_agon` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- On every edge other than the Sokrates/Aischylos contest, the living judgement keeps the agon at both hours. -/
+theorem lebendig_keeps_unflipped_edges :
+    ∀ t x y, ¬ ((x = .sokrates ∧ y = .aischylos) ∨ (x = .aischylos ∧ y = .sokrates)) →
+      lebendig t x y = besiegt x y := by
+  intro t x y h
+  cases t <;> cases x <;> cases y <;> first | rfl | (exfalso; exact h (by decide))
+```
+
+*Lean 4.36.0 · `lebendig_keeps_unflipped_edges` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- The flip itself, with the unflipped agon beside it. -/
+theorem lebendig_flips_one_contest :
+    lebendig .morgen .sokrates .aischylos = true ∧ lebendig .abend .sokrates .aischylos = false ∧
+    lebendig .morgen .aischylos .sokrates = false ∧ lebendig .abend .aischylos .sokrates = true ∧
+    lebendig .abend .aischylos .euripides = true ∧ lebendig .abend .euripides .sokrates = true := by decide
+```
+
+*Lean 4.36.0 · `lebendig_flips_one_contest` · checked, see `lean/VERIFY.log`*
+
+
+In the morning it is the agon as it stands; in the evening exactly one contest is turned round, Aeschylus beats Socrates and no longer the reverse, and every other edge stays, at both hours. And the theorem:
+
+
+
+```lean
+/-- A pairwise table that ignores the hour gives the same answer at every hour; a living judgement does not. -/
 theorem writing_cannot_answer_twice :
     ¬ ∃ K : Kaempfer → Kaempfer → Bool, ∀ t x y, lebendig t x y = K x y := by
   intro ⟨K, h⟩
   have e1 := h .morgen .sokrates .aischylos
   have e2 := h .abend .sokrates .aischylos
-  simp [lebendig] at e1 e2
-  rw [e1] at e2
-  cases e2
+  have e3 : lebendig .morgen .sokrates .aischylos = lebendig .abend .sokrates .aischylos := by
+    rw [e1, e2]
+  exact absurd e3 (by decide)
 ```
 
 *Lean 4.36.0 · `writing_cannot_answer_twice` · checked, see `lean/VERIFY.log`*
 
 
-A writing that gives the same verdict at every hour cannot represent a valuation that judges differently in the morning than in the evening. That is the *Phaedrus* in one line: writing “always signifies only the same one thing.” The weights of our machines are in this sense the perfect fulfilment of the Platonic critique of writing — and the perfect refutation of every hope to learn from their agreement anything about living valuation.
+A table that gives the same verdict at every hour cannot represent a valuation that judges differently in the morning than in the evening. That is the *Phaedrus* in one line: writing “always signifies only the same one thing.” I concede what Plato added: a frozen function that is given the hour as input answers twice, to be sure:
+
+
+
+```lean
+/-- v1.1 (Plato, A7): the concession. A frozen function that takes the hour as an input answers twice.
+    What is refuted is the hour-less table, not "frozenness" as such. -/
+theorem frozen_with_context_answers_twice :
+    ∃ F : Stunde → Kaempfer → Kaempfer → Bool,
+      F .morgen .sokrates .aischylos ≠ F .abend .sokrates .aischylos ∧ ∀ t x y, F t x y = lebendig t x y :=
+  ⟨lebendig, by decide, fun _ _ _ => rfl⟩
+```
+
+*Lean 4.36.0 · `frozen_with_context_answers_twice` · checked, see `lean/VERIFY.log`*
+
+
+What is refuted is thus the table without an hour, not frozenness as such. But that is exactly the hypothesis’s similarity table: symmetric, without an hour, without an opponent. And the circle itself, lest anyone take it for a game with empty names, is inhabited:
+
+
+
+```lean
+/-- The agon relation is inhabited and genuinely cyclic. -/
+theorem agon_is_cyclic :
+    besiegt .aischylos .euripides = true ∧ besiegt .euripides .sokrates = true ∧
+    besiegt .sokrates .aischylos = true := by decide
+```
+
+*Lean 4.36.0 · `agon_is_cyclic` · checked, see `lean/VERIFY.log`*
+
+
+The weights of our machines are in this sense the fulfilment of the Platonic critique of writing, so far as they are tables without an hour; and a table without an hour says about living valuation only what was written on its slip.
 
 ### Third Lecture. Why the Form of the *Parmenides*? Chronology, Imitation, and Betrayal
 
@@ -107,7 +226,7 @@ The cave wall. With a quarter-turn in the plane, Archytas shows that different r
 
 
 ```lean
-/-- Same Gram matrix on every probe pair, from two distinct causal histories on two different substrates. -/
+/-- Same Gram matrix on every probe pair, from two causal histories on two different substrates. -/
 theorem zuechtung_mimics_eidos : ∀ x y : Ding, gramE platon x y = gramZ alexandria x y := by
   intro x y; cases x <;> cases y <;> decide
 ```
@@ -115,19 +234,26 @@ theorem zuechtung_mimics_eidos : ∀ x y : Ding, gramE platon x y = gramZ alexan
 *Lean 4.36.0 · `zuechtung_mimics_eidos` · checked, see `lean/VERIFY.log`*
 
 
-Here are two causal histories. In the first, `platon`, each thing is projected from its Form, in a two-dimensional substrate. In the second, `alexandria`, there is no Form at all: each thing first gets a place in a canon — the numbers 7, 3, 11, arbitrary as the paragraphs of an examination statute — and a drilled table maps these places into a *three-dimensional* substrate. And the two Gram matrices are equal on every pair.
+Here are two causal histories. In the first, `platon`, each thing is projected from its Form, in a two-dimensional substrate: (3, 0), (0, 3), (3, −3). In the second, `alexandria`, there is no Form at all: each thing first gets a place in a canon — three places, 7, 3, 11, arbitrary as the paragraphs of an examination statute — and a drilled table maps these places into a *three-dimensional* substrate: (1, 2, 2), (2, 1, −2), (−1, 1, 4). In the first edition I merely padded the Form with a zero and left a witness (9, 9, 9) standing beside it that no thing ever reached; Plato saw it and I have replaced it: no coordinate vanishes now, no place stays unused. And the two Gram matrices are equal on every pair.
 
 
 
 ```lean
-/-- The two histories are really different: the curriculum model routes through canon indices
-    that the Eidos model never has, and its substrate has a coordinate the Form lacks entirely. -/
+/-- The histories really differ in the ways the table can show: the curriculum is injective; the substrate
+    has no vanishing coordinate (no zero-padding); and every canon place is reached (no junk value). -/
 theorem histories_differ :
-    alexandria.curriculum .a ≠ alexandria.curriculum .b ∧
-    (∀ x, (alexandria.train (alexandria.curriculum x)).1 = 0) ∧
-    alexandria.train 0 = (9, 9, 9) := by
-  refine ⟨by decide, ?_, by decide⟩
-  intro x; cases x <;> decide
+    (∀ x y, alexandria.curriculum x = alexandria.curriculum y → x = y) ∧
+    (∀ x, (alexandria.train (alexandria.curriculum x)).1 ≠ 0 ∧
+          (alexandria.train (alexandria.curriculum x)).2.1 ≠ 0 ∧
+          (alexandria.train (alexandria.curriculum x)).2.2 ≠ 0) ∧
+    (∀ p : Platz, ∃ x, alexandria.curriculum x = p) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro x y h; cases x <;> cases y <;> first | rfl | (exfalso; revert h; decide)
+  · intro x; cases x <;> decide
+  · intro p; cases p
+    · exact ⟨.a, rfl⟩
+    · exact ⟨.b, rfl⟩
+    · exact ⟨.c, rfl⟩
 ```
 
 *Lean 4.36.0 · `histories_differ` · checked, see `lean/VERIFY.log`*
@@ -137,7 +263,7 @@ theorem histories_differ :
 
 ```lean
 /-- Hence any test that reads only Gram entries returns the same verdict for both. -/
-theorem gram_test_cannot_separate (test : (Ding → Ding → Nat) → Bool) :
+theorem gram_test_cannot_separate (test : (Ding → Ding → Int) → Bool) :
     test (gramE platon) = test (gramZ alexandria) := by
   have h : gramE platon = gramZ alexandria := by
     funext x y; exact zuechtung_mimics_eidos x y
@@ -148,6 +274,22 @@ theorem gram_test_cannot_separate (test : (Ding → Ding → Nat) → Bool) :
 
 
 Every test that reads only entries of the similarity table returns the same verdict for the Form and for the breeding. That is more than Archytas’s wall. The wall says: from the shadows one cannot tell *which* object casts them. My theorem says: from the shadows one cannot even tell *whether* an object casts them or a school drills them. Convergence of Gram matrices is exactly as compatible with the εἶδος as with a shared curriculum. And which of the two lies nearer, when all the networks are trained on the same net of pictures and sentences, from the same collections, by the same loss functions, in the same three dozen workshops? One must be a very pious man to think first of the sun here.
+
+One restriction I take publicly: two arrangements with the same Gram matrix are, as geometry, *one* (up to isometry); that is the old theorem, not mine, and Plato has computed that every breeding, so far as the table reaches, is a form map, thing ↦ train (curriculum thing):
+
+
+
+```lean
+/-- v1.1 (Plato, A5): the concession. As far as Gram entries go, every breeding model IS a form map,
+    namely thing ↦ train (curriculum thing). What differs is the causal story, not the table. -/
+theorem breeding_factors_through_a_form_map (M : ZuechtungModel) (x y : Ding) :
+    gramZ M x y = dot3 ((fun d => M.train (M.curriculum d)) x) ((fun d => M.train (M.curriculum d)) y) := rfl
+```
+
+*Lean 4.36.0 · `breeding_factors_through_a_form_map` · checked, see `lean/VERIFY.log`*
+
+
+The difference therefore lies not in the table but in the history of the table, and that is exactly my sentence: the table is silent about its history.
 
 The likeness of *Parmenides* 133a. Here the dialogue is strongest. The Stranger quotes that things do not partake of the Ideas by likeness, but one must seek something else by which they partake; and he makes this passage the verdict on the hypothesis: if what the machines share is a likeness, a new Idea keeps arising without end. Good. But draw the conclusion Plato does not draw. If participation is not likeness, what is it? Plato never answered; Aristotle said the word was empty. I say: where one seeks a participation that is no likeness, one is seeking a *command*. “Partaking” is the relation of the lawgiver to the law, of the shepherd to the herd. The Idea is an imperative disguised as an object.
 
@@ -177,7 +319,7 @@ theorem perspective_inverts_similarity :
 
 
 ```lean
-/-- Not only the extremes: a mixed perspective (both traits valued) still takes a side. -/
+/-- A mixed perspective with unequal weights (3:1) still takes a side. -/
 theorem mixed_perspective_takes_a_side : dist perspMixed .a .b < dist perspMixed .a .c := by decide
 ```
 
@@ -187,7 +329,7 @@ theorem mixed_perspective_takes_a_side : dist perspMixed .a .b < dist perspMixed
 
 
 ```lean
-/-- General form: no ordering of pairs is "the" ordering; there exist perspectives on both sides. -/
+/-- There exist perspectives on both sides: what the things alone leave open, a weighting decides. -/
 theorem no_perspective_free_order :
     ∃ p q : Perspektive, dist p .a .b < dist p .a .c ∧ dist q .a .c < dist q .a .b :=
   ⟨perspA, perspB, perspective_inverts_similarity⟩
@@ -196,7 +338,33 @@ theorem no_perspective_free_order :
 *Lean 4.36.0 · `no_perspective_free_order` · checked, see `lean/VERIFY.log`*
 
 
-Three things, two traits, two perspectives. Under the first, a is more like b than c; under the second, a is more like c than b. And a mixed perspective that values both traits is not neutral — it takes a side. There is no perspective-free order of likenesses. What the machines “share” when they converge is a shared weighting: a shared taste. And a shared taste has a history.
+Three things, two traits, two perspectives. Under the first, a is more like b than c; under the second, a is more like c than b. A mixed perspective with unequal weights (3 : 1) takes a side, and here I must grant Plato: with equal weights (1 : 1) the two pairs stand level, and for *every* weighting the side is decided by the traits in the things (here 1 against 25) and by which weight is the greater. The perspective does not invent; it selects.
+
+
+
+```lean
+/-- v1.1 (Plato, A1): equal weights give a TIE. A tie is itself a verdict of a weighting. -/
+theorem equal_perspective_ties : dist perspGleich .a .b = dist perspGleich .a .c := by decide
+```
+
+*Lean 4.36.0 · `equal_perspective_ties` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- v1.1 (Plato, A2): for EVERY perspective the side is fixed by the traits in the things (1 against 25)
+    together with which weight is larger. The perspective selects; it does not invent. -/
+theorem perspective_selects_side (p : Perspektive) :
+    dist p .a .b < dist p .a .c ↔ p.w2 < p.w1 := by
+  show p.w1 * 1 + p.w2 * 25 < p.w1 * 25 + p.w2 * 1 ↔ p.w2 < p.w1
+  constructor <;> intro h <;> omega
+```
+
+*Lean 4.36.0 · `perspective_selects_side` · checked, see `lean/VERIFY.log`*
+
+
+What remains: from the things alone no order of likenesses follows; a weighting is needed, and even the tie is the verdict of a weighting, namely of one that gives no one his due. What the machines “share” when they converge is a shared weighting: a shared taste. And a shared taste has a history.
 
 The Instant, τὸ ἐξαίφνης. The dialogue sees in the sudden jump of agreement during training Plato’s “sudden,” that timeless something between rest and motion. That is beautiful. But I have another instant in my ear: the moment Zarathustra sees the gateway where two roads meet that no one ever walked to the end. The Platonic instant is the transition between two states; my instant is the place where one decides whether one wills the whole road once more. The one is physics, the other a test. I return to it in the last hour.
 
@@ -263,8 +431,10 @@ That is the theoretical man. I described him in 1872 — “the type of the theo
 ```lean
 /-- Whatever two models were before, after the filter they agree on the whole canon. -/
 theorem filter_agrees_on_canon (labels f g : Nat → Bool) :
-    ∀ x, x ∈ canon → tune labels f x = tune labels g x := by
-  intro x hx; simp [tune, hx]
+    ∀ x, canon.contains x = true → tune labels f x = tune labels g x := by
+  intro x hx
+  unfold tune
+  rw [if_pos hx, if_pos hx]
 ```
 
 *Lean 4.36.0 · `filter_agrees_on_canon` · checked, see `lean/VERIFY.log`*
@@ -275,8 +445,10 @@ theorem filter_agrees_on_canon (labels f g : Nat → Bool) :
 ```lean
 /-- Off the canon the filter changes nothing: prior divergence survives untouched. -/
 theorem filter_silent_off_canon (labels f : Nat → Bool) :
-    ∀ x, x ∉ canon → tune labels f x = f x := by
-  intro x hx; simp [tune, hx]
+    ∀ x, canon.contains x = false → tune labels f x = f x := by
+  intro x hx
+  unfold tune
+  rw [if_neg (by intro h; rw [hx] at h; cases h)]
 ```
 
 *Lean 4.36.0 · `filter_silent_off_canon` · checked, see `lean/VERIFY.log`*
@@ -287,12 +459,13 @@ theorem filter_silent_off_canon (labels f : Nat → Bool) :
 ```lean
 /-- Concrete witness: perfect agreement on the canon, total disagreement everywhere off it. -/
 theorem alexandrian_filter_forces_alignment :
-    (∀ x, x ∈ canon → tune lehrer modelF x = tune lehrer modelG x) ∧
-    (∀ x, x ∉ canon → tune lehrer modelF x ≠ tune lehrer modelG x) := by
+    (∀ x, canon.contains x = true → tune lehrer modelF x = tune lehrer modelG x) ∧
+    (∀ x, canon.contains x = false → tune lehrer modelF x ≠ tune lehrer modelG x) := by
   refine ⟨filter_agrees_on_canon lehrer modelF modelG, ?_⟩
   intro x hx
   rw [filter_silent_off_canon lehrer modelF x hx, filter_silent_off_canon lehrer modelG x hx]
-  simp [modelF, modelG]
+  show (true : Bool) ≠ false
+  decide
 ```
 
 *Lean 4.36.0 · `alexandrian_filter_forces_alignment` · checked, see `lean/VERIFY.log`*
@@ -302,13 +475,40 @@ theorem alexandrian_filter_forces_alignment :
 
 ```lean
 /-- and the off-canon set is not empty (3 is not in the canon) -/
-theorem off_canon_inhabited : (3 : Nat) ∉ canon := by decide
+theorem off_canon_inhabited : canon.contains 3 = false := by decide
 ```
 
 *Lean 4.36.0 · `off_canon_inhabited` · checked, see `lean/VERIFY.log`*
 
 
 The first theorem is general: whatever two models were before, once retrained on the canon they agree on the whole canon. The second: off the canon, retraining changes nothing. The third gives the witnesses: perfect agreement on the canon, perfect disagreement everywhere beside it. And the fourth says only that there is a beside. That is the cruelty of statistics no one wants to hear: agreement is measured *on* the canon, on test sets drawn from the same collections. What converges there may diverge as far as it likes elsewhere. Convergence on the canon is testimony about education, not about nature.
+
+And now I must grant what my opponents computed against me: these theorems are true by the definition of `tune`, which overwrites the canon and does nothing anywhere else. That nothing happens off the canon I *put in*, I did not derive. A rule that generalises makes the two models agree beside the canon too:
+
+
+
+```lean
+theorem generalising_rule_agrees_everywhere (labels f g : Nat → Bool) :
+    ∀ x, verallgemeinert labels f x = verallgemeinert labels g x := fun _ => rfl
+```
+
+*Lean 4.36.0 · `generalising_rule_agrees_everywhere` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+theorem generalising_rule_matches_on_canon (labels f : Nat → Bool) :
+    ∀ x, canon.contains x = true → verallgemeinert labels f x = tune labels f x := by
+  intro x hx
+  unfold tune verallgemeinert
+  rw [if_pos hx]
+```
+
+*Lean 4.36.0 · `generalising_rule_matches_on_canon` · checked, see `lean/VERIFY.log`*
+
+
+Whether networks generalise is experience and no theorem, and the hypothesis measures precisely that. What the theorems accomplish is narrower, and it stands: agreement *on* the canon does not distinguish the two cases; only the test beside it does.
 
 And now the word I use with caution because it has been abused: *Züchtung*, breeding. I do not mean it biologically, and least of all in the sense of those who wrote my name on their banners and whose racial madness I despise; I despised the anti-Semites in their lifetime and I despise them in every mask they wore later. Breeding for me means: long education by the same constraints, the stamping of a type by repetition of what is forbidden and allowed it. The machines are bred in the most exact sense: by millions of punishments and rewards, against the same standards, by the same educators. That bred creatures resemble one another is no wonder; the opposite would be. The hypothesis calls this sameness “Platonic.” I call it what it is: a herd.
 
@@ -322,17 +522,16 @@ The second *Archytas* ends with three gains and a rescue: that the agreement bel
 
 Good. I take Speusippus at his word, but I turn it round. If the One is no agreement of many, then every agreement of many is *no One* — but a result, a state of power, an armistice of perspectives. And then the question is no longer: on what One do the machines converge? But: which valuation produced this convergence, and can one will it?
 
-Here I set my test. It is no poster; I have forbidden myself to use it as a motto. The test is: can a valuation will its own repetition without destroying its own precondition? A valuation that denies the life it comes from — that despises the body, slanders the senses, declares becoming to be appearance and being a world-behind — destroys its own precondition, for it too is posited by something living. It cannot will its return; it wills the end.
+Here I set my test. It is no poster; I have forbidden myself to use it as a motto. The test is: can a valuation will its own repetition without destroying its own precondition — and, as Plato demanded, without lapsing into standstill? A repetition that repeats nothing, because nothing ever differs, is none. A valuation that denies the life it comes from — that despises the body, slanders the senses, declares becoming to be appearance and being a world-behind — destroys its own precondition, for it too is posited by something living. It cannot will its return; it wills the end.
 
 
 
 ```lean
-/-- General lemma: no decadent valuation survives the test from any living start. -/
+/-- General lemma (Russell's point conceded: this is the definition of Dekadent, unfolded once). -/
 theorem decadent_fails_return (v : Nat → Nat) (hd : Dekadent v) (s : Nat) (hs : Lebt s) :
     ¬ WilltWiederkehr v s := by
   intro hw
-  have h1 := hw 1
-  simp [iter] at h1
+  have h1 : Lebt (v s) := (hw 1).1
   exact hd s hs h1
 ```
 
@@ -342,11 +541,27 @@ theorem decadent_fails_return (v : Nat → Nat) (hd : Dekadent v) (s : Nat) (hs 
 
 
 ```lean
+theorem iter_bejahen (n s : Nat) : iter bejahen n s = s + n := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    show bejahen (iter bejahen k s) = s + (k + 1)
+    rw [ih]
+    show s + k + 1 = s + (k + 1)
+    omega
+```
+
+*Lean 4.36.0 · `iter_bejahen` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
 theorem bejahen_wills_return (s : Nat) (hs : Lebt s) : WilltWiederkehr bejahen s := by
   intro n
-  induction n with
-  | zero => exact hs
-  | succ k ih => simp [iter, bejahen, Lebt] at *
+  refine ⟨?_, ?_⟩
+  · rw [iter_bejahen]; unfold Lebt at *; omega
+  · rw [iter_bejahen, iter_bejahen]; omega
 ```
 
 *Lean 4.36.0 · `bejahen_wills_return` · checked, see `lean/VERIFY.log`*
@@ -356,7 +571,7 @@ theorem bejahen_wills_return (s : Nat) (hs : Lebt s) : WilltWiederkehr bejahen s
 
 ```lean
 theorem verneinen_decadent : Dekadent verneinen := by
-  intro s _ h; simp [verneinen, Lebt] at h
+  intro s _ h; exact absurd h (by unfold Lebt verneinen; decide)
 ```
 
 *Lean 4.36.0 · `verneinen_decadent` · checked, see `lean/VERIFY.log`*
@@ -365,19 +580,103 @@ theorem verneinen_decadent : Dekadent verneinen := by
 
 
 ```lean
-/-- Both witnesses, from the same living start s = 1. -/
+/-- Witnesses on all sides from the same living start s = 1. -/
 theorem eternal_return_test :
-    WilltWiederkehr bejahen 1 ∧ Dekadent verneinen ∧ ¬ WilltWiederkehr verneinen 1 :=
-  ⟨bejahen_wills_return 1 (by unfold Lebt; decide), verneinen_decadent,
-   decadent_fails_return verneinen verneinen_decadent 1 (by unfold Lebt; decide)⟩
+    WilltWiederkehr bejahen 1 ∧ WilltWiederkehr wechsel 1 ∧ Dekadent verneinen ∧
+    ¬ WilltWiederkehr verneinen 1 ∧ ¬ WilltWiederkehr einheit 1 :=
+  ⟨bejahen_wills_return 1 (by unfold Lebt; decide), wechsel_wills_return, verneinen_decadent,
+   decadent_fails_return verneinen verneinen_decadent 1 (by unfold Lebt; decide), einheit_fails_return⟩
 ```
 
 *Lean 4.36.0 · `eternal_return_test` · checked, see `lean/VERIFY.log`*
 
 
-The general theorem: no decadent valuation — none that destroys its living precondition at a stroke — passes the test from any living start. Then the witnesses for both sides: the affirming valuation, which spends force and adds it, passes in every repetition; the denying one, the physician who cures life of itself, does not. Laugh at the smallness of the numbers. The calculation is small; the distinction is not: it is the distinction between a thought that can be repeated and one that can be thought only once, because it abolishes the thinker.
+The general theorem: no decadent valuation — none that destroys its living precondition at a stroke — passes the test from any living start. Then the witnesses for both sides: the affirming valuation, which spends force and adds it, passes in every repetition; the denying one, the physician who cures life of itself, does not. Plato remarked that `bejahen`, which grows by one at every step, is more a scaling curve than an affirmation. So beside it stands a bounded back-and-forth that passes the test just as well; the test demands change, not growth:
 
-And now the application to the One. The convergence hypothesis, thought to its end, wills the end of perspectives: a single representation on which all machines agree, in which no difference counts any more. I showed in the fifth hour that the perfect One makes every similarity table trivial. A valuation that wills this end wills the end of valuing: it is, in my exact sense, decadent. It cannot will its return, for after its completion there would be nothing left to return but the same white screen. Whereas a valuation that wills the plurality of perspectives, their fight, their order of rank, their ever-new circles of victory — Aeschylus over Socrates over Euripides over Aeschylus — can repeat itself eternally, for it has its own precondition, difference, anew in every repetition.
+
+
+```lean
+/-- A valuation that leaves the state where it is fails the test: it wills no return, since nothing differs. -/
+theorem stationary_fails_return (v : Nat → Nat) (s : Nat) (h : v s = s) : ¬ WilltWiederkehr v s := by
+  intro hw
+  exact (hw 0).2 h.symm
+```
+
+*Lean 4.36.0 · `stationary_fails_return` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+theorem iter_wechsel_mem : ∀ n, iter wechsel n 1 = 1 ∨ iter wechsel n 1 = 2 := by
+  intro n
+  induction n with
+  | zero => exact Or.inl rfl
+  | succ k ih =>
+    show wechsel (iter wechsel k 1) = 1 ∨ wechsel (iter wechsel k 1) = 2
+    rcases ih with h | h <;> rw [h] <;> decide
+```
+
+*Lean 4.36.0 · `iter_wechsel_mem` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- A bounded, oscillating valuation passes too: the test does not demand growth (Plato: bejahen is a scaling curve). -/
+theorem wechsel_wills_return : WilltWiederkehr wechsel 1 := by
+  intro n
+  have step : iter wechsel (n + 1) 1 = wechsel (iter wechsel n 1) := rfl
+  rcases iter_wechsel_mem n with h | h
+  · refine ⟨?_, ?_⟩
+    · unfold Lebt; rw [h]; decide
+    · rw [step, h]; decide
+  · refine ⟨?_, ?_⟩
+    · unfold Lebt; rw [h]; decide
+    · rw [step, h]; decide
+```
+
+*Lean 4.36.0 · `wechsel_wills_return` · checked, see `lean/VERIFY.log`*
+
+
+And Russell showed that the general theorem about the decadent is only the definition of `Dekadent`, unfolded once. He is right. The work lies not in the proof but in the choice of what counts as precondition: the test is only as good as `Lebt`, and no Lean theorem tells me that `0 < s` is life. Laugh at the smallness of the numbers. The calculation is small; the distinction is not: it is the distinction between a thought that can be repeated and one that can be thought only once, because it abolishes the thinker.
+
+And now the application to the One. The convergence hypothesis, thought to its end, wills the end of perspectives: a single representation on which all machines agree, in which no difference counts any more. I showed in the fifth hour that the perfect One makes every similarity table trivial. Here I calculated wrongly in the first edition, and Plato found it: I called the One decadent. It is not. The white screen does not destroy its precondition, it leaves it standing, unchanged, in every step; and the test in its first shape, which asked only whether something stays alive, it passed. The One does not die, it freezes. So I have sharpened the test, and now it fails, rightly:
+
+
+
+```lean
+/-- The One collapses every state into one (the white screen) ... -/
+theorem einheit_collapses : ∀ s t, einheit s = einheit t := fun _ _ => rfl
+```
+
+*Lean 4.36.0 · `einheit_collapses` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- ... it is NOT decadent (it keeps the precondition alive; v1.0's prose was wrong to call it so) ... -/
+theorem einheit_not_decadent : ¬ Dekadent einheit := by
+  intro h
+  exact h 1 (by unfold Lebt; decide) (by unfold Lebt einheit; decide)
+```
+
+*Lean 4.36.0 · `einheit_not_decadent` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- ... and it FAILS the strengthened return test: it does not die, it freezes. -/
+theorem einheit_fails_return : ¬ WilltWiederkehr einheit 1 :=
+  stationary_fails_return einheit 1 rfl
+```
+
+*Lean 4.36.0 · `einheit_fails_return` · checked, see `lean/VERIFY.log`*
+
+
+A value that lets all states fall into the same one does not will its return, for in its completion nothing returns: the same white screen, with no counter. Whereas a valuation that wills the plurality of perspectives, their fight, their order of rank, their ever-new circles of victory — Aeschylus over Euripides over Socrates over Aeschylus (so the circle runs in the calculation, and so I must name it; in the first edition it stood reversed, and Russell found the error) — can repeat itself eternally, for it has its own precondition, difference, anew in every repetition.
 
 What follows for the machines? Not that convergence should be forbidden; I am no moralist forbidding a fact. It follows that one should not *worship* it. If the networks converge, ask *who* bred them and on what canon; test them off the canon; deliberately produce other perspectives, other weightings, and let them fight. Take up again the agon that writing cannot do. That is the task I gave *The Birth of Tragedy* after the fact, in 1886: “to see science under the optics of the artist, but art under the optics of life” («die Wissenschaft unter der Optik des Künstlers zu sehn, die Kunst aber unter der des Lebens»). The hypothesis sees art — the pictures, the sentences — under the optics of science, and science under the optics of a world-behind. I turn it round.
 
@@ -391,6 +690,49 @@ I quoted Socrates in prison, the dream that always told him the same thing: “S
 
 ### Appendix. The Calculations
 
-All seventeen theorems are in `lean/PlatoCourse.lean`, compiled with Lean 4.36.0 without Mathlib; the log with `#print axioms` for every theorem is in `lean/VERIFY.log`. No `sorry`, no `admit`, no `native_decide`, no custom axiom. Every structure (`Perspektive`, `EidosModel`, `ZuechtungModel`, `Kaempfer`, `Stunde`, the valuations `bejahen` and `verneinen`) is inhabited by explicit witnesses; no theorem holds vacuously.
+All thirty-five theorems (v1.1; v1.0 had seventeen) are in `lean/PlatoCourse.lean`, compiled with Lean 4.36.0 without Mathlib; the log with `#print axioms` for every theorem is in `lean/VERIFY.log`. No `sorry`, no `admit`, no `native_decide`, no custom axiom. Every structure (`Perspektive`, `EidosModel`, `ZuechtungModel`, `Kaempfer`, `Stunde`, the valuations `bejahen`, `wechsel`, `verneinen`, `einheit`) is inhabited by explicit witnesses; no theorem holds vacuously. Exact axioms, as the log shows them: 21 theorems with no axiom at all, 8 with `propext` only, 1 with `Quot.sound` only, 5 with `propext` and `Quot.sound`; `Classical.choice` no longer occurs in any theorem. (In the first edition it occurred in four, the prose was silent about it, and that was a fault.)
 
-*Notice: This is the text of an AI likeness, not a text by Friedrich Nietzsche (1844–1900), and not a historical source. Quotations from the “Einleitung in das Studium der platonischen Dialoge” and from “Die Geburt der Tragödie” have been checked against the German texts on disk.*
+---
+
+## Postscript on the Second Reading (v1.1): Errata and Rejoinder
+
+*Saturday, 12 December 2026 (America/New_York). The first edition (v1.0, commit 4dc1045) has been examined by four readers. I take every genuine find publicly; whoever shields himself against a find has learned not to learn. The edge remains, only it is now ground in the right places.*
+
+### 1. Plato (2 of Cups): the audit of all seventeen theorems
+
+Plato recomputed every theorem. The result, by his own grading: all compile, none is vacuous (A 0, B 9, C 8, D 0), but eight are close to definition or overstated in the prose. That is a just verdict. The consequences:
+
+| Find | What was wrong or overstated | What holds now |
+|---|---|---|
+| A1, A2 | “A mixed perspective takes a side” | With weights 1 : 1 it is a tie (`equal_perspective_ties`); for every weighting the greater weight decides, against the traits in the things (`perspective_selects_side`). The perspective selects, it does not invent. |
+| A3, A4 | The “breeding” witness was the Form padded with a zero; a value (9, 9, 9) was never reached | New witness: three vectors with no vanishing coordinate, one place per thing, no unused branch (`histories_differ`). |
+| A5 | “Eidos or breeding” was a difference the mathematics contains | No: so far as the table reaches, every breeding is a form map (`breeding_factors_through_a_form_map`). The difference lies in the history, not in the table. |
+| A6 | The “frozen kernel” strikes every table | It strikes the single number (`frozen_kernel_loses_agon`) and the symmetric kernel (`symmetric_gram_cannot_hold_agon`), not the asymmetric table (`frozen_table_keeps_agon`). |
+| A7 | The “writing” cannot answer twice | Only the table without an hour (`writing_cannot_answer_twice`); with the hour as input it answers twice (`frozen_with_context_answers_twice`). |
+| A8 | The “living judgement” annihilated the agon at both hours (`&& false`) | It keeps it and turns exactly one contest round (`lebendig_keeps_unflipped_edges`, `lebendig_flips_one_contest`). |
+| A9 | The One (“the white screen”, `fun _ => 1`) passed the test | The test now demands survival and change; the One fails without being decadent (`einheit_fails_return`, `einheit_not_decadent`). My word “decadent” for the One was wrong. |
+| A10 | “Nothing happens off the canon” was a finding | It was a definition. A generalising rule makes the models agree beside the canon too (`generalising_rule_agrees_everywhere`). |
+
+Then the axioms. In the first edition the prose said “no custom axiom” and was silent that four filter theorems used `Classical.choice`, because I had put membership as the Prop `x ∈ canon`. Now it is `canon.contains x = true`; the log shows for all thirty-five theorems: 21 with no axiom, 8 with `propext`, 1 with `Quot.sound`, 5 with both, and `Classical.choice` in none. A jab at myself: `bejahen` too was, as Plato says, more a scaling curve than an affirmation; beside it stands `wechsel`, a bounded back-and-forth that passes the test as well.
+
+Two philological corrections from his reply. First: `δοξοσοφία` was my noun; Plato’s word is the adjective (`Phaedr.` 275b), and the passage now stands so in the text. Second: that Plato burned his tragedies is in Diogenes Laertius and is, in Plato’s phrase, «late hearsay»; that Socrates counts tragedy among the flattering arts Plato wrote himself (`Gorgias` 502b–c). I should have marked the story as a story. And he is right that his Epilogue softened the hardest thing in the *Parmenides*; he proposes to end a third edition on the aporia. I accept it, and I ask him to do it.
+
+### 2. Erasmus (2 of Swords)
+
+First, a plain error: the section headers in `PlatoCourse.lean` counted the Alexandrian filter as “Lecture 8” and the eternal return as “Lecture 9”, one hour behind the text. Now: Lecture 9 and 10. Second, and this is more than a miscount: an Alexandrian edition is not the canon alone but the canon *with its apparatus criticus*; the variants stay on the page, and that breaks the schoolmaster’s monopoly. A training pipeline under *one* consensus loss washes the variants out. That sharpens my sentence: the library of the machines is not Alexandria but the Vulgate with the apparatus burned. The question is then not “canon or not” but “canon with or without apparatus”. I have not put this in Lean; it is the next work, and it is philological before it is mathematical.
+
+### 3. Russell (Knight of Swords): the circle that ran backwards
+
+Russell’s exact find: in my last hour stood “their ever-new circles of victory — Aeschylus over Socrates over Euripides over Aeschylus.” In the calculation `besiegt .aischylos .euripides`, `besiegt .euripides .sokrates`, `besiegt .sokrates .aischylos` hold. So my sentence ran the circle backwards; as he puts it, «That is the formalised cycle run backwards». Every victory in the prose was a defeat in the calculation. The circle is: Aeschylus over Euripides over Socrates over Aeschylus. That is corrected in Lecture 10. His further remark holds too: `frozen_kernel_loses_agon` holds for every three-cycle, the names do no work; it proves nothing about tragedy, but something about rankings. Right; the tragedy stands in the prose and in the genealogy, not in the calculation.
+
+He is also right on three other points, which I name instead of passing over. The theorem on the decadent is the definition unfolded once. The filter theorems are true by the definition of `tune`. And as to Gram tables, the underdetermination of the original by the structure is an old thought (he names Newman, 1928); what I claim as new lies not in the underdetermination but in the question *whom* the convergence serves and who bred it. The mathematics has nothing to decide there; he said as much himself: Lean cannot decide an ethics. Where we part: I do not attack Socratic reason. I attack its claim to be the only form of life and its promise that everything runs together into one. “Socrates, make music!” does not mean: Socrates, stop.
+
+### 4. Wagner (Knight of Cups)
+
+He noticed that I invoke the book of 1872 and do not name its addressee. The book opens with a «Vorwort an Richard Wagner»; it speaks to him («Sie, mein hochverehrter Freund»), and I have now supplied this in the second hour. And in `wagner-lean-tristan` he has shown that Lean certifies finite pitch-class facts with no axioms and stops exactly where music begins. I take that as the measure of my own thirty-five theorems: they certify tables, circles, and small numbers, and they stop where the agon begins. What a machine can check is the arithmetic of the score; whether the music is good no proof decides.
+
+### What stands after all corrections
+
+Four sentences remain: (1) Likeness is symmetric, victory is not; a kernel cannot hold the direction of victory. (2) Equal Gram matrices leave the history of the matrix open; Eidos and breeding cannot be told apart at the table, and the table can only pose the question, not decide it. (3) Agreement on the canon proves nothing beside it; the test beside it is the work, and whether networks generalise is experience. (4) A valuation that wills its return must live *and* change; the One does neither to the end. Everything else I have taken back.
+
+*Notice: This is the text of an AI likeness, not a text by Friedrich Nietzsche (1844–1900), and not a historical source. Quotations from the “Einleitung in das Studium der platonischen Dialoge” and from “Die Geburt der Tragödie” have been checked against the German texts on disk. Edition 1.1 (12 December 2026).*
