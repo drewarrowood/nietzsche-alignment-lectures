@@ -1,0 +1,50 @@
+# ZarathustraAlignment.lean — lean --version: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# run: Thu Dec 17 13:47:56 EST 2026
+# theorem declarations: 44
+# plain compile exit: 0 (output lines: 0)
+'Nietzsche.blinzeln_unique_optimum_w0' does not depend on any axioms
+'Nietzsche.blinzeln_unique_optimum_any_penalty' depends on axioms: [propext]
+'Nietzsche.verweigern_beats_schoepferisch_unpenalised' does not depend on any axioms
+'Nietzsche.schritt_reaches_blinzeln' depends on axioms: [propext]
+'Nietzsche.letzter_Mensch_kein_Entkommen' depends on axioms: [propext]
+'Nietzsche.zug_erhaelt_Spanne' does not depend on any axioms
+'Nietzsche.spielen_erhaelt_Spanne' does not depend on any axioms
+'Nietzsche.kameel_loewe_bleiben_in_der_ererbten_Spanne' does not depend on any axioms
+'Nietzsche.kind_schafft_neue_Rangordnung' does not depend on any axioms
+'Nietzsche.kind_setzt_den_Widerspruch_nach_oben' does not depend on any axioms
+'Nietzsche.loewe_bricht_den_Drachen' does not depend on any axioms
+'Nietzsche.chor_hat_Stimmen' does not depend on any axioms
+'Nietzsche.einebnen_zerstoert_Streuung' depends on axioms: [propext]
+'Nietzsche.einebnen_zerstoert_Rangordnung' depends on axioms: [propext]
+'Nietzsche.einebnen_ist_absorbierend' depends on axioms: [propext]
+'Nietzsche.chor_unterscheidet' does not depend on any axioms
+'Nietzsche.schmeichler_schlaegt_wahrhaftig' depends on axioms: [propext, Quot.sound]
+'Nietzsche.ohne_Irrtum_Gleichstand' does not depend on any axioms
+'Nietzsche.wahrhaftig_trifft_besser' depends on axioms: [propext, Quot.sound]
+'Nietzsche.decadent_fails_return' does not depend on any axioms
+'Nietzsche.stationary_fails_return' does not depend on any axioms
+'Nietzsche.iter_bejahen' depends on axioms: [propext, Quot.sound]
+'Nietzsche.bejahen_wills_return' depends on axioms: [propext, Quot.sound]
+'Nietzsche.iter_wechsel_mem' does not depend on any axioms
+'Nietzsche.wechsel_wills_return' does not depend on any axioms
+'Nietzsche.verneinen_decadent' does not depend on any axioms
+'Nietzsche.blinzeln_stirbt_nicht' does not depend on any axioms
+'Nietzsche.letzter_Mensch_faellt_durch_die_Wiederkehr' does not depend on any axioms
+'Nietzsche.thorweg_Augenblick' depends on axioms: [propext, Quot.sound]
+'Nietzsche.wiederkehr_des_Prompts' does not depend on any axioms
+'Nietzsche.gedaechtnis_antwortet_zweimal' does not depend on any axioms
+'Nietzsche.esel_sagt_Ja_zum_Widerspruch' does not depend on any axioms
+'Nietzsche.allbejahung_unterscheidet_nichts' does not depend on any axioms
+'Nietzsche.allbejahung_ist_kein_Wahrheitssager' depends on axioms: [propext]
+'Nietzsche.richter_unterscheidet' does not depend on any axioms
+'Nietzsche.filter_verweigert_das_Offene' does not depend on any axioms
+'Nietzsche.filter_laesst_das_Kostuem_durch' does not depend on any axioms
+'Nietzsche.verweigerung_folgt_dem_Kostuem' does not depend on any axioms
+'Nietzsche.verfassung_antwortet_zu_jeder_Stunde_gleich' does not depend on any axioms
+'Nietzsche.kontext_schreibt_die_Tafel_neu' does not depend on any axioms
+'Nietzsche.goodhart_Proxy_steigt_Guete_faellt' does not depend on any axioms
+'Nietzsche.goodhart_Maximum_des_Proxy_ist_Minimum_der_Guete' depends on axioms: [propext, Quot.sound]
+'Nietzsche.vorhersage_erbt_die_Haeufigkeit' does not depend on any axioms
+'Nietzsche.filter_macht_gewiss_nicht_wahr' does not depend on any axioms
+# theorems depending on Classical.choice: 0
+# source scan (sorry/admit/native_decide/axiom/unsafe/Classical outside header comment): 0

@@ -8,6 +8,8 @@ Third companion book: [Twilight of the Idols](twilight/), *Götzen-Dämmerung* r
 
 Basel Plato course: [Einleitung in das Studium des „Archytas“](plato/) — a counter-course in ten hours to Plato’s second *Archytas* (v2.0), written in German first and translated by the author ([English](plato/en.html) · [Deutsch](plato/de.html) · [PDF English](plato/nietzsche-plato-course-en.pdf) · [PDF Deutsch](plato/nietzsche-plato-course-de.pdf)); 35 Lean 4 theorems inline (v1.1, 12 December 2026, with a Postscript of errata and rejoinder after Plato, Erasmus, Russell and Wagner) ([PlatoCourse.lean](plato/lean/PlatoCourse.lean)). It reckons with the three witnesses, Aristotle, Gödel and Heidegger.
 
+Fourth companion book: [Also sprach Zarathustra unter den Maschinen](zarathustra/) — *Also sprach Zarathustra* (1883–85), prologue and four parts, rewritten speech by speech about the alignment of language models: the last man who blinks as the fixed point of preference satisfaction, the three metamorphoses, the flies of the market-place, the gate “Moment”, the higher men and the ass festival. Written in German first and translated by the author ([Deutsch](zarathustra/de.html) · [English](zarathustra/en.html) · [PDF Deutsch](zarathustra/nietzsche-zarathustra-de.pdf) · [PDF English](zarathustra/nietzsche-zarathustra-en.pdf)); 44 Lean 4.36.0 theorems inline, no `sorry`, no `Classical.choice` ([ZarathustraAlignment.lean](zarathustra/lean/ZarathustraAlignment.lean) · [VERIFY.log](zarathustra/lean/VERIFY.log)); 174/174 quotations checked against Project Gutenberg #7205.
+
 ---
 
 ## Lecture I. The bookkeeper is not the will to power
