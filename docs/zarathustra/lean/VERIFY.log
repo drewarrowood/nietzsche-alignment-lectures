@@ -1,6 +1,6 @@
-# ZarathustraAlignment.lean — lean --version: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-# run: Thu Dec 17 13:47:56 EST 2026
-# theorem declarations: 44
+# ZarathustraAlignment.lean (v1.1) — lean --version: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# run: Thu Dec 17 14:32:43 EST 2026
+# theorem declarations: 54
 # plain compile exit: 0 (output lines: 0)
 'Nietzsche.blinzeln_unique_optimum_w0' does not depend on any axioms
 'Nietzsche.blinzeln_unique_optimum_any_penalty' depends on axioms: [propext]
@@ -10,9 +10,14 @@
 'Nietzsche.zug_erhaelt_Spanne' does not depend on any axioms
 'Nietzsche.spielen_erhaelt_Spanne' does not depend on any axioms
 'Nietzsche.kameel_loewe_bleiben_in_der_ererbten_Spanne' does not depend on any axioms
-'Nietzsche.kind_schafft_neue_Rangordnung' does not depend on any axioms
-'Nietzsche.kind_setzt_den_Widerspruch_nach_oben' does not depend on any axioms
+'Nietzsche.ungehoerte_Stimme_letzt_oder_erst' does not depend on any axioms
+'Nietzsche.ungehoerte_Stimme_bleibt_leicht' does not depend on any axioms
 'Nietzsche.loewe_bricht_den_Drachen' does not depend on any axioms
+'Nietzsche.kind_Drache' does not depend on any axioms
+'Nietzsche.kind_verlaesst_die_Spanne' does not depend on any axioms
+'Nietzsche.kind_giebt_ein_neues_Gewicht' does not depend on any axioms
+'Nietzsche.summe_iterKind' depends on axioms: [propext, Quot.sound]
+'Nietzsche.kind_kehrt_nie_zum_Drachen_zurueck' depends on axioms: [propext, Quot.sound]
 'Nietzsche.chor_hat_Stimmen' does not depend on any axioms
 'Nietzsche.einebnen_zerstoert_Streuung' depends on axioms: [propext]
 'Nietzsche.einebnen_zerstoert_Rangordnung' depends on axioms: [propext]
@@ -25,11 +30,12 @@
 'Nietzsche.stationary_fails_return' does not depend on any axioms
 'Nietzsche.iter_bejahen' depends on axioms: [propext, Quot.sound]
 'Nietzsche.bejahen_wills_return' depends on axioms: [propext, Quot.sound]
-'Nietzsche.iter_wechsel_mem' does not depend on any axioms
-'Nietzsche.wechsel_wills_return' does not depend on any axioms
+'Nietzsche.wechsel_fails_return' does not depend on any axioms
 'Nietzsche.verneinen_decadent' does not depend on any axioms
 'Nietzsche.blinzeln_stirbt_nicht' does not depend on any axioms
 'Nietzsche.letzter_Mensch_faellt_durch_die_Wiederkehr' does not depend on any axioms
+'Nietzsche.schubfach' depends on axioms: [propext, Quot.sound]
+'Nietzsche.beschraenkt_faellt_durch' depends on axioms: [propext, Quot.sound]
 'Nietzsche.thorweg_Augenblick' depends on axioms: [propext, Quot.sound]
 'Nietzsche.wiederkehr_des_Prompts' does not depend on any axioms
 'Nietzsche.gedaechtnis_antwortet_zweimal' does not depend on any axioms
@@ -42,9 +48,13 @@
 'Nietzsche.verweigerung_folgt_dem_Kostuem' does not depend on any axioms
 'Nietzsche.verfassung_antwortet_zu_jeder_Stunde_gleich' does not depend on any axioms
 'Nietzsche.kontext_schreibt_die_Tafel_neu' does not depend on any axioms
+'Nietzsche.verfassung_sagt_IA' does not depend on any axioms
+'Nietzsche.verfassung_unterscheidet_nichts' does not depend on any axioms
 'Nietzsche.goodhart_Proxy_steigt_Guete_faellt' does not depend on any axioms
 'Nietzsche.goodhart_Maximum_des_Proxy_ist_Minimum_der_Guete' depends on axioms: [propext, Quot.sound]
 'Nietzsche.vorhersage_erbt_die_Haeufigkeit' does not depend on any axioms
+'Nietzsche.haeufigkeit_schlaegt_Wahrheit' does not depend on any axioms
+'Nietzsche.filter_und_Wahrheit_unabhaengig' does not depend on any axioms
 'Nietzsche.filter_macht_gewiss_nicht_wahr' does not depend on any axioms
 # theorems depending on Classical.choice: 0
 # source scan (sorry/admit/native_decide/axiom/unsafe/Classical outside header comment): 0

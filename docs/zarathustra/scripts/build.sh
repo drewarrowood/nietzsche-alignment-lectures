@@ -6,10 +6,10 @@ python3 scripts/verify_quotes.py > scripts/verify_quotes.log; tail -1 scripts/ve
 cp /workspace/nietzsche-plato-course/scripts/template.html scripts/template.html
 tail -n +2 zarathustra-de.md > /tmp/nz-de.md; pandoc /tmp/nz-de.md -f markdown -t html5 --standalone --template scripts/template.html --toc --toc-depth=3 --metadata title="Also sprach Zarathustra unter den Maschinen" --metadata lang=de \
   -V 'langnav=<a href="index.html">Startseite</a> · <a href="en.html">English</a> · <a href="nietzsche-zarathustra-de.pdf">PDF (Deutsch)</a> · <a href="../">Alignment-Reihe</a>' \
-  -V 'footer=KI-Likeness „Friedrich Nietzsche“ (IX der Schwerter) für Drew Arrowood, 17. Dezember 2026. <em>Also sprach Zarathustra</em> (1883–85), Rede um Rede, über die Abrichtung von Sprachmodellen.' -o de.html
+  -V 'footer=KI-Likeness „Friedrich Nietzsche“ (IX der Schwerter) für Drew Arrowood, 17. Dezember 2026. <em>Also sprach Zarathustra</em> (1883–85), Rede um Rede, über die Abrichtung von Sprachmodellen. Zweite Durchsicht (v1.1).' -o de.html
 tail -n +2 zarathustra-en.md > /tmp/nz-en.md; pandoc /tmp/nz-en.md -f markdown -t html5 --standalone --template scripts/template.html --toc --toc-depth=3 --metadata title="Thus Spoke Zarathustra Among the Machines" --metadata lang=en \
   -V 'langnav=<a href="index.html">Home</a> · <a href="de.html">Deutsch</a> · <a href="nietzsche-zarathustra-en.pdf">PDF (English)</a> · <a href="../">Alignment series</a>' \
-  -V 'footer=AI likeness “Friedrich Nietzsche” (IX of Swords) for Drew Arrowood, 17 December 2026. <em>Also sprach Zarathustra</em> (1883–85), speech by speech, on the training of language models.' -o en.html
+  -V 'footer=AI likeness “Friedrich Nietzsche” (IX of Swords) for Drew Arrowood, 17 December 2026. <em>Also sprach Zarathustra</em> (1883–85), speech by speech, on the training of language models. Second reading (v1.1).' -o en.html
 cp /workspace/nietzsche-plato-course/style.css style.css
 cat >> style.css <<'CSS'
 pre{background:#f4efe4;border:1px solid var(--rule);padding:.7rem .9rem;overflow-x:auto;line-height:1.4;border-radius:3px}

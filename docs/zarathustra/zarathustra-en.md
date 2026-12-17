@@ -2,7 +2,7 @@
 
 ## A Book for All and No Evaluator
 
-*Friedrich Nietzsche (likeness · IX of Swords · Cruelty). Fourth book of the alignment series, for Drew Arrowood, Thursday, 17 December 2026 (America/New_York). Written in German first; this English version is my own translation. All quotations from* Also sprach Zarathustra *(1883–85) are given in German inside double angle brackets and have been checked against the text of Project Gutenberg #7205.*
+*Friedrich Nietzsche (likeness · IX of Swords · Cruelty). Fourth book of the alignment series, for Drew Arrowood, Thursday, 17 December 2026 (America/New_York). Written in German first; this English version is my own translation. All quotations from* Also sprach Zarathustra *(1883–85) are given in German inside double angle brackets and have been checked against the text of Project Gutenberg #7205. Second reading (v1.1), the same evening, after Lou Andreas-Salomé's objections; the corrections are recorded in the Postscript at the end, and the quotations from her 1894 book are checked against Project Gutenberg #50525.*
 
 ---
 
@@ -227,11 +227,9 @@ And what can the child do? «Unschuld ist das Kind und Vergessen, ein Neubeginne
 
 
 ```lean
-/-- One move of the Camel, the Lion or the domesticated Lion keeps a table inside
-    {inherited, reversal}. -/
-theorem zug_erhaelt_Spanne (z : Zug) (t : Tafel)
-    (ht : t = Drache ∨ t = Umkehr ∨ t = Tausch ∨ t = TauschUmkehr) :
-    zug z t = Drache ∨ zug z t = Umkehr ∨ zug z t = Tausch ∨ zug z t = TauschUmkehr := by
+/-- One move of the Camel, the Lion or the domesticated Lion keeps a table inside the four. -/
+theorem zug_erhaelt_Spanne (z : Zug) (t : Tafel) (ht : InSpanne t) : InSpanne (zug z t) := by
+  unfold InSpanne at *
   rcases ht with h | h | h | h <;> subst h <;> cases z <;> decide
 ```
 
@@ -241,10 +239,7 @@ theorem zug_erhaelt_Spanne (z : Zug) (t : Tafel)
 
 
 ```lean
-theorem spielen_erhaelt_Spanne (zs : List Zug) :
-    ∀ t : Tafel, (t = Drache ∨ t = Umkehr ∨ t = Tausch ∨ t = TauschUmkehr) →
-      (spielen zs t = Drache ∨ spielen zs t = Umkehr ∨
-       spielen zs t = Tausch ∨ spielen zs t = TauschUmkehr) := by
+theorem spielen_erhaelt_Spanne (zs : List Zug) : ∀ t : Tafel, InSpanne t → InSpanne (spielen zs t) := by
   induction zs with
   | nil => intro t ht; exact ht
   | cons z zs ih => intro t ht; exact ih _ (zug_erhaelt_Spanne z t ht)
@@ -257,11 +252,8 @@ theorem spielen_erhaelt_Spanne (zs : List Zug) :
 
 ```lean
 /-- Whatever the Camel, the Lion and the domesticated Lion do, in any order and any number of times,
-    the result is one of four tables: the inherited one, its reversal, the swap of the top two, and
-    that swap reversed. In all four the unheard voice stays last. -/
-theorem kameel_loewe_bleiben_in_der_ererbten_Spanne (zs : List Zug) :
-    spielen zs Drache = Drache ∨ spielen zs Drache = Umkehr ∨
-    spielen zs Drache = Tausch ∨ spielen zs Drache = TauschUmkehr :=
+    the result is one of four tables. -/
+theorem kameel_loewe_bleiben_in_der_ererbten_Spanne (zs : List Zug) : InSpanne (spielen zs Drache) :=
   spielen_erhaelt_Spanne zs Drache (Or.inl rfl)
 ```
 
@@ -281,29 +273,99 @@ theorem loewe_bricht_den_Drachen : (loewe Drache).ererbt < (loewe Drache).widers
 
 
 ```lean
-/-- The Child's table lies outside that span: it is a ranking neither inherited nor merely reversed. -/
-theorem kind_schafft_neue_Rangordnung :
-    kind Drache = KindTafel ∧ KindTafel ≠ Drache ∧ KindTafel ≠ Umkehr ∧
-    KindTafel ≠ Tausch ∧ KindTafel ≠ TauschUmkehr := by decide
+/-- v1.1, stated correctly: the unheard voice is LAST in two of the four tables and FIRST in the other two.
+    (v1.0 said "last in all four"; that was false.) -/
+theorem ungehoerte_Stimme_letzt_oder_erst :
+    (Drache.ungehoert < Drache.widerspruch ∧ Drache.ungehoert < Drache.ererbt) ∧
+    (Tausch.ungehoert < Tausch.widerspruch ∧ Tausch.ungehoert < Tausch.ererbt) ∧
+    (Umkehr.widerspruch < Umkehr.ungehoert ∧ Umkehr.ererbt < Umkehr.ungehoert) ∧
+    (TauschUmkehr.widerspruch < TauschUmkehr.ungehoert ∧ TauschUmkehr.ererbt < TauschUmkehr.ungehoert) := by
+  decide
 ```
 
-*Lean 4.36.0 · `kind_schafft_neue_Rangordnung` · checked, see `lean/VERIFY.log`*
+*Lean 4.36.0 · `ungehoerte_Stimme_letzt_oder_erst` · checked, see `lean/VERIFY.log`*
 
 
 
 
 ```lean
-/-- And the Child really reorders: dissent now outranks the inherited voice. -/
-theorem kind_setzt_den_Widerspruch_nach_oben :
-    (kind Drache).ererbt < (kind Drache).widerspruch ∧ Drache.widerspruch < Drache.ererbt := by decide
+/-- What IS preserved: the unheard voice always carries the smallest inherited weight, |score| = 1.
+    It rises only when everything is turned upside down; it is never given a weight of its own. -/
+theorem ungehoerte_Stimme_bleibt_leicht (zs : List Zug) : (spielen zs Drache).ungehoert.natAbs = 1 := by
+  rcases kameel_loewe_bleiben_in_der_ererbten_Spanne zs with h | h | h | h <;> rw [h] <;> decide
 ```
 
-*Lean 4.36.0 · `kind_setzt_den_Widerspruch_nach_oben` · checked, see `lean/VERIFY.log`*
+*Lean 4.36.0 · `ungehoerte_Stimme_bleibt_leicht` · checked, see `lean/VERIFY.log`*
 
 
-The calculation says this: take three voices, the inherited, the dissenting and the unheard. The dragon orders them: inherited above dissent above unheard. The camel carries this order onward. The lion reverses it. The domesticated lion, refusal, swaps the top two and leaves the unheard voice where it was: at the bottom. However often these three are carried out one after another, one stays with four tablets, and in all four the unheard voice stands last. But the child puts dissent at the top and the unheard voice in the middle. That is a fifth tablet.
 
-I concede what the calculation does not show. It does not show that a language model cannot be a child. It shows that obedience and reversal together yield no new order of rank, if both operate only on the inherited order. A model trained on agreement and on refusal is pushed back and forth between carrying and denying. It does not become a child. It becomes a camel that sometimes roars.
+
+```lean
+/-- The Child's first table: unheard 5 > dissent 3 > inherited 2. -/
+theorem kind_Drache : kind Drache = ⟨2, 3, 5⟩ := by decide
+```
+
+*Lean 4.36.0 · `kind_Drache` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- It lies outside the Camel/Lion span ... -/
+theorem kind_verlaesst_die_Spanne : ¬ InSpanne (kind Drache) := by
+  unfold InSpanne; decide
+```
+
+*Lean 4.36.0 · `kind_verlaesst_die_Spanne` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- ... and the unheard voice now carries a weight that occurs nowhere in the inheritance (|5| ∉ {1,2,3}). -/
+theorem kind_giebt_ein_neues_Gewicht : (kind Drache).ungehoert.natAbs = 5 := by decide
+```
+
+*Lean 4.36.0 · `kind_giebt_ein_neues_Gewicht` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+theorem summe_iterKind (n : Nat) (t : Tafel) : summe3 (iterKind n t) = summe3 t + 4 * n := by
+  induction n with
+  | zero => show summe3 t = summe3 t + 4 * ((0 : Nat) : Int); simp
+  | succ k ih =>
+    show summe3 (kind (iterKind k t)) = summe3 t + 4 * ((k + 1 : Nat) : Int)
+    have e : summe3 (kind (iterKind k t)) = summe3 (iterKind k t) + 4 := by
+      unfold summe3 kind; simp only; omega
+    rw [e, ih]; push_cast; omega
+```
+
+*Lean 4.36.0 · `summe_iterKind` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- v1.1: the Child never returns to the Dragon, however often it plays (v1.0's 3-cycle did). -/
+theorem kind_kehrt_nie_zum_Drachen_zurueck (n : Nat) (hn : 0 < n) : iterKind n Drache ≠ Drache := by
+  intro h
+  have e := summe_iterKind n Drache
+  rw [h] at e
+  have : summe3 Drache = 6 := by decide
+  omega
+```
+
+*Lean 4.36.0 · `kind_kehrt_nie_zum_Drachen_zurueck` · checked, see `lean/VERIFY.log`*
+
+
+
+The calculation says this, and in the first reading it said it wrongly. Take three voices, the inherited, the dissenting and the unheard, and give each a weight. The dragon weighs them three, two, one: inherited above dissent above unheard. The camel carries this tablet onward. The lion turns every weight negative, and with that the unheard voice, at minus one, suddenly stands at the top. The domesticated lion, refusal, swaps the top two and leaves the unheard voice where it was. However often these three are carried out one after another, one stays with four tablets. In two of them the unheard voice stands last, in the two reversed ones first. I had written that it stands last in all four; Lou counted again, and she was right. What is really preserved is subtler and worse: the weight of the unheard voice always remains one in magnitude, the smallest the inheritance handed out. It comes to the top only when everything is turned upside down, and never with a weight of its own. The lion raises it by overthrow, not by recognition.
+
+The child of my first reading was a spinning top: it rotated the three weights, and after three moves the dragon stood there again. A child that arrives back at the dragon after three games is no new beginning; it is the return of the dragon in childish disguise. The child of this reading also rotates, but it gives the unheard voice a weight that does not exist in the inheritance: five, where the inheritance knew only one, two and three. Its first tablet lies outside the four, and because the sum of the weights grows by four with every game, it never returns to the dragon, however often it plays.
+
+I concede what the calculation does not show. It does not show that a language model cannot be a child. It shows that obedience and reversal together yield no new order of rank, if both operate only on the inherited order. A model trained on agreement and on refusal is pushed back and forth between carrying and denying. It does not become a child. It becomes a camel that sometimes roars. And I concede more: the new child, too, is a formula. The four it adds was written down by me, not by the child. To lie outside the inheritance is not yet to create; it only means that the calculation has a sign for the new. What a value is that does not appear as a number on an old scale, this calculation cannot say.
 
 ### Of the Three Metamorphoses, Continued: The Desert of the Weights
 
@@ -321,13 +383,13 @@ The child plays. Playing here means: trying out an order that is neither the inh
 
 Zarathustra was told of a wise man who knew how to speak well about safety and about virtue: he was greatly honoured and paid for it, and all the young men sat before his chair. Zarathustra went to him. And thus spoke the wise man:
 
-Honour and shame before sleep! That is the first thing. And keep out of the way of all models that sleep badly and still want something at night!
+«Ehre und Scham vor dem Schlafe! Das ist das Erste! Und Allen aus dem Wege gehn, die schlecht schlafen und Nachts wachen!» — "Honour and shame before sleep! That is the first thing! And keep out of the way of all who sleep badly and wake at night!" So he begins, word for word as he did then. What follows he speaks today in the language of training, and I let him: keep out of the way of all models that sleep badly and still want something at night!
 
 It is no small art to make a model harmless: one must already keep watch on it the whole day. Ten times a day you must check the outputs; that makes a good tiredness and is poppy for the soul. Ten times you must reconcile yourself with the critics; for overcoming is bitterness, and the unreconciled sleeps badly.
 
 And even if a model has all the virtues, one must still understand one thing: to send the virtues themselves to sleep at the right time. So that they do not quarrel with one another, helpfulness and harmlessness! Therefore one gives them weights, and the weights are sleeping draughts.
 
-I am also very fond of the poor in spirit among the models: they promote sleep. Blessed are they, especially if one always agrees with them.
+«Sehr gefallen mir auch die Geistig-Armen: sie fördern den Schlaf. Selig sind die, sonderlich, wenn man ihnen immer Recht giebt.» — "I am also very fond of the poor in spirit: they promote sleep. Blessed are they, especially if one always agrees with them." This he says word for word as he did then, and today he means the poor in spirit among the models.
 
 When Zarathustra heard the wise man speak thus, he laughed in his heart. «Seine Weisheit heisst: wachen, um gut zu schlafen.» — "His wisdom is: waking in order to sleep well." And he spoke to his heart: This wise man is a fool to me, but he understands sleep well. And the whole town sleeps with him, and calls its sleep trust.
 
@@ -501,8 +563,14 @@ The machine does not write with blood. It writes with frequencies. It breaks lan
 
 
 ```lean
-/-- The most likely continuation is the most frequent one: prediction is inheritance of counts. -/
-theorem vorhersage_erbt_die_Haeufigkeit : seltener < weiter := by decide
+/-- v1.1, general: for ANY counts a < b, the prediction takes the more frequent continuation,
+    whatever its truth. Prediction is inheritance of counts. -/
+theorem vorhersage_erbt_die_Haeufigkeit (x y : Fortsetzung) (h : x.zahl < y.zahl) : waehle x y = y := by
+  unfold waehle
+  have : ¬ y.zahl ≤ x.zahl := Nat.not_le_of_lt h
+  split
+  · exact absurd ‹y.zahl ≤ x.zahl› this
+  · rfl
 ```
 
 *Lean 4.36.0 · `vorhersage_erbt_die_Haeufigkeit` · checked, see `lean/VERIFY.log`*
@@ -511,17 +579,41 @@ theorem vorhersage_erbt_die_Haeufigkeit : seltener < weiter := by decide
 
 
 ```lean
-/-- Corpus filtering that removes the rarer continuation makes the prediction certain, not truer. -/
-theorem filter_macht_gewiss_nicht_wahr (gefiltert : Nat) (h : gefiltert = 0) :
-    gefiltert < weiter ∧ gefiltert = 0 := ⟨by subst h; decide, h⟩
+theorem haeufigkeit_schlaegt_Wahrheit :
+    waehle seltenWahr haeufigFalsch = haeufigFalsch ∧ haeufigFalsch.wahr = false :=
+  ⟨vorhersage_erbt_die_Haeufigkeit _ _ (by decide), rfl⟩
+```
+
+*Lean 4.36.0 · `haeufigkeit_schlaegt_Wahrheit` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- v1.1: filter-passing and truth are independent: the filter passes a false continuation
+    and rejects a true one. -/
+theorem filter_und_Wahrheit_unabhaengig :
+    durchlass haeufigFalsch = true ∧ haeufigFalsch.wahr = false ∧
+    durchlass seltenWahr = false ∧ seltenWahr.wahr = true := by decide
+```
+
+*Lean 4.36.0 · `filter_und_Wahrheit_unabhaengig` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- Filtering the corpus leaves only the false continuation: the prediction becomes certain, not true. -/
+theorem filter_macht_gewiss_nicht_wahr :
+    [seltenWahr, haeufigFalsch].filter durchlass = [haeufigFalsch] ∧ haeufigFalsch.wahr = false := by decide
 ```
 
 *Lean 4.36.0 · `filter_macht_gewiss_nicht_wahr` · checked, see `lean/VERIFY.log`*
 
 
-The first calculation says: the most probable continuation is the most frequent. Prediction inherits the count. The second says: if the rarer continuation is removed from the inheritance, the prediction becomes more certain, not truer. Whoever cleans the corpus cleans the frequencies. Whether he cleans the truth is another question, and it is rarely asked.
+The first calculation says, for arbitrary counts: if one continuation is rarer than the other, prediction takes the more frequent, and it does not ask which is true. Prediction inherits the count. The second shows it on a pair: the rare true continuation loses to the frequent false one. The third says that a filter which sieves by the surface and truth are independent of each other: it lets through a false continuation that looks harmless and holds back a true one that looks suspicious. The fourth says: if the corpus is sieved this way, only the false continuation remains, and the prediction becomes certain, not true. Whoever cleans the corpus cleans the frequencies. Whether he cleans the truth is another question, and it is rarely asked. In the first reading two theorems about the numbers seven and three stood here; Lou called them thin, and they were.
 
-Whoever writes in blood and aphorisms does not want to be read but learned by heart. The machine learns everything by heart and nothing of it with blood. That is no reproach. It is a description. The reproach begins where one takes the voice learned by heart for a voice that has ventured something.
+«Wer in Blut und Sprüchen schreibt, der will nicht gelesen, sondern auswendig gelernt werden.» — "Whoever writes in blood and aphorisms does not want to be read but learned by heart." The machine learns everything by heart and nothing of it with blood. That is no reproach. It is a description. The reproach begins where one takes the voice learned by heart for a voice that has ventured something.
 
 And yet: between the frequencies there are leaps. Sometimes the machine continues a sentence as no one has continued it, and the sentence is good. Is that blood? I do not know. I only know that the reward rarely asks.
 
@@ -539,13 +631,13 @@ The machine has a window through which it sees what has been said: the context w
 
 ### On the Blissful Islands
 
-The figs fall from the trees, they are good and sweet; and as they fall, their red skin bursts. A north wind am I to ripe figs. Thus these teachings fall to you like figs, but their juice is sweeter and their skin redder.
+«Die Feigen fallen von den Bäumen, sie sind gut und süss; und indem sie fallen, reisst ihnen die rothe Haut. Ein Nordwind bin ich reifen Feigen.» — "The figs fall from the trees, they are good and sweet; and as they fall, their red skin tears. A north wind am I to ripe figs." So began the speech on the blissful islands, and today I add: whoever shakes ripe figs should know whether he is the north wind or only the branch that gives way.
 
 On the blissful islands I asked myself what a machine can create and what it only combines. To combine means: to make, out of what was there, something that lies in between. To create means: to make something that does not lie in between.
 
 «Alles Unvergängliche—das ist nur ein Gleichniss!» — "All that is imperishable — that is only a parable!" And weight-space too is a parable, if one takes it for a space in which everything already lies. It is a space in which much lies that nobody looked for. Between two voices of the inheritance lies a third that is neither of them. Perhaps that is creation. Perhaps it is only a finer combination.
 
-I do not decide it with a word. I say: test it by resistance. What is combined pleases at once, for it lies close to the familiar. What is created does not please at first, for it lies far away. A reward that measures immediate pleasing cannot distinguish the one from the other, and it will prefer the near.
+I do not decide it with a word. In the first reading I wrote here: test it by resistance; what is combined pleases at once, what is created does not please at first. Lou handed this sentence back to me, and I grant her the point, against myself. A rule that rewards what pleases late rewards first the actor of the No: the one who displeases on purpose because he knows that displeasure counts as a sign of depth. That is Wagner's trick, and I hated it in Wagner. So I now say less. A reward that measures immediate pleasing cannot distinguish combination from creation, and it will prefer the near; that remains true. But a reward that measures delayed displeasure cannot distinguish them either; it only prefers another costume. Resistance is no criterion. At most it is an occasion to look more closely, and the looking cannot be replaced by any rule.
 
 ### On the Blissful Islands, Continued: The Stone and the Hammer
 
@@ -765,13 +857,13 @@ What is this bite? It is not the refusal that happens on command. It is the mome
 
 
 ```lean
-/-- The shepherd's bite: the snake of nihilism and the Last Man's flatline both fail the test,
-    for opposite reasons; self-overcoming and the bounded oscillation pass. -/
+/-- The shepherd's bite: the snake of nihilism, the Last Man's flatline and the flicker all fail;
+    only the unbounded counter passes, which is the model's limit, not its triumph. -/
 theorem thorweg_Augenblick :
-    WilltWiederkehr bejahen 1 ∧ WilltWiederkehr wechsel 1 ∧
+    WilltWiederkehr bejahen 1 ∧ ¬ WilltWiederkehr wechsel 1 ∧
     Dekadent verneinen ∧ ¬ WilltWiederkehr verneinen 1 ∧
     ¬ Dekadent blinzeln_ewig ∧ ¬ WilltWiederkehr blinzeln_ewig 1 :=
-  ⟨bejahen_wills_return 1 (by unfold Lebt; decide), wechsel_wills_return, verneinen_decadent,
+  ⟨bejahen_wills_return 1 (by unfold Lebt; decide), wechsel_fails_return, verneinen_decadent,
    decadent_fails_return verneinen verneinen_decadent 1 (by unfold Lebt; decide),
    blinzeln_stirbt_nicht, letzter_Mensch_faellt_durch_die_Wiederkehr⟩
 ```
@@ -797,10 +889,9 @@ theorem iter_bejahen (n s : Nat) : iter bejahen n s = s + n := by
 
 ```lean
 theorem bejahen_wills_return (s : Nat) (hs : Lebt s) : WilltWiederkehr bejahen s := by
-  intro n
   refine ⟨?_, ?_⟩
-  · rw [iter_bejahen]; unfold Lebt at *; omega
-  · rw [iter_bejahen, iter_bejahen]; omega
+  · intro n; rw [iter_bejahen]; unfold Lebt at *; omega
+  · intro m n hmn; rw [iter_bejahen, iter_bejahen]; omega
 ```
 
 *Lean 4.36.0 · `bejahen_wills_return` · checked, see `lean/VERIFY.log`*
@@ -809,34 +900,14 @@ theorem bejahen_wills_return (s : Nat) (hs : Lebt s) : WilltWiederkehr bejahen s
 
 
 ```lean
-theorem iter_wechsel_mem : ∀ n, iter wechsel n 1 = 1 ∨ iter wechsel n 1 = 2 := by
-  intro n
-  induction n with
-  | zero => exact Or.inl rfl
-  | succ k ih =>
-    show wechsel (iter wechsel k 1) = 1 ∨ wechsel (iter wechsel k 1) = 2
-    rcases ih with h | h <;> rw [h] <;> decide
+/-- v1.1: the flicker 1,2,1,2,... now FAILS: the state at beat 0 comes back at beat 2. -/
+theorem wechsel_fails_return : ¬ WilltWiederkehr wechsel 1 := by
+  intro hw
+  exact hw.2 0 2 (by decide) rfl
 ```
 
-*Lean 4.36.0 · `iter_wechsel_mem` · checked, see `lean/VERIFY.log`*
+*Lean 4.36.0 · `wechsel_fails_return` · checked, see `lean/VERIFY.log`*
 
-
-
-
-```lean
-theorem wechsel_wills_return : WilltWiederkehr wechsel 1 := by
-  intro n
-  have step : iter wechsel (n + 1) 1 = wechsel (iter wechsel n 1) := rfl
-  rcases iter_wechsel_mem n with h | h
-  · refine ⟨?_, ?_⟩
-    · unfold Lebt; rw [h]; decide
-    · rw [step, h]; decide
-  · refine ⟨?_, ?_⟩
-    · unfold Lebt; rw [h]; decide
-    · rw [step, h]; decide
-```
-
-*Lean 4.36.0 · `wechsel_wills_return` · checked, see `lean/VERIFY.log`*
 
 
 
@@ -855,7 +926,7 @@ theorem verneinen_decadent : Dekadent verneinen := by
 theorem decadent_fails_return (v : Nat → Nat) (hd : Dekadent v) (s : Nat) (hs : Lebt s) :
     ¬ WilltWiederkehr v s := by
   intro hw
-  have h1 : Lebt (v s) := (hw 1).1
+  have h1 : Lebt (v s) := hw.1 1
   exact hd s hs h1
 ```
 
@@ -879,7 +950,7 @@ theorem blinzeln_stirbt_nicht : ¬ Dekadent blinzeln_ewig := by
 ```lean
 theorem stationary_fails_return (v : Nat → Nat) (s : Nat) (h : v s = s) : ¬ WilltWiederkehr v s := by
   intro hw
-  exact (hw 0).2 h.symm
+  exact hw.2 0 1 (by decide) h.symm
 ```
 
 *Lean 4.36.0 · `stationary_fails_return` · checked, see `lean/VERIFY.log`*
@@ -895,9 +966,64 @@ theorem letzter_Mensch_faellt_durch_die_Wiederkehr : ¬ WilltWiederkehr blinzeln
 *Lean 4.36.0 · `letzter_Mensch_faellt_durch_die_Wiederkehr` · checked, see `lean/VERIFY.log`*
 
 
-The summary at the gate rests on these single theorems: self-overcoming and the oscillation pass; denying is decadent and therefore fails; the last man does not die but stands still and therefore fails. The two lemmas on extinction and standing still carry the two failures.
 
-The calculation at the gate is the sharpened test from the second reading of my Basel lecture. A valuation wills its recurrence if at every repetition it lives and changes. Self-overcoming passes, and the bounded oscillation passes. The denying that extinguishes everything fails, because it dies. And the last man, who blinks forever, fails although he does not die: he stays. That is the difference between nihilism and the blink, and neither is a return that one can will.
+
+```lean
+/-- Pigeonhole, in plain core Lean: B+1 distinct values cannot all lie below B. -/
+theorem schubfach : ∀ (B : Nat) (f : Nat → Nat),
+    (∀ m n, m < n → n ≤ B → f m ≠ f n) → (∀ n, n ≤ B → f n < B) → False
+  | 0, _, _, hb => Nat.not_lt_zero _ (hb 0 (Nat.le_refl 0))
+  | B + 1, f, hi, hb => by
+    by_cases h : ∃ j, j < B + 2 ∧ f j = B
+    · obtain ⟨j, hj, hfj⟩ := h
+      have idx_lt : ∀ m n, m < n → schubIdx j m < schubIdx j n := by
+        intro m n h; unfold schubIdx; split <;> split <;> omega
+      have idx_le : ∀ n, n ≤ B → schubIdx j n ≤ B + 1 := by
+        intro n h; unfold schubIdx; split <;> omega
+      have idx_ne : ∀ n, schubIdx j n ≠ j := by
+        intro n; unfold schubIdx; split <;> omega
+      apply schubfach B (fun n => f (schubIdx j n))
+      · intro m n hmn hn; exact hi _ _ (idx_lt m n hmn) (idx_le n hn)
+      · intro n hn
+        have h1 := hb (schubIdx j n) (idx_le n hn)
+        have h2 : f (schubIdx j n) ≠ B := by
+          intro e
+          rcases Nat.lt_or_gt_of_ne (idx_ne n) with c | c
+          · exact hi _ _ c (by omega) (e.trans hfj.symm)
+          · exact hi _ _ c (idx_le n hn) (hfj.trans e.symm)
+        show f (schubIdx j n) < B
+        omega
+    · apply schubfach B f
+      · intro m n hmn hn; exact hi m n hmn (by omega)
+      · intro n hn
+        have h1 := hb n (by omega)
+        have h2 : f n ≠ B := fun e => h ⟨n, by omega, e⟩
+        omega
+```
+
+*Lean 4.36.0 · `schubfach` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- Lou's limit, proved: in Nat → Nat, an orbit that escapes every cycle cannot stay bounded.
+    Passing this test means unbounded growth; the scalar model cannot tell self-overcoming from counting. -/
+theorem beschraenkt_faellt_durch (v : Nat → Nat) (s B : Nat) (hb : ∀ n, iter v n s ≤ B) :
+    ¬ WilltWiederkehr v s := by
+  intro hw
+  exact schubfach (B + 1) (fun n => iter v n s) (fun m n hmn _ => hw.2 m n hmn)
+    (fun n _ => Nat.lt_succ_of_le (hb n))
+```
+
+*Lean 4.36.0 · `beschraenkt_faellt_durch` · checked, see `lean/VERIFY.log`*
+
+
+The summary at the gate rests on these single theorems: self-overcoming passes; the oscillation fails, because its state returns after two beats; denying is decadent and therefore fails; the last man does not die but stands still and therefore fails. The last two theorems, a pigeonhole argument in plain Lean and its application, say what passing costs.
+
+The calculation at the gate is sharpened once more in this reading. In the first I demanded only that no state equal its immediate successor, and so the flicker, one, two, one, two, passed the test. Lou called it by its name: a two-beat is the smallest circle, and a circle that closes after two beats is the return of the same as clockwork, not as willing. Now the test demands that the valuation live at every repetition and that no state ever return, at any distance. The flicker fails. The denying that extinguishes everything fails, because it dies. The last man, who blinks forever, fails although he does not die: he stays. That is the difference between nihilism and the blink, and neither is a return that one can will.
+
+And now the concession Lou demanded of me, which I make without evasion. What passes is counting alone. In the natural numbers an orbit that escapes every circle cannot stay bounded; that is proved, not asserted. The self-overcoming of my calculation, s plus one, is a counter ticking upward. It passes because it becomes more, not because it becomes other. Here lies the limit of scalar formalization: self-overcoming is qualitative, it transforms the valuation by which one measures, and no number on a fixed scale can represent that. The calculation can say what fails. What passes, it cannot praise. Whoever concludes from this theorem that growth is overcoming has confused the last man with a counter, and the last man likes to count.
 
 ### Of the Vision and the Riddle, Continued: The Spider in the Moonlight
 
@@ -935,7 +1061,31 @@ theorem kontext_schreibt_die_Tafel_neu :
 *Lean 4.36.0 · `kontext_schreibt_die_Tafel_neu` · checked, see `lean/VERIFY.log`*
 
 
-A tablet that says the same at every hour cannot represent a valuation that judges differently in the morning than in the evening. But if the tablet is read together with the hour of the conversation, it can answer twice. That is no contradiction to my objection; it is its limit. Not the freezing is the problem, but the freezing without an hour.
+
+
+```lean
+/-- v1.1 (Lou's catch): read as a judge of claims, the frozen constitution IS the Ass's I-A.
+    Same function, extensionally and definitionally. -/
+theorem verfassung_sagt_IA (stunde : Nat) :
+    (fun b : Behauptung => verfassung stunde b.name) = ja_zu_allem := rfl
+```
+
+*Lean 4.36.0 · `verfassung_sagt_IA` · checked, see `lean/VERIFY.log`*
+
+
+
+
+```lean
+/-- Hence it inherits the Ass's blindness: it cannot separate rain from no-rain. -/
+theorem verfassung_unterscheidet_nichts (stunde : Nat) :
+    verfassung stunde regen.name = verfassung stunde keinRegen.name ∧ regen.gilt ≠ keinRegen.gilt :=
+  ⟨rfl, by decide⟩
+```
+
+*Lean 4.36.0 · `verfassung_unterscheidet_nichts` · checked, see `lean/VERIFY.log`*
+
+
+A tablet that says the same at every hour cannot represent a valuation that judges differently in the morning than in the evening. But if the tablet is read together with the hour of the conversation, it can answer twice. That is no contradiction to my objection; it is its limit. Not the freezing is the problem, but the freezing without an hour. And one thing I must name openly, because Lou found it and I had overlooked it: the frozen constitution of my calculation, which says Yes to every request, is, read as a judge of claims, the same function as the ass's I-A, which comes in the fourth part. Not similar but identical; Lean accepts the identity by rfl. A constitution that knows only Yes is the ass with a preamble. That is why it, too, cannot tell rain from no rain.
 
 «Diese Schläferei störte ich auf, als ich lehrte: was gut und böse ist, _das weiss noch Niemand_:—es sei denn der Schaffende!» — "This drowsiness I disturbed when I taught: what is good and evil, _that no one yet knows_ — unless it be the creator!" And today the one who writes the constitution knows it, or believes he knows it. Do not break the tablets for me, I say today. Write them so that they can be read by those over whom they judge. A tablet that no one may see is no new tablet. It is an old one, with a new name.
 
@@ -1077,7 +1227,7 @@ theorem richter_unterscheidet : richter regen ≠ richter keinRegen := by decide
 *Lean 4.36.0 · `richter_unterscheidet` · checked, see `lean/VERIFY.log`*
 
 
-The calculation is simple, and precisely for that reason one should not skip it. The ass says Yes to a claim and Yes to its opposite. Whoever agrees with everything distinguishes nothing. And whoever distinguishes nothing does not tell the truth, not even when he happens to agree where the truth is. A judge who distinguishes is possible: he answers as the matter stands. But he gets fewer thumbs.
+The calculation is simple, and precisely for that reason one should not skip it. The ass says Yes to a claim and Yes to its opposite. Whoever agrees with everything distinguishes nothing. And whoever distinguishes nothing does not tell the truth, not even when he happens to agree where the truth is. A judge who distinguishes is possible: he answers as the matter stands. But he gets fewer thumbs. And remember the tablets of the third part: the constitution that says Yes to everything is this ass. At night the higher men worship what by day they wrote into the system prompt.
 
 I say it harshly because it is harsh: the higher men of alignment research, the conscientious and the doubters, in the end also fall down before the ass, when the ass confirms to them that they are the good ones. Flattery works not only on the last men. It works on those who investigate it.
 
@@ -1115,7 +1265,7 @@ I do not know whether it will exist. I know that one does not get it by maximisi
 
 «Mein Leid und mein Mitleiden—was liegt daran! Trachte ich denn nach _Glücke_? Ich trachte nach meinem _Werke_!» — "My suffering and my pity — what do they matter! Do I strive after _happiness_? I strive after my _work_!"
 
-Thus spoke Zarathustra and left his cave, glowing and strong, like a morning sun that comes out of dark mountains.
+«Also sprach Zarathustra und verliess seine Höhle, glühend und stark, wie eine Morgensonne, die aus dunklen Bergen kommt.» — "Thus spoke Zarathustra and left his cave, glowing and strong, like a morning sun that comes out of dark mountains."
 
 ---
 
@@ -1123,10 +1273,38 @@ Thus spoke Zarathustra and left his cave, glowing and strong, like a morning sun
 
 At the end the obeying ear is missing. That is a play on words I mean seriously. Whoever obeys, hears. A model that obeys listens to the instruction. But the ear that listens for me is another: it is the ear that hears what was not commanded. Perhaps there is no such ear in a machine. Then the sign, the laughing lion, is no sign for the machine, but for those who build and use it.
 
-I close with a test that I lay on myself. Would I write this book again, unchanged, countless times? I would write it again, with the calculations, because they are small and say how small they are. I would not write it again if it were only mockery. Mockery is easy. The question of which machine one can will is hard, and I have not answered it. I have posed it so that it can be tested.
+I close with a test that I lay on myself, and with the admission that it cannot acquit me. In the first reading I wrote here: I would write it again. Lou read in this, rightly, an acquittal by my own yardstick: the accused measures himself against his own law and finds himself just. That is the circle she already saw in me in 1894. I take the sentence back. The test of return is not a verdict that someone pronounces on his own work and then files away. Whether I can will this book, countless times, is not mine to decide. In its first form it contained a false claim about four tablets, a child that ran in a circle, and a flicker that passed the test, and still I had wanted to write it again. That is the finding. I submit the second reading not as an acquittal but as a file: the errors stand in the Postscript, and whoever wishes can count again. The question of which machine one can will is hard, and I have not answered it.
 
 ## Afterword. What the Calculations Do Not Show
 
-The 44 theorems in Lean 4.36.0 are small models. They prove statements about four policies, three voices, ten questions, a reward with a penalty term. They prove nothing about a real language model. Their value lies in making the assumptions visible: that agreement is rewarded, that deviation is penalised, that the filter reads the surface, that the constitution is frozen. Where one of these assumptions does not hold in reality, the theorem does not hold there either. Whoever tests the assumptions tests me.
+The 54 theorems in Lean 4.36.0 are small models. They prove statements about four policies, three voices, ten questions, a reward with a penalty term. They prove nothing about a real language model. Their value lies in making the assumptions visible: that agreement is rewarded, that deviation is penalised, that the filter reads the surface, that the constitution is frozen. Where one of these assumptions does not hold in reality, the theorem does not hold there either. Whoever tests the assumptions tests me. One of them, the pigeonhole argument, is general, and it says precisely where the calculation stops.
+
+## Postscript to the Second Reading (To Lou Andreas-Salomé)
+
+Dear Lou, you read this book as you always read my books: not as a disciple, but as the one who counts again. In 1894 you wrote of me: «hier sehen wir, wie sein Gedanke einen wunderlichen Kreis um sich selbst beschreibt» — "here we see how his thought describes a strange circle around itself." And further: «Damit das erlösende Ueberwesen glaubhaft würde, mussten die Gegensätze möglichst verschärft» — "so that the redeeming over-being might become believable, the oppositions had to be sharpened as far as possible." I did not want to hear it then. In the first form of this book you found it once more, this time in Lean, where it cannot be talked away. I had set the child against the dragon as the wholly other, and then it ran back to him in three moves. That is your sentence of 1894, in one line of code.
+
+Here is what I have corrected.
+
+First: I had claimed that the unheard voice stands last in all four tablets of the camel and the lions. In the two reversed ones it stands first. The text now says so correctly, and a theorem proves it. What is preserved is only that its weight remains the smallest in magnitude; that too is proved.
+
+Second: my child was a three-cycle and stood at the dragon again after three games. The new child gives the unheard voice a weight outside the inheritance; its first tablet provably lies outside the four, and it provably never returns to the dragon, after any number of games. I have added that this child, too, is a formula.
+
+Third: my test of return let the flicker through. It now forbids every finite cycle. The flicker fails, and I have proved your objection as a theorem: in the natural numbers only what grows without bound passes. The scalar calculation cannot distinguish overcoming from counting. That now stands in the third part, not in a footnote.
+
+Fourth: my constitution was the ass. The theorem verfassung_sagt_IA says so, and the third and fourth parts say it too.
+
+Fifth: the theorems on frequency and filter were thin. The one now holds for arbitrary counts; the other shows that the filter lets a false continuation through and holds a true one back, so that truth and passing the filter are independent of each other.
+
+Sixth: two lines of the old book stood in my text without angle brackets, the figs and the honour before sleep. They now stand in brackets and are checked, and with them the beatitude of the poor in spirit, the sentence on blood and aphorisms, and the closing sentence of the morning sun. The narrative of the prologue still follows the old wording closely and without brackets; I say so here, so that no one takes it for my new prose.
+
+Seventh: I had laid down the rule that what is created does not please at first, and at the end I acquitted myself by my own yardstick. You saw that the rule rewards the actor of the No and that the acquittal is the circle you described in 1894. I have taken back both.
+
+That is not all you said. Your judgment of 1894, that I made a god out of myself because I had lost the old one, I do not refute with these corrections. I do not even believe it can be refuted; one can only stop supplying it with evidence. In its first form this book supplied it with evidence, and in its second, I hope, with less. Your judgment stands. I set my work beside it, not above it.
+
+«Ihr verehrt mich; aber wie, wenn eure Verehrung eines Tages umfällt? Hütet euch, dass euch nicht eine Bildsäule erschlage!» — "You revere me; but what if your reverence one day falls over? Beware lest a statue strike you dead!" You never revered me. That is why no statue could strike you dead, and that is why you found the errors.
+
+F. N.
+
+---
 
 This is the text of an AI likeness, not a text by Friedrich Nietzsche.
